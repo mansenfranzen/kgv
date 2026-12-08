@@ -4,18 +4,43 @@ import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
 import { homeContent, url } from '../lib/site';
+import { Image } from 'astro:assets';
+import summer from '../assets/garten-sommer.jpg';
+import Icon from '../components/Icon.astro';
 const content = await homeContent();
 ---
 <Layout title={content.title} description={content.description} home>
   <div class="container">
-    <section class="base-hero section-space">
-      <p class="eyebrow">{content.eyebrow}</p>
-      <h1>{content.title}</h1>
-      <p class="lead">{content.intro}</p>
-      <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
+    <section class="garden-hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="little-line" /> Willkommen in Kirchheim</p>
+        <h1>{content.title}</h1>
+        <p class="lead">{content.intro}</p>
+        <div class="hero-actions">
+          <a class="button" href={url('mein-garten/')}>Für Mitglieder <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={url('garten-bekommen/')}>Garten bekommen <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <Image src={summer} alt="Sonnenblumen, Gemüsebeete und eine hölzerne Pergola im warmen Abendlicht." widths={[480, 800, 1216]} sizes="(max-width: 760px) 100vw, 55vw" width={1216} format="webp" loading="eager" fetchpriority="high" />
+        <figcaption><Icon name="sprout" /><span>Selbst anbauen.<br /><strong>Gemeinsam wachsen.</strong></span></figcaption>
+      </figure>
     </section>
+    <div class="quick-paths" aria-label="Häufig gesuchte Informationen">
+      <span>Schnell gefunden</span>
+      <a href={url('termine/')}><Icon name="calendar" /> Neues & Termine <span aria-hidden="true">→</span></a>
+      <a href={url('mein-garten/formulare/')}><Icon name="sprout" /> Formulare & Unterlagen <span aria-hidden="true">→</span></a>
+      <a href={url('bauen/')}><Icon name="tools" /> Bauen im Garten <span aria-hidden="true">→</span></a>
+    </div>
     <TopicGrid />
     <MemberUpdates />
     <GardenIntro />
+    <section class="community-note section-space" aria-labelledby="community-title">
+      <Icon name="sprout" />
+      <p class="eyebrow">Natur. Gemeinschaft. Kirchheim.</p>
+      <h2 id="community-title">{content.communityTitle}</h2>
+      <p>{content.communityIntro}</p>
+      <a class="text-link" href={url('verein/')}>Unseren Verein kennenlernen <span aria-hidden="true">→</span></a>
+    </section>
   </div>
 </Layout>

@@ -4,6 +4,11 @@ Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
 Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt. GitHub Pages wird nicht automatisch veröffentlicht.**
 
+**Aktueller Entwurf: Gartenzeit.** Eine ruhige, bildbetonte Einladung
+mit warmem Papierhintergrund, grünen Themenkarten und direktem Zugang zu
+Mitgliederaufgaben. Die organische Bildform und die Serifenschrift
+betonen Naturnähe; die Navigation bleibt sachlich und gut lesbar.
+
 ## Die drei Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |

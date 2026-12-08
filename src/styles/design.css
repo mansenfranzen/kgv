@@ -1,3 +1,61 @@
 @layer design {
-  .base-hero { max-width: 800px; }
+  :root {
+    --ink: #243e2f;
+    --muted: #596456;
+    --accent: #2e543b;
+    --paper: #faf9f4;
+    --soft: #edf0e4;
+    --line: #dce0d2;
+    --radius: 10px;
+  }
+  .brand-mark { border-radius: 16px 16px 16px 3px; }
+  .garden-hero { display: grid; grid-template-columns: .95fr 1.12fr; gap: 48px; align-items: center; padding-block: 54px 42px; }
+  .hero-copy { padding-block: 24px; }
+  .hero-copy .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--accent); }
+  .little-line { width: 28px; height: 1px; background: var(--accent); }
+  .hero-copy h1 { max-width: 12ch; font-size: clamp(2.8rem, 4.9vw, 4.3rem); }
+  .hero-copy .lead { font-size: 1rem; max-width: 39ch; margin-top: 26px; }
+  .hero-actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+  .hero-actions .text-link { font-size: .8rem; }
+  .hero-photo { position: relative; margin: 0; height: 470px; }
+  .hero-photo > img { height: 100%; width: 100%; object-fit: cover; border-radius: 130px 12px 12px 12px; }
+  .hero-photo figcaption { position: absolute; bottom: 22px; left: -22px; display: flex; gap: 14px; align-items: center; padding: 18px 24px; background: #fffef7; border: 1px solid var(--line); border-radius: 6px; font-size: .8rem; line-height: 1.5; box-shadow: 0 6px 20px #1832240c; }
+  .quick-paths { display: flex; align-items: center; gap: 28px; padding: 24px 0; border-block: 1px solid var(--line); }
+  .quick-paths > span { text-transform: uppercase; letter-spacing: .11em; font-size: .65rem; font-weight: 700; color: var(--muted); }
+  .quick-paths a { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 44px; font-size: .8rem; text-decoration: none; }
+  .quick-paths a > svg { width: 21px; }
+  .quick-paths a > span { margin-left: auto; }
+  .quick-paths a:hover { text-decoration: underline; }
+  .topic-card:nth-child(-n+3) { background: #f0f2e8; }
+  .topic-card:nth-child(-n+3):hover { background: #e5ebdb; }
+  .topic-icon { background: #e8ecde; border-radius: 50%; }
+  .topic-card:nth-child(n+4) .topic-icon { background: #f3eee3; }
+  .topic-card { min-height: 240px; }
+  .member-section { padding-top: 48px; border-top: 1px solid var(--line); }
+  .notice-card { background: #f1ecdf; }
+  .garden-intro { border-radius: 12px 12px 80px 12px; }
+  .community-note { text-align: center; max-width: 680px; margin-inline: auto; }
+  .community-note > svg { width: 40px; height: 40px; margin: 0 auto 18px; color: var(--accent); }
+  .community-note > p:not(.eyebrow) { margin: 22px auto 16px; max-width: 52ch; font-size: .95rem; color: var(--muted); }
+  @media (max-width: 1050px) {
+    .garden-hero { gap: 28px; }
+    .hero-photo { height: 455px; }
+    .hero-actions { gap: 12px; }
+    .quick-paths { gap: 18px; }
+    .quick-paths > span { max-width: 9ch; }
+  }
+  @media (max-width: 760px) {
+    .garden-hero { grid-template-columns: 1fr; gap: 20px; padding-block: 30px; }
+    .hero-copy { padding-block: 0; }
+    .hero-copy h1 { max-width: 14ch; }
+    .hero-copy .lead { max-width: 48ch; }
+    .hero-photo { height: 330px; margin-top: 10px; }
+    .hero-photo > img { border-radius: 80px 8px 8px 8px; }
+    .hero-photo figcaption { bottom: 16px; left: 16px; padding: 12px 18px; }
+    .quick-paths { display: grid; grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
+    .quick-paths > span { max-width: none; margin-bottom: 4px; }
+    .quick-paths a { font-size: .88rem; }
+    .topic-card { min-height: 0; }
+    .garden-intro { border-bottom-right-radius: 40px; }
+  }
 }
