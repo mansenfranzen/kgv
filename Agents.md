@@ -53,6 +53,8 @@ npm test
 
 Nach Links, Navigation und Layoutänderungen Tests ausführen. Zusätzlich
 mit `ASTRO_BASE=/kgv/ npm run build` den Repository-Unterpfad prüfen.
+Vor Browser-Tests eigene Preview-Instanzen beenden; Astro erlaubt nur eine
+pro Projekt, unabhängig vom Port. Keine fremden Prozesse beenden.
 Alle betroffenen Design-Branches berücksichtigen. Tests nicht abschwächen,
 um einen fehlerhaften Entwurf erfolgreich erscheinen zu lassen.
 
