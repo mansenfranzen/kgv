@@ -1,0 +1,3 @@
+# Local CA certificates for the dev container; only the placeholder that keeps the directory is tracked.
+.devcontainer/certs/*
+!.devcontainer/certs/.gitkeep
