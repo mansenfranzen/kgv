@@ -171,7 +171,9 @@ npm test
 ```
 
 Die Tests starten und beenden ihren eigenen Preview-Server auf Port 4321.
-Es darf dort nicht bereits ein anderer Server laufen. Desktop, Mobilgerät
+Ein zuvor für dieses Projekt gestarteter `astro preview` muss beendet
+werden, auch wenn er einen anderen Port verwendet: Astro erlaubt nur eine
+Preview-Instanz pro Projekt. Port 4321 muss ebenfalls frei sein. Desktop, Mobilgerät
 und Bedienung ohne JavaScript werden geprüft. Automatische Axe-Checks
 ergänzen die Prüfung, ersetzen aber keinen manuellen
 Barrierefreiheitstest. Es gibt keine Client-JavaScript-Abhängigkeit,
