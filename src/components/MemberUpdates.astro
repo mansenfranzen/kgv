@@ -1,0 +1,32 @@
+---
+import { homeContent, url } from '../lib/site';
+import Icon from './Icon.astro';
+const content = await homeContent();
+---
+<section class="member-section section-space" aria-labelledby="member-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Für unsere Mitglieder</p>
+      <h2 id="member-title">{content.membersTitle}</h2>
+    </div>
+    <p>{content.membersIntro}</p>
+  </div>
+  <div class="member-grid">
+    <article class="dates-card">
+      <span class="label"><Icon name="calendar" /> Neues & Termine</span>
+      <h3>{content.datesStatus}</h3>
+      <p>{content.datesText}</p>
+      <a class="text-link" href={url('termine/')}>Zu den Terminhinweisen <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="notice-card">
+      <p class="eyebrow">Ein guter erster Schritt</p>
+      <h3>Erst fragen, dann bauen.</h3>
+      <p>Ein neues Vorhaben im Garten? Klären Sie die Regeln und die nötige Freigabe, bevor es losgeht.</p>
+      <a class="text-link" href={url('bauen/')}>Bauvorhaben vorbereiten <span aria-hidden="true">→</span></a>
+    </article>
+    <a class="documents-link" href={url('mein-garten/formulare/')}>
+      <span><strong>Formulare & Unterlagen</strong><span>Was vorgesehen ist und welche Originale noch fehlen.</span></span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

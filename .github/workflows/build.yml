@@ -1,0 +1,76 @@
+name: Website-Artefakte
+
+on:
+  push:
+    branches: [main, 'design/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Artefaktnamen bestimmen
+        id: names
+        env:
+          REF_NAME: ${{ github.head_ref || github.ref_name }}
+        run: |
+          slug=$(printf '%s' "$REF_NAME" | tr -c 'A-Za-z0-9._-' '-')
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+      - name: Lokal anzeigbare Website hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-${{ steps.names.outputs.slug }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Version für GitHub Pages bauen (ohne Veröffentlichung)
+        env:
+          ASTRO_BASE: /${{ github.event.repository.name }}/
+          ASTRO_SITE: https://${{ github.repository_owner }}.github.io
+        run: npm run build
+      - name: Navigation im Pages-Unterpfad prüfen
+        env:
+          ASTRO_BASE: /${{ github.event.repository.name }}/
+        run: npm test
+      - name: Pages-fertige Dateien hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ steps.names.outputs.slug }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Hinweise zur Vorschau
+        env:
+          SLUG: ${{ steps.names.outputs.slug }}
+        run: |
+          {
+            echo '## Website herunterladen und ansehen'
+            echo 'Dieser Workflow veröffentlicht keine Website.'
+            echo '```sh'
+            echo "gh run download $GITHUB_RUN_ID --repo $GITHUB_REPOSITORY --name website-$SLUG --dir preview"
+            echo 'python3 -m http.server 8080 --bind 127.0.0.1 --directory preview'
+            echo '```'
+            echo 'Danach http://localhost:8080 öffnen. Nicht per Doppelklick auf index.html.'
+            echo "Das zweite Artefakt pages-$SLUG ist für den Repository-Unterpfad vorbereitet."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopicGrid from '../components/TopicGrid.astro';
+import MemberUpdates from '../components/MemberUpdates.astro';
+import GardenIntro from '../components/GardenIntro.astro';
+import { homeContent, url } from '../lib/site';
+const content = await homeContent();
+---
+<Layout title={content.title} description={content.description} home>
+  <div class="container">
+    <section class="base-hero section-space">
+      <p class="eyebrow">{content.eyebrow}</p>
+      <h1>{content.title}</h1>
+      <p class="lead">{content.intro}</p>
+      <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
+    </section>
+    <TopicGrid />
+    <MemberUpdates />
+    <GardenIntro />
+  </div>
+</Layout>

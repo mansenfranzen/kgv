@@ -29,7 +29,7 @@ Die konkreten Vorgaben zu Einfriedungen und Sichtschutz werden erst
 nach Prüfung der Originalunterlagen ergänzt. Aus dieser Orientierung
 lässt sich kein pauschales Zutrittsrecht zu einzelnen Gärten ableiten.
 
-## Bauen und veraendern
+## Bauen und Umbauen
 
 Neue Bauten, Umbauten und Rückbau müssen vorab geklärt werden. Genaue
 Maße und Abstände werden hier erst veröffentlicht, wenn die

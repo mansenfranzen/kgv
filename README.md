@@ -1,0 +1,185 @@
+# Kleingartenverein Heidelberg-Kirchheim
+
+Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
+Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
+Vereinsauftritt. GitHub Pages wird nicht automatisch veröffentlicht.**
+
+## Die drei Entwürfe
+
+| Branch | Ansatz | Schwerpunkt |
+| --- | --- | --- |
+| `design/gartenzeit` | Gartenzeit | Ruhiges Grün, warme Papierflächen, große Gartenbilder und einladende Themenkarten |
+| `design/klar-und-nah` | Klar & nah | Sachliches Serviceportal, blaue Akzente, große direkte Wege für Mitglieder |
+| `design/gartenjournal` | Gartenjournal | Redaktioneller Aufbau, erdige Farben, große Typografie und Bildgeschichten |
+
+`main` enthält die gemeinsame, bewusst schlichte Inhalts- und Technikbasis.
+Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
+gewünschten Branch wählen, nicht alle Design-Branches zusammenführen.
+
+## Lokal ansehen
+
+Voraussetzungen: Node.js ab 22.23.4 (empfohlen: Node 24), npm und Git.
+
+```sh
+git switch design/gartenzeit
+npm ci
+npm run dev
+```
+
+Danach <http://localhost:4321> öffnen. Beenden mit `Strg+C`.
+Beim Branchwechsel den Server beenden und neu starten; bei geändertem
+Lockfile erneut `npm ci` ausführen.
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+`check` prüft Astro und TypeScript, `build` erzeugt die fertigen Seiten in
+[`dist/`](./dist/), `preview` zeigt genau diesen Build.
+Astro übernimmt die TypeScript-Konfiguration und die Bildoptimierung.
+
+## GitHub Actions: herunterladen und anzeigen
+
+Der Workflow [Website-Artefakte](./.github/workflows/build.yml) läuft bei
+Pushes auf `main` und `design/**`, bei Pull Requests sowie manuell. Er
+prüft Typen, baut die Website und testet Navigation, Links, Bilder,
+mobile Darstellung und ausgewählte Barrierefreiheitsregeln.
+
+1. Auf GitHub **Actions → Website-Artefakte** öffnen.
+2. Den erfolgreichen Lauf des gewünschten Branches auswählen.
+3. Unter **Artifacts** `website-design-gartenzeit` (bzw. die andere
+   Variante) herunterladen.
+4. Das ZIP in einen leeren Ordner `preview` entpacken.
+5. Dort einen lokalen Webserver starten:
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory preview
+```
+
+<http://localhost:8080> öffnen. **Nicht `index.html` per Doppelklick
+öffnen**: interne Links benötigen einen HTTP-Server. Mit `Strg+C` beenden.
+
+Dasselbe mit der bereits angemeldeten GitHub CLI:
+
+```sh
+gh workflow run build.yml --ref design/gartenzeit
+gh run list --workflow build.yml --branch design/gartenzeit --limit 5
+gh run download RUN_ID --name website-design-gartenzeit --dir preview
+```
+
+`RUN_ID` durch die Nummer des erfolgreichen Laufs ersetzen. Für jede
+Variante einen eigenen leeren Download-Ordner verwenden. Anmeldung und
+Leserechte sind zum Artefakt-Download erforderlich. Artefakte bleiben
+30 Tage verfügbar; danach den Workflow erneut ausführen.
+
+### Vorbereitet für GitHub Pages
+
+Zusätzlich entsteht je Lauf ein Artefakt `pages-…`. Dessen URLs verwenden
+den Repository-Unterpfad `/kgv/`; beim Fork den neuen Repository-Namen.
+Es wird **kein Deploy-Job ausgeführt**, keine Pages-Einstellung geändert
+und keine öffentliche Vorschau aktiviert.
+
+Den Pages-Build lokal prüfen:
+
+```sh
+ASTRO_BASE=/kgv/ ASTRO_SITE=https://mansenfranzen.github.io npm run build
+ASTRO_BASE=/kgv/ npm test
+ASTRO_BASE=/kgv/ npm run preview
+```
+
+Dann <http://localhost:4321/kgv/> öffnen. Ein späterer Pages-Deploy benötigt
+eine ausdrückliche Freigabe, einen freigegebenen Design-Branch und einen
+Deployment-Workflow mit `upload-pages-artifact` / `deploy-pages`.
+`noindex` ist kein Zugriffsschutz; auch ein Repository-Branch ist im
+öffentlichen Repository öffentlich einsehbar.
+
+## Inhalte bearbeiten
+
+- Startseite: [`src/content/start/start.md`](./src/content/start/start.md).
+- Themenseiten: [`src/content/seiten/`](./src/content/seiten/).
+- Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
+  als responsive WebP-Dateien optimiert.
+- Reihenfolge und Kacheln: Frontmatter-Felder `order`, `navTitle`, `icon`
+  und `audience` der sechs Hauptseiten.
+- Unterseiten: `parent: mein-garten`; maximal eine Ebene unter dem Thema.
+- Inhaltsverzeichnis: automatisch aus den `##`-Überschriften.
+
+Links im Markdown sind **relativ zur erzeugten Seiten-URL mit
+abschließendem Slash**. Beispiel: Auf `/mein-garten/` führt `./kosten/`
+zur Kostenseite, dort führt `../../verein/` zur Kontaktseite. Dadurch
+funktionieren auch GitHub-Pages-Unterpfade. Nach Link- oder
+Überschriftsänderungen die Tests ausführen.
+
+Es gibt keine erfundenen Termine, Kostenbeträge, Kontaktpersonen,
+freien Gärten oder herunterladbaren Scheinformulare. Noch fehlende
+Informationen werden sichtbar als solche benannt. Die Vorschau nimmt
+keine Anträge oder personenbezogenen Daten entgegen.
+
+### Redaktionelle Entscheidungen und offene Freigaben
+
+Die bereitgestellten Vorschläge und das Stimmungsbild aus zwei
+Rückmeldungen sind die Grundlage, kein formaler Vorstandsbeschluss:
+
+- Mitglieder zuerst, danach Garteninteressierte und Öffentlichkeit.
+- „Erkennen statt suchen“: sechs verständliche Themen, direkte Links,
+  große Ziele, einfache Sprache, kein verschachteltes Menü.
+- Gemeinschaft und Naturnähe; freundlich, ruhig und nicht überladen.
+- Vorerst Ablaufhinweise; Download-Bereiche ohne erfundene Originale.
+- Keine Liste freier Gärten und keine internen Kolonieveranstaltungen.
+- Der Kassenhinweis zum 1. Dezember ist als noch zu bestätigende
+  Information gekennzeichnet; Beträge und konkrete FED-Leistungen fehlen.
+- Die ursprünglichen Hinweise zu Sichtschutz werden nicht ungeprüft als
+  rechtlich verbindliches Verbot oder allgemeines Zutrittsrecht dargestellt.
+
+**Vor einem offiziellen Start fehlen insbesondere:** Kontaktdaten,
+rechtlicher Vereinsname und Impressum, passende Datenschutzerklärung,
+Bildrechte, Gartenordnung und weitere Originaldokumente, Termine,
+Bewerbungsstatus und Vergabeverfahren, Beiträge, Ruhezeiten, Bauvorgaben,
+Kündigungsfristen sowie Ausstattung und Mietbedingungen des Vereinsheims.
+
+Die lokalen Quellen unter `material/` und Arbeitsaufträge unter
+`prompts/` werden nicht automatisch mitveröffentlicht. Es werden nur
+ausgewählte Gartenbilder ohne erkennbare Personen übernommen. Originale
+mit Personen und personenbezogene Umfrage-Rohdaten gehören nicht in
+den Build. Die Bildnutzung muss trotzdem vor dem öffentlichen Start
+bestätigt werden.
+
+| Übernommenes Bild | Quelldatei unter `material/images/` |
+| --- | --- |
+| `garten-fruehling.jpg` | `IMG_20260513_133612.jpg` |
+| `garten-sommer.jpg` | `IMG_20260721_202801.jpg` |
+| `kartoffelernte.jpg` | `IMG_20260815_101126.jpg` |
+| `garten-herbst.jpg` | `IMG_20261019_144500.jpg` |
+
+Metadaten der übernommenen Bilder werden nicht mitgeführt.
+
+## Tests
+
+```sh
+npx playwright install chromium
+npm run check
+npm run build
+npm test
+```
+
+Die Tests starten und beenden ihren eigenen Preview-Server auf Port 4321.
+Es darf dort nicht bereits ein anderer Server laufen. Desktop, Mobilgerät
+und Bedienung ohne JavaScript werden geprüft. Automatische Axe-Checks
+ergänzen die Prüfung, ersetzen aber keinen manuellen
+Barrierefreiheitstest. Es gibt keine Client-JavaScript-Abhängigkeit,
+externen Schriften, Tracker oder Cookie-Banner.
+
+## Technik und Zusammenarbeit
+
+- [Astro-Konfiguration](./astro.config.mjs)
+- [Inhaltsschema](./src/content.config.ts)
+- [Gemeinsame Komponenten](./src/components/)
+- [Basisstile](./src/styles/base.css) und
+  [branchspezifische Gestaltung](./src/styles/design.css)
+- [Hinweise für Agenten](./Agents.md)
+
+Gemeinsame Korrekturen zuerst auf `main` committen und anschließend gezielt
+auf die Design-Branches übernehmen. Ganze Design-Branches nicht ineinander
+mergen. Keine fremden lokalen Änderungen mitcommitten.

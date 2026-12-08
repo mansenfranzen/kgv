@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import garden from '../assets/garten-fruehling.jpg';
+import { homeContent, url } from '../lib/site';
+const content = await homeContent();
+---
+<section class="garden-intro section-space" aria-labelledby="garden-title">
+  <div class="intro-photo">
+    <Image src={garden} alt="Frühlingsgarten mit Beeten, Beerensträuchern und einem Weg aus Holzschnitzeln." widths={[480, 800, 1088]} sizes="(max-width: 760px) 100vw, 50vw" width={800} format="webp" loading="lazy" />
+    <span class="photo-caption">Einblicke in das Gartenleben</span>
+  </div>
+  <div class="intro-copy">
+    <p class="eyebrow">Lust aufs Gärtnern?</p>
+    <h2 id="garden-title">{content.applicantsTitle}</h2>
+    <p>{content.applicantsIntro}</p>
+    <a class="button" href={url('garten-bekommen/')}>Garten bekommen <span aria-hidden="true">→</span></a>
+    <p class="small-note">Bewerbungsstand noch nicht bestätigt. Keine Bewerbung über diese Vorschau.</p>
+  </div>
+</section>

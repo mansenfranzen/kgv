@@ -1,0 +1,45 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('seiten');
+  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
+}
+
+interface Props {
+  page: CollectionEntry<'seiten'>;
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const parent = page.data.parent ? await getEntry('seiten', page.data.parent) : undefined;
+if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${page.data.parent}`);
+---
+<Layout title={page.data.title} description={page.data.description}>
+  <div class="container article-shell">
+    <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+      <a href={url()}>Startseite</a><span aria-hidden="true">/</span>
+      {parent && <><a href={url(`${parent.id}/`)}>{parent.data.title}</a><span aria-hidden="true">/</span></>}
+      <span aria-current="page">{page.data.title}</span>
+    </nav>
+    <header class="article-header">
+      <p class="eyebrow">{page.data.audience ?? 'Gut zu wissen'}</p>
+      <h1>{page.data.title}</h1>
+      <p class="lead">{page.data.description}</p>
+    </header>
+    <div class="article-grid">
+      <aside class="page-index" aria-label="Auf dieser Seite">
+        <p class="eyebrow">Auf dieser Seite</p>
+        <ul>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </aside>
+      <div>
+        <article class="prose"><Content /></article>
+        <a class="button back-link" href={parent ? url(`${parent.id}/`) : url()}>
+          <span aria-hidden="true">←</span> {parent ? `Zurück zu ${parent.data.title}` : 'Zurück zur Startseite'}
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

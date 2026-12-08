@@ -1,0 +1,73 @@
+---
+import { design, topics, url } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import '../styles/base.css';
+import '../styles/design.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+const pages = await topics();
+const currentPath = Astro.url.pathname;
+const active = (id: string) => currentPath.startsWith(url(`${id}/`));
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#244b38" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <title>{home ? 'Kleingartenverein Kirchheim' : `${title} · KGV Kirchheim`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <div class="preview-banner">Design-Vorschau · {design.name} <span>— Inhalte noch nicht freigegeben</span></div>
+    <header class="site-header">
+      <div class="header-main container">
+        <a class="brand" href={url()} aria-label="Kleingartenverein Kirchheim – Startseite">
+          <span class="brand-mark"><Icon name="sprout" /></span>
+          <span><strong>Kleingartenverein</strong><span>Heidelberg-Kirchheim</span></span>
+        </a>
+        <p class="header-motto">Natur erleben. Gemeinsam wachsen.</p>
+        <a class="header-contact" href={url('verein/')}>Verein & Kontakt <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="desktop-nav container" aria-label="Hauptnavigation">
+        <a href={url()} aria-current={home ? 'page' : undefined}>Startseite</a>
+        {pages.map((page) => <a href={url(`${page.id}/`)} aria-current={active(page.id) ? 'page' : undefined}>{page.data.navTitle}</a>)}
+      </nav>
+      <details class="mobile-menu container">
+        <summary>Menü <span aria-hidden="true">☰</span></summary>
+        <nav aria-label="Mobile Hauptnavigation">
+          <a href={url()} aria-current={home ? 'page' : undefined}>Startseite</a>
+          {pages.map((page) => <a href={url(`${page.id}/`)} aria-current={active(page.id) ? 'page' : undefined}>{page.data.navTitle}</a>)}
+        </nav>
+      </details>
+    </header>
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main container">
+        <div>
+          <p class="footer-title">Kleingartenverein<br />Heidelberg-Kirchheim</p>
+          <p>Ein Stück Grün. Ein gutes Miteinander.</p>
+        </div>
+        <nav aria-label="Weitere Informationen">
+          <a href={url('verein/')}>Verein & Kontakt</a>
+          <a href={url('impressum/')}>Impressum (Entwurf)</a>
+          <a href={url('datenschutz/')}>Datenschutz (Entwurf)</a>
+        </nav>
+      </div>
+      <div class="footer-bottom container">
+        <span>Mit Natur und Gemeinschaft verbunden.</span>
+        <span>Entwurf · {design.name} · Kein offizieller Vereinsauftritt</span>
+      </div>
+    </footer>
+  </body>
+</html>

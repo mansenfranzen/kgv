@@ -1,0 +1,38 @@
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+
+const seiten = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/seiten' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    navTitle: z.string().optional(),
+    order: z.number().optional(),
+    icon: z.enum(['calendar', 'sprout', 'tools', 'key', 'people', 'house']).optional(),
+    audience: z.string().optional(),
+    parent: z.string().optional(),
+  }),
+});
+
+const start = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/start' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    eyebrow: z.string(),
+    intro: z.string(),
+    topicsTitle: z.string(),
+    topicsIntro: z.string(),
+    membersTitle: z.string(),
+    membersIntro: z.string(),
+    datesStatus: z.string(),
+    datesText: z.string(),
+    applicantsTitle: z.string(),
+    applicantsIntro: z.string(),
+    communityTitle: z.string(),
+    communityIntro: z.string(),
+  }),
+});
+
+export const collections = { seiten, start };

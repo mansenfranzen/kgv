@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { homeContent, topics, url } from '../lib/site';
+const content = await homeContent();
+const pages = await topics();
+---
+<section class="topics-section section-space" aria-labelledby="topics-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Direkt zum Thema</p>
+      <h2 id="topics-title">{content.topicsTitle}</h2>
+    </div>
+    <p>{content.topicsIntro}</p>
+  </div>
+  <div class="topic-grid">
+    {pages.map((page, index) => (
+      <a class="topic-card" href={url(`${page.id}/`)}>
+        <span class="topic-icon"><Icon name={page.data.icon!} /></span>
+        <span class="topic-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span class="topic-copy">
+          <span class="topic-audience">{page.data.audience}</span>
+          <h3>{page.data.navTitle}</h3>
+          <span class="topic-description">{page.data.description}</span>
+        </span>
+        <span class="topic-arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+</section>

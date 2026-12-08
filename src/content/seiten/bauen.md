@@ -31,7 +31,7 @@ Für diese Vorschau liegen keine bestätigten Maße, Grenzabstände oder
 Listen zulässiger Bauten vor. Deshalb nennen wir hier keine pauschalen
 Freigaben.
 
-[Zur Gartenordnung](../mein-garten/gartenordnung/#bauen-und-veraendern)
+[Zur Gartenordnung](../mein-garten/gartenordnung/#bauen-und-umbauen)
 
 ## Ansprechperson und Bauantrag
 

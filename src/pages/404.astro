@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+---
+<Layout title="Seite nicht gefunden" description="Diese Seite ist nicht vorhanden. Kehren Sie zur Startseite zurück.">
+  <section class="container section-space error-page">
+    <p class="eyebrow">Fehler 404</p>
+    <h1>Hier geht es nicht weiter.</h1>
+    <p>Die gesuchte Seite wurde nicht gefunden. Auf der Startseite finden Sie alle Themen.</p>
+    <a class="button" href={url()}>Zur Startseite <span aria-hidden="true">→</span></a>
+  </section>
+</Layout>

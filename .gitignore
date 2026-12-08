@@ -1,3 +1,10 @@
 # Local CA certificates for the dev container; only the placeholder that keeps the directory is tracked.
 .devcontainer/certs/*
 !.devcontainer/certs/.gitkeep
+
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+preview/
