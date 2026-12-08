@@ -58,7 +58,7 @@ mobile Darstellung und ausgewählte Barrierefreiheitsregeln.
 3. Unter **Artifacts** `website-design-gartenzeit` (bzw. die andere
    Variante) herunterladen.
 4. Das ZIP in einen leeren Ordner `preview` entpacken.
-5. Dort einen lokalen Webserver starten:
+5. Mit installiertem **Python 3** einen lokalen Webserver starten:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory preview
@@ -66,6 +66,18 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory preview
 
 <http://localhost:8080> öffnen. **Nicht `index.html` per Doppelklick
 öffnen**: interne Links benötigen einen HTTP-Server. Mit `Strg+C` beenden.
+
+**Ohne Python:** Wenn Sie dieses Repository bereits lokal haben und
+`npm ci` ausgeführt haben, können Sie den entpackten Ordner mit dem
+vorhandenen Astro-Server anzeigen. Aus dem Repository-Verzeichnis:
+
+```sh
+npm run preview -- --outDir ./preview --host 127.0.0.1
+```
+
+Danach <http://localhost:4321> öffnen. Es werden die heruntergeladenen
+Dateien angezeigt, nicht neu gebaut. Für einen anderen Speicherort den
+Pfad hinter `--outDir` anpassen.
 
 Dasselbe mit der bereits angemeldeten GitHub CLI:
 

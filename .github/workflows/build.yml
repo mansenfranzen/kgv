@@ -72,5 +72,10 @@ jobs:
             echo 'python3 -m http.server 8080 --bind 127.0.0.1 --directory preview'
             echo '```'
             echo 'Danach http://localhost:8080 öffnen. Nicht per Doppelklick auf index.html.'
+            echo 'Python 3 wird dafür vorausgesetzt. Alternativ im lokalen Repository nach npm ci:'
+            echo '```sh'
+            echo 'npm run preview -- --outDir ./preview --host 127.0.0.1'
+            echo '```'
+            echo 'Die Astro-Vorschau ist unter http://localhost:4321 erreichbar.'
             echo "Das zweite Artefakt pages-$SLUG ist für den Repository-Unterpfad vorbereitet."
           } >> "$GITHUB_STEP_SUMMARY"
