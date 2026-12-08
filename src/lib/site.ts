@@ -1,8 +1,8 @@
 import { getCollection, getEntry } from 'astro:content';
 
 export const design = {
-  name: 'Inhaltsbasis',
-  branch: 'main',
+  name: 'Klar & nah',
+  branch: 'design/klar-und-nah',
 };
 
 export function url(path = '') {

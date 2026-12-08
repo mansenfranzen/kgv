@@ -4,18 +4,43 @@ import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
 import { homeContent, url } from '../lib/site';
+import { Image } from 'astro:assets';
+import harvest from '../assets/kartoffelernte.jpg';
+import Icon from '../components/Icon.astro';
 const content = await homeContent();
 ---
 <Layout title={content.title} description={content.description} home>
+  <section class="service-hero">
+    <div class="container service-hero-grid">
+      <div class="service-intro">
+        <p class="eyebrow">{content.eyebrow}</p>
+        <h1>{content.title}</h1>
+        <p class="lead">{content.intro}</p>
+        <a class="service-contact" href={url('verein/')}>Zum Verein & Kontakt <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="service-shortcuts" aria-label="Direkte Wege für Mitglieder">
+        <p class="eyebrow">Für Mitglieder · direkt erledigen</p>
+        <a href={url('termine/')}><Icon name="calendar" /><span><strong>Termine finden</strong><span>Was steht im Verein an?</span></span><span aria-hidden="true">→</span></a>
+        <a href={url('mein-garten/formulare/')}><Icon name="sprout" /><span><strong>Unterlagen finden</strong><span>Formulare, Regeln und Abläufe</span></span><span aria-hidden="true">→</span></a>
+        <a href={url('bauen/')}><Icon name="tools" /><span><strong>Bauvorhaben klären</strong><span>Erst fragen, dann bauen</span></span><span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </section>
+  <div class="orientation-strip">
+    <div class="container"><strong>Klar informiert. Gut verbunden.</strong><span>Für Mitglieder, Garteninteressierte und unsere Nachbarschaft.</span></div>
+  </div>
   <div class="container">
-    <section class="base-hero section-space">
-      <p class="eyebrow">{content.eyebrow}</p>
-      <h1>{content.title}</h1>
-      <p class="lead">{content.intro}</p>
-      <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
-    </section>
-    <TopicGrid />
     <MemberUpdates />
+    <TopicGrid />
+    <section class="community-band section-space" aria-labelledby="community-title">
+      <Image src={harvest} alt="Ein geflochtener Korb mit frisch geernteten Kartoffeln." widths={[320, 640]} sizes="(max-width: 760px) 100vw, 320px" width={640} format="webp" loading="lazy" />
+      <div>
+        <p class="eyebrow">Unser Miteinander</p>
+        <h2 id="community-title">{content.communityTitle}</h2>
+        <p>{content.communityIntro}</p>
+        <a class="text-link" href={url('verein/')}>Unseren Verein kennenlernen <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
     <GardenIntro />
   </div>
 </Layout>

@@ -4,6 +4,12 @@ Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
 Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt. GitHub Pages wird nicht automatisch veröffentlicht.**
 
+**Aktueller Entwurf: Klar & nah.** Ein serviceorientierter Aufbau mit
+großen Direktlinks, dunkelblauem Einstiegsbereich, heller Hinweisleiste
+und nummerierter Themenübersicht. Mitgliederaufgaben stehen noch vor
+den Gartenbildern; serifenlose Schrift und klare Trennlinien unterstützen
+die schnelle Orientierung.
+
 ## Die drei Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |
