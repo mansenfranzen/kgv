@@ -20,6 +20,13 @@ den Charakter der Anlagen und ein gutes Miteinander zu erhalten.
 
 [Gartenordnung und Regeln einordnen](./gartenordnung/)
 
+## Bauen im Garten
+
+Klären Sie Ihr Vorhaben mit dem Verein, bevor Sie Material kaufen oder
+mit den Arbeiten beginnen.
+
+[Bauvorhaben vorbereiten](./bauen/)
+
 ## Wasserversorgung
 
 Hinweise zum An- und Abstellen, zur Ablesung und zum Melden von Störungen
