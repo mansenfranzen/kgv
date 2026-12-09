@@ -33,8 +33,9 @@ test('main topics, honest status and keyboard access', async ({ page }, testInfo
   await expect(page).toHaveURL(route('/mein-garten/'));
 });
 
-test('all linked pages, fragments and images resolve without horizontal overflow', async ({ page }) => {
+test('all linked pages, fragments and images resolve without horizontal overflow', async ({ page, baseURL }) => {
   const queue = [route('/')];
+  const origin = new URL('/', baseURL).origin;
   const visited = new Set<string>();
   while (queue.length) {
     const path = queue.shift()!;
@@ -46,7 +47,7 @@ test('all linked pages, fragments and images resolve without horizontal overflow
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
     for (const image of await page.locator('img').all()) {
       const slide = await image.evaluate((img) => img.closest('.title-slide')?.id);
-      if (slide) await page.goto(`${path}#${slide}`);
+      if (slide) await page.locator(`input[aria-controls="${slide}"]`).check();
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute('alt', /.+/);
       await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
@@ -56,7 +57,7 @@ test('all linked pages, fragments and images resolve without horizontal overflow
     })));
     for (const { link, download } of links) {
       const target = new URL(link);
-      expect(target.origin, link).toBe('http://127.0.0.1:4321');
+      expect(target.origin, link).toBe(origin);
       if (download) {
         expect(target.pathname, link).toMatch(new RegExp(`^${prefix}/muster/.+\\.txt$`));
         const file = await page.request.get(link);
@@ -78,32 +79,44 @@ test('all linked pages, fragments and images resolve without horizontal overflow
   expect(visited.size).toBe(13);
 });
 
-test('dots on the photo select a title image directly, without autoplay', async ({ page }) => {
+test('dots on the photo select a title image without navigation, scrolling or autoplay', async ({ page, isMobile, javaScriptEnabled }) => {
   await page.clock.install();
   await page.goto(route('/'));
-  const gallery = page.getByRole('region', { name: 'Titelbilder aus dem Garten' });
+  const gallery = page.getByRole('radiogroup', { name: 'Titelbilder aus dem Garten' });
   const active = gallery.getByRole('figure');
   const count = await gallery.locator('figure').count();
   expect(count).toBeGreaterThan(1);
-  const nav = active.getByRole('navigation', { name: 'Titelbild auswählen' });
-  const dots = nav.getByRole('link');
+  const dots = gallery.getByRole('radio');
   await expect(dots).toHaveCount(count);
-  await expect(nav).toHaveText('');
-  await expect(dots.first()).toHaveAttribute('aria-current', 'true');
-  const [photo, controls] = await Promise.all([active.getByRole('img').boundingBox(), nav.boundingBox()]);
-  if (!photo || !controls) throw new Error('Das Titelbild und die Punkte müssen sichtbar sein.');
-  expect(controls.y).toBeGreaterThanOrEqual(photo.y + photo.height * .75);
-  expect(controls.y + controls.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
-  expect(controls.x).toBeGreaterThanOrEqual(photo.x);
-  expect(controls.x + controls.width).toBeLessThanOrEqual(photo.x + photo.width + 1);
+  await expect(dots.first()).toBeChecked();
+  const photo = await active.getByRole('img').boundingBox();
+  if (!photo) throw new Error('Das Titelbild muss sichtbar sein.');
+  for (const dot of await dots.all()) {
+    const box = await dot.boundingBox();
+    if (!box) throw new Error('Der Bildpunkt muss sichtbar sein.');
+    expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height * .75);
+    expect(box.y + box.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
+    expect(box.x).toBeGreaterThanOrEqual(photo.x);
+    expect(box.x + box.width).toBeLessThanOrEqual(photo.x + photo.width + 1);
+  }
+  const readingLink = page.getByRole('link', { name: 'Zum Inhalt springen' });
+  await readingLink.focus();
+  await dots.first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const scrollBefore = await page.evaluate(() => scrollY);
+  const urlBefore = page.url();
   const sources = new Set<string>();
   for (let number = count; number >= 1; number--) {
-    await dots.nth(number - 1).click();
+    const dot = dots.nth(number - 1);
+    if (isMobile) await dot.tap();
+    else await dot.click();
+    await expect(dot).toBeChecked();
     await expect(active).toHaveCount(1);
     const caption = await active.locator('figcaption').innerText();
-    await expect(nav.locator('a[aria-current="true"]')).toHaveAccessibleName(`Bild ${number} von ${count}: ${caption}`);
+    await expect(dot).toHaveAccessibleName(`Bild ${number} von ${count}: ${caption}`);
+    expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
+    await expect(page).toHaveURL(urlBefore);
+    if (javaScriptEnabled !== false) await expect(readingLink).toBeFocused();
     const image = active.getByRole('img');
-    await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
     const source = await image.getAttribute('src');
     if (!source) throw new Error(`Bild ${number} hat keine Quelle.`);
@@ -112,10 +125,12 @@ test('dots on the photo select a title image directly, without autoplay', async 
     await expect(active.getByRole('img')).toHaveAttribute('src', source);
   }
   expect(sources.size).toBe(count);
-  await dots.last().focus();
-  await page.keyboard.press('Enter');
-  await expect(dots.last()).toHaveAttribute('aria-current', 'true');
+  await dots.first().focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(dots.last()).toBeFocused();
+  await expect(dots.last()).toBeChecked();
   await expect(active).toHaveAttribute('id', `titelbild-${count}`);
+  expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
 });
 
 test('calendar links marked days to the matching agenda entries', async ({ page }) => {
