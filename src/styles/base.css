@@ -59,15 +59,16 @@
   .base-hero > * + * { margin-top: 24px; }
   .base-hero h1 { max-width: 15ch; }
   .title-gallery { min-width: 0; }
-  .title-slide { margin: 0; scroll-margin-top: 12px; }
+  .title-slide { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; scroll-margin-top: 12px; }
   .title-slide:not(:first-child):not(:target),
   .title-gallery:has(> :target) > .title-slide:first-child:not(:target) { display: none; }
-  .title-slide > img { width: 100%; height: clamp(240px, 34vw, 420px); object-fit: cover; object-position: center 55%; border-radius: var(--radius); }
-  .title-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: .88rem; }
-  .title-counter { display: block; color: var(--muted); font-size: .72rem; }
-  .title-controls { display: flex; gap: 8px; }
-  .title-controls a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 12px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); font-weight: 700; text-decoration: none; }
-  .title-controls a:hover { background: var(--soft); text-decoration: underline; }
+  .title-slide > img { grid-area: 1 / 1; width: 100%; height: clamp(240px, 34vw, 420px); object-fit: cover; object-position: center 55%; border-radius: var(--radius); }
+  .title-slide > figcaption { padding-top: 6px; font-size: .82rem; }
+  .title-dots { grid-area: 1 / 1; place-self: end center; display: flex; margin-bottom: 4px; }
+  .title-dots a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  .title-dots a::before { content: ''; box-sizing: border-box; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; background: #303630; box-shadow: 0 0 0 1px #303630; }
+  .title-dots a[aria-current]::before { width: 12px; height: 12px; background: white; }
+  .title-dots a:hover::before { outline: 2px solid white; outline-offset: 2px; }
   .section-heading { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 30px; }
   .section-heading > p { max-width: 34ch; font-size: .9rem; color: var(--muted); }
   .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
