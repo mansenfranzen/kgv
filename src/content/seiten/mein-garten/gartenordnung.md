@@ -39,8 +39,8 @@ verbindlichen Regelungen vorliegen.
 
 ## Originaltext noch ausstehend
 
-Die aktuelle Gartenordnung liegt für diese Vorschau nicht vor. Nach
-Freigabe soll sie hier vollständig lesbar und als Download zugänglich
-sein. Gleiches gilt für Satzung, Pachtgrundlagen und bauliche Vorgaben.
+Die aktuelle Gartenordnung liegt für diese Vorschau nicht vor.
+Den Stand der Gartenordnung, Satzung, Pachtgrundlagen und baulichen
+Vorgaben finden Sie in der zentralen Übersicht des Vereins.
 
-[Zum Stand der Unterlagen](../formulare/)
+[Zum Stand der Unterlagen](../../verein/#formulare-und-unterlagen)

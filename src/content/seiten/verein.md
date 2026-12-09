@@ -1,6 +1,6 @@
 ---
 title: "Verein & Kontakt"
-description: "Unser Verein, unsere Werte und die richtigen Kontaktwege für Ihr Anliegen."
+description: "Ansprechpersonen, Formulare und Unterlagen sowie Hinweise zu Kosten und Zahlungen für alle, die sich für den Verein interessieren."
 navTitle: "Verein & Kontakt"
 order: 5
 icon: people
@@ -46,6 +46,37 @@ Ihnen bereits bekannten Kontaktwege des Vereins.
 
 Diese Design-Vorschau enthält bewusst keine erfundenen Kontaktdaten.
 
+## Formulare und Unterlagen
+
+Sie möchten Mitglied werden, einen Garten pachten, etwas bauen oder das
+Vereinsheim nutzen? Hier finden Sie die Unterlagen zum jeweiligen Anliegen.
+**Freigegebene Originale liegen noch nicht vor.** Die drei TXT-Downloads
+sind nur Lesebeispiele. Bitte füllen Sie sie nicht aus und reichen Sie sie
+nicht ein.
+
+| Ihr Anliegen | Unterlagen und aktueller Stand |
+| --- | --- |
+| Den Verein kennenlernen | <a href="../muster/satzung-muster.txt" download>Satzung (TXT)</a> – Muster zum Aufbau einer Vereinssatzung. |
+| Mitglied werden oder sich um einen Garten bewerben | Mitgliedsantrag, Bewerbungsunterlagen und Pachtvertrag sind nicht zum Download verfügbar. Hier geht es zum [Ablauf der Gartenbewerbung](../garten-bekommen/). |
+| Einen Garten bewirtschaften | Gartenordnung, Regelungen zu Gemeinschaftsarbeit, Ruhezeiten und Sauberkeit: [Hinweise zur Gartenordnung](../mein-garten/gartenordnung/), kein verbindlicher Originaltext. |
+| Zähler ablesen oder eine Störung melden | Merkblätter zu Wasser, Strom und Zählerablesung sowie ein Formular für Schadens- und Störungsmeldungen fehlen noch. [Hinweise zur Wasserversorgung](../mein-garten/#wasserversorgung) |
+| Beiträge zahlen oder Daten ändern | Beitragsordnung, SEPA-Mandat mit Datenschutzhinweisen und Formulare zur Änderung von Anschrift oder Bankverbindung sind noch nicht verfügbar. [Kosten und Zahlungen](./kosten/) |
+| Bauen, umbauen oder zurückbauen | <a href="../muster/bauantrag-muster.txt" download>Bauantrag (TXT)</a> – Muster mit einer Projektskizze. Bauvorgaben, Anleitung und Skizzenvorlage fehlen noch. [Bauvorhaben vorbereiten](../mein-garten/bauen/) |
+| Einen Garten abgeben | Kündigungsvorlage und Merkblätter zu Wertermittlung und Übergabe fehlen noch. [Gartenabgabe vorbereiten](../mein-garten/garten-abgeben/) |
+| Das Vereinsheim mieten | <a href="../muster/mietanfrage-muster.txt" download>Mietanfrage Vereinsheim (TXT)</a> – Muster für eine erste Anfrage. Preisliste, Nutzungsvertrag, Hausordnung und Reinigungsregeln sind noch nicht verfügbar. [Hinweise zur Vermietung](../vereinsheim/) |
+| Sich über das Vereinsjahr informieren | Einladungen, Tagesordnungen, Protokolle und ein Kalender zum Ausdrucken sind nicht zum Download freigegeben. [Neues und Termine ansehen](../termine/) |
+
+Die Vorschau nimmt keine Anträge entgegen. Bitte klären Sie mit dem
+Verein, auf welchem Weg Sie persönliche Angaben sicher übermitteln können.
+
+## Kosten und Zahlungen
+
+Welche Kosten fallen für einen Garten an? Auf der Kostenseite finden Sie
+die festen und verbrauchsabhängigen Anteile sowie den Hinweis der Kasse
+zum Einzug der Jahresendabrechnung.
+
+[Kosten und Zahlungen ansehen](./kosten/)
+
 ## Das verbindet uns
 
 Unser Kleingartenverein in Heidelberg-Kirchheim verbindet Freude an der
@@ -78,10 +109,3 @@ einzelnen Anlagen werden nach Bestätigung ergänzt.
 
 Die Anlagen sind Teil des öffentlichen Grüns. Bitte nehmen Sie beim
 Besuch Rücksicht und beachten Sie die Regeln vor Ort.
-
-## Vereinsunterlagen
-
-In der Dokumentenübersicht können Sie eine ausdrücklich als Muster
-gekennzeichnete Satzung ansehen. Freigegebene Originale liegen noch nicht vor.
-
-[Zu den Musterunterlagen](../mein-garten/formulare/)

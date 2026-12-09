@@ -1,7 +1,7 @@
 ---
 title: "Kosten und Zahlungen"
 description: "Fixkosten, verbrauchsabhängige Anteile und der Einzug der Jahresendabrechnung."
-parent: mein-garten
+parent: verein
 ---
 ## Woraus setzen sich die Kosten zusammen?
 
@@ -33,5 +33,5 @@ Ein SEPA-Mandat und die dazugehörigen Datenschutzhinweise sollen als
 freigegebene Originale bereitgestellt werden. Sie liegen noch nicht vor.
 Bitte übermitteln Sie keine Bankdaten über diese Vorschau.
 
-[Zum Stand der Formulare](../formulare/)
-· [Kontakt zur Kasse](../../verein/#die-richtige-ansprechperson)
+[Zum Stand der Formulare](../#formulare-und-unterlagen)
+· [Kontakt zur Kasse](../#die-richtige-ansprechperson)
