@@ -25,6 +25,18 @@ calendar:
       time: "15:00"
       title: "Blüten für Wildbienen"
       place: "Blumenwiese im Beispielgarten"
+gallery:
+  title: "Das Gartenjahr in Bildern"
+  images:
+    - src: "../../assets/beete-mai.jpg"
+      alt: "Frisch angehäufelte Beetreihen mit jungen Pflanzen, dahinter Nachbargärten mit Lauben und einem Foliengewächshaus."
+      caption: "Mai: frisch angelegte Beete"
+    - src: "../../assets/kartoffelernte.jpg"
+      alt: "Ein Weidenkorb voller frisch geernteter gelber und roter Kartoffeln auf einem Holztisch."
+      caption: "August: Kartoffelernte"
+    - src: "../../assets/raupen-am-kohl.jpg"
+      alt: "Eine Hand hält ein Kohlblatt, auf dessen Unterseite eine Gruppe gelb-schwarz gepunkteter Raupen sitzt."
+      caption: "September: Raupen auf dem Kohl"
 ---
 ## Noch keine bestätigten Termine
 

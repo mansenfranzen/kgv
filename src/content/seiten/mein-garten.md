@@ -5,6 +5,18 @@ navTitle: "Mein Garten"
 order: 2
 icon: sprout
 audience: "Für Mitglieder"
+gallery:
+  title: "Eindrücke aus den Gärten"
+  images:
+    - src: "../../assets/hochbeete-abend.jpg"
+      alt: "Hochbeete mit Zucchini, Mais und Tomaten vor einer Gartenlaube mit Pergola unter bewölktem Abendhimmel."
+      caption: "Hochbeete an einem Sommerabend"
+    - src: "../../assets/pergola.jpg"
+      alt: "Eine hölzerne Pergola auf einer Rasenfläche, dahinter ein weißes Gartenhaus und ein Gewächshaus."
+      caption: "Pergola auf der Gartenwiese"
+    - src: "../../assets/rankbogen-herbst.jpg"
+      alt: "Ein Gartenweg mit Rindenmulch führt durch einen hölzernen Rankbogen, daneben verblühte Sonnenblumen."
+      caption: "Rankbogen im Herbst"
 ---
 ## Gut miteinander gärtnern
 

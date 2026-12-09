@@ -136,6 +136,11 @@
   .team-profiles li { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
   .team-profiles p { margin: 10px 0 0; }
   .team-profiles .team-role { margin: 14px 0 4px; font-weight: 700; }
+  .prose .photo-gallery ul { list-style: none; padding: 0; margin: 0; columns: 2 16rem; column-gap: 20px; }
+  .prose .photo-gallery li { break-inside: avoid; margin: 0 0 24px; }
+  .photo-gallery figure { margin: 0; }
+  .photo-gallery img { width: 100%; border-radius: var(--radius); }
+  .photo-gallery figcaption { padding-top: 8px; color: var(--muted); font-size: .88rem; }
   .back-link { margin-top: 40px; }
   .error-page > * + * { margin-top: 24px; }
   @media (max-width: 1050px) {

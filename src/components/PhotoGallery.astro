@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  gallery: NonNullable<CollectionEntry<'seiten'>['data']['gallery']>;
+}
+const { gallery } = Astro.props;
+---
+<section class="photo-gallery" aria-labelledby="bilder">
+  <h2 id="bilder">{gallery.title}</h2>
+  <ul>
+    {gallery.images.map((image) => (
+      <li>
+        <figure>
+          <Image src={image.src} alt={image.alt} widths={[400, 760]} sizes="(max-width: 760px) calc(100vw - 40px), 370px" width={760} format="webp" loading="lazy" />
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
