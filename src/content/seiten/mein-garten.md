@@ -5,9 +5,6 @@ navTitle: "Mein Garten"
 order: 2
 icon: sprout
 audience: "Für Mitglieder"
-headerImage:
-  src: "../../assets/hochbeete-abend.jpg"
-  alt: "Hochbeete mit Zucchini, Mais und Tomaten vor einer Gartenlaube mit Pergola unter bewölktem Abendhimmel."
 ---
 ## Gut miteinander Gärtnern
 
@@ -15,6 +12,8 @@ Wer im Beet sät, erntet und zwischendurch auf der Bank verschnauft, soll sich
 hier wohlfühlen. Das gilt auch für die Menschen auf der anderen Seite der
 Hecke. Lassen wir die Wege sauber und gönnen wir einander Ruhe – so bleibt
 Platz zum Gärtnern, zum Entdecken und für ein gutes Gespräch.
+
+![Hochbeete mit Zucchini, Mais und Tomaten vor einer Gartenlaube mit Pergola unter bewölktem Abendhimmel.](../../assets/hochbeete-abend.jpg)
 
 Manches wächst uns allein über den Kopf. Bei der Gemeinschaftsarbeit pflegen
 wir deshalb Wege und Anlagen zusammen. Wenn Sie mithelfen möchten oder einen
@@ -24,8 +23,8 @@ frühzeitig mit dem Verein.
 Die Gartenordnung gibt uns dafür einen gemeinsamen Rahmen: etwa für
 Ruhezeiten, den Umgang mit Abfällen oder ein Fest im Garten. Unsere
 [Hinweise zur Gartenordnung](./gartenordnung/) helfen bei der Orientierung.
-Den Stand der verbindlichen Unterlagen finden Sie bei
-[Verein & Kontakt](../verein/#formulare-und-unterlagen).
+Den Stand der verbindlichen Unterlagen finden Sie unter
+[Formulare und Unterlagen für Pächterinnen und Pächter](../verein/formulare/#für-pächterinnen-und-pächter).
 
 ## Bauen im Garten
 

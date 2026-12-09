@@ -23,4 +23,4 @@ Vergabeverfahren des Vereins. Bitte stimmen Sie die nächsten Schritte
 ab, bevor Sie Zusagen machen.
 
 [Verein & Kontakt](../../verein/)
-· [Stand der Unterlagen](../../verein/#formulare-und-unterlagen)
+· [Stand der Unterlagen](../../verein/formulare/#für-pächterinnen-und-pächter)
