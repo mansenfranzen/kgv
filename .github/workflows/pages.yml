@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        slug: [gartenzeit, klar-und-nah, sonnenbeet]
+        slug: [gartenzeit, klar-und-nah, sonnenbeet, schlicht, blattwerk]
     env:
       ASTRO_BASE: /${{ github.event.repository.name }}/${{ matrix.slug }}/
       ASTRO_SITE: https://${{ github.repository_owner }}.github.io
@@ -74,10 +74,15 @@ jobs:
         run: |
           mkdir site
           cp .github/pages/index.html site/
-          for slug in gartenzeit klar-und-nah sonnenbeet; do
-            mv "artifacts/design-$slug" "site/$slug"
+          for dir in artifacts/design-*; do
+            slug="${dir#artifacts/design-}"
+            mv "$dir" "site/$slug"
             test -f "site/$slug/index.html"
             grep -q "href=\"./$slug/\"" site/index.html
+          done
+          # Die Übersicht darf nur auf vorhandene Entwürfe verweisen.
+          for target in $(grep -oE 'href="\./[a-z0-9-]+/"' site/index.html | cut -d'"' -f2); do
+            test -f "site/${target#./}index.html"
           done
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
