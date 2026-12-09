@@ -14,7 +14,7 @@ Pages-Konfiguration oder Domain ohne Zustimmung verändern.
 ## Informationsarchitektur
 
 Priorität: Mitglieder und Pächter, Garteninteressierte, Öffentlichkeit.
-Sechs Hauptthemen mit maximal einer weiteren Inhaltsebene. „Erkennen
+Fünf Hauptthemen mit maximal einer weiteren Inhaltsebene. „Erkennen
 statt suchen“: klare Beschriftungen, wenig Ablenkung, große Bedienelemente.
 Gemeinschaft, Naturnähe, Offenheit und verständliche Sprache bewahren.
 

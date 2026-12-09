@@ -25,7 +25,7 @@ vorbereitet werden sollen.
 
 Informieren Sie sich zuerst über den Ablauf:
 
-- [Bauvorhaben besprechen](../../bauen/)
+- [Bauvorhaben besprechen](../bauen/)
 - [Gartenabgabe vorbereiten](../garten-abgeben/)
 - [Kosten und Zahlungen verstehen](../kosten/)
 - [Gartenbewerbung vorbereiten](../../garten-bekommen/)

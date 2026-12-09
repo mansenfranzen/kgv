@@ -4,7 +4,7 @@ description: "Informationen für Mitglieder, Garteninteressierte und die Nachbar
 eyebrow: "Kleingartenverein Heidelberg-Kirchheim"
 intro: "Selbst anbauen, draußen sein und gemeinsam etwas wachsen lassen. Willkommen in unserem Gartenverein."
 topicsTitle: "Was möchten Sie wissen?"
-topicsIntro: "Sechs direkte Wege zu den Informationen, die Sie brauchen."
+topicsIntro: "Fünf direkte Wege zu den Informationen, die Sie brauchen."
 membersTitle: "Gut informiert durch das Gartenjahr"
 membersIntro: "Termine, Unterlagen und die nächsten Schritte für Ihren Garten – an einem Ort."
 datesStatus: "Noch keine bestätigten Termine"
