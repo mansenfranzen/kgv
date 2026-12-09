@@ -43,10 +43,12 @@ if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${
         <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
       </aside>
       <div>
-        <article class="prose">
+        <article>
           {calendar && <DemoCalendar calendar={calendar} />}
-          {team && <TeamProfiles team={team} />}
-          <Content />
+          <div class="prose">
+            {team && <TeamProfiles team={team} />}
+            <Content />
+          </div>
         </article>
         <a class="button back-link" href={parent ? url(`${parent.id}/`) : url()}>
           <span aria-hidden="true">←</span> {parent ? `Zurück zu ${parent.data.title}` : 'Zurück zur Startseite'}

@@ -141,11 +141,12 @@ Nur drei Bereiche enthalten ausdrücklich fiktive Beispiele:
 
 - Der [Demokalender](./src/content/seiten/termine.md) zeigt Termine ab
   der aktuellen Ortszeit in Heidelberg für die nächsten zwei Jahre. Nur
-  die ersten drei stehen zusätzlich in der Vorschau. Monate mit Einträgen
-  lassen sich aufklappen; am markierten Tag sind alle Uhrzeiten und
-  Treffpunkte lesbar. Unter `calendar.events` Datum (`JJJJ-MM-TT`) und
-  Uhrzeit (`HH:MM`) als Text eintragen. Ohne JavaScript gilt der Stand
-  beim Build, sonst wird die Auswahl beim Öffnen aktualisiert.
+  die ersten drei stehen zusätzlich in der Vorschau. Die lokal gebündelte
+  [FullCalendar-Monatsansicht](https://fullcalendar.io/) lässt sich auch durch
+  leere Monate blättern; ein Klick auf einen Termin zeigt Uhrzeit und
+  Treffpunkt. Ohne JavaScript sind die Termine als chronologische Liste
+  zum Stand des Builds lesbar. Unter `calendar.events` Datum (`JJJJ-MM-TT`)
+  und Uhrzeit (`HH:MM`) als Text eintragen.
 - Die [Dokumententabelle](./src/content/seiten/mein-garten/formulare.md)
   verlinkt [lokale TXT-Muster](./public/muster/). Jede Datei ist auch nach
   dem Herunterladen als ungültiges Beispiel erkennbar.
@@ -210,8 +211,8 @@ werden, auch wenn er einen anderen Port verwendet: Astro erlaubt nur eine
 Preview-Instanz pro Projekt. Port 4321 muss ebenfalls frei sein. Desktop, Mobilgerät
 und Bedienung ohne JavaScript werden geprüft. Automatische Axe-Checks
 ergänzen die Prüfung, ersetzen aber keinen manuellen
-Barrierefreiheitstest. Es gibt keine Client-JavaScript-Abhängigkeit,
-externen Schriften, Tracker oder Cookie-Banner.
+Barrierefreiheitstest. Alle Inhalte bleiben ohne Client-JavaScript lesbar.
+Es gibt keine externen Schriften, Tracker oder Cookie-Banner.
 
 ## Technik und Zusammenarbeit
 
