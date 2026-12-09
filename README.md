@@ -25,7 +25,8 @@ Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
 gewünschten Branch wählen, nicht alle Design-Branches zusammenführen.
 
 Die [Logoauswahl](./entwuerfe/logos/README.md) zeigt fünf Vorschläge je
-Design. Die Entwürfe sind nur im Repository hinterlegt, nicht in der Website.
+Design für Gartenzeit, Klar & nah und Sonnenbeet. Zu sehen sind sie auf der
+Übersichtsseite der Vorschau, nicht in den Entwürfen selbst.
 
 ## Lokal ansehen
 

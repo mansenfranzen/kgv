@@ -1,6 +1,6 @@
 # Logoauswahl · Kleingartenverein Heidelberg-Kirchheim
 
-Fünf Vorschläge je Design, noch kein offizielles Vereinszeichen. Zum Vergleichen hat jede Reihe einen festen Schriftzug; nur das Bildzeichen wechselt. **Nr. 05** erzählt jeweils etwas aus Heidelberg-Kirchheim. Alle Grafiken sind eigenständige SVGs ohne externe Schriften oder Bilder. Sie liegen nur hier im Repo, nicht in der Website.
+Fünf Vorschläge je Design, noch kein offizielles Vereinszeichen. Zum Vergleichen hat jede Reihe einen festen Schriftzug; nur das Bildzeichen wechselt. **Nr. 05** erzählt jeweils etwas aus Heidelberg-Kirchheim. Alle Grafiken sind eigenständige SVGs ohne externe Schriften oder Bilder. Die Entwürfe selbst enthalten sie nicht; gezeigt werden sie auf der [Übersichtsseite der Vorschau](https://mansenfranzen.github.io/kgv/#logos). Neue oder geänderte Logos dort in [`.github/pages/index.html`](../../.github/pages/index.html) nachtragen; `pages.yml` prüft, dass jede SVG verlinkt ist.
 
 ## Gartenzeit
 
