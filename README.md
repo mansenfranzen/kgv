@@ -22,6 +22,9 @@ betonen Naturnähe; die Navigation bleibt sachlich und gut lesbar.
 Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
 gewünschten Branch wählen, nicht alle Design-Branches zusammenführen.
 
+Die [Logoauswahl](./entwuerfe/logos/README.md) zeigt fünf Vorschläge je
+Design. Die Entwürfe sind nur im Repository hinterlegt, nicht in der Website.
+
 ## Lokal ansehen
 
 Voraussetzungen: Node.js ab 22.23.4 (empfohlen: Node 24), npm und Git.
