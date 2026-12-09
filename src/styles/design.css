@@ -1,3 +1,209 @@
 @layer design {
-  .base-hero { max-width: 800px; }
+  :root {
+    --ink: #24331f;
+    --muted: #4b5841;
+    --accent: #2c5a30;
+    --paper: #f7f2e3;
+    --surface: #fffdf5;
+    --soft: #e8eed9;
+    --line: #c9d2b0;
+    --forest: #1f3b25;
+    --leaf: #5f8f3a;
+    --moss: #d9e4c0;
+    --heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --radius: 8px;
+    --tab: 4px 22px 4px 22px;
+    --frame: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--line);
+  }
+  ::selection { background: #cfdcab; color: var(--ink); }
+  h1 { font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+  h2 { font-weight: 500; letter-spacing: -.01em; }
+  h3 { font-family: var(--heading); font-weight: 600; }
+  .eyebrow { margin-bottom: 10px; font-family: var(--heading); font-size: 1.08rem; font-style: italic; font-weight: 400; letter-spacing: .01em; text-transform: none; color: var(--accent); }
+  .eyebrow::before, .section-heading .eyebrow::after, .article-header .eyebrow::after { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 10px; background: url('./blattwerk/blatt.svg') no-repeat center / contain; vertical-align: -2px; }
+  .section-heading .eyebrow::after, .article-header .eyebrow::after { margin: 0 0 0 10px; transform: scaleX(-1); }
+  .button { gap: 20px; border-radius: var(--tab); font-weight: 700; letter-spacing: .01em; }
+  .button:hover { border-color: var(--forest); background: var(--forest); filter: none; }
+  .text-link { color: var(--accent); }
+
+  .preview-banner { background: var(--forest); color: #f1ecd8; }
+  .site-header { position: relative; z-index: 2; border-bottom: 0; }
+  .site-header::after { content: ''; position: absolute; top: calc(100% - 11px); left: 0; right: 0; height: 22px; background: url('./blattwerk/ranke.svg') repeat-x left center / 240px 22px; pointer-events: none; }
+  .header-main { padding-block: 22px 6px; }
+  .brand-mark { width: 52px; height: 52px; border-radius: 0 100% 0 100%; }
+  .brand strong { font-family: var(--heading); font-size: 1.2rem; font-weight: 600; }
+  .brand > span > span { font-family: var(--heading); font-size: .92rem; font-style: italic; }
+  .header-motto { font-size: 1.05rem; font-style: italic; color: var(--accent); }
+  .header-contact { color: var(--accent); }
+  .desktop-nav { flex-wrap: wrap; justify-content: center; gap: 0 34px; padding-block: 2px 22px; }
+  .desktop-nav a { position: relative; padding-block: 12px; border-bottom: 0; font-size: .92rem; color: var(--ink); }
+  .desktop-nav a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 2px; }
+  .desktop-nav a[aria-current] { color: var(--accent); }
+  .desktop-nav a[aria-current]::after { content: ''; position: absolute; bottom: 1px; left: 50%; width: 24px; height: 12px; margin-left: -12px; border-radius: 0 100% 0 100%; background: var(--leaf); }
+  .mobile-menu summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 10px 20px; border: 1.5px solid var(--accent); border-radius: var(--tab); background: var(--surface); color: var(--accent); list-style: none; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu nav a { border-top: 1px dashed var(--line); }
+  .mobile-menu nav a[aria-current] { background: var(--soft); color: var(--accent); }
+
+  .leaf-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-block: 88px 56px; }
+  .leaf-hero-text > * + * { margin-top: 22px; }
+  .leaf-hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem); }
+  .leaf-line { display: block; }
+  .leaf-line + .leaf-line { color: var(--accent); font-style: italic; }
+  .leaf-hero .lead { max-width: 46ch; }
+  .arch { position: relative; width: 77%; margin-inline: auto; }
+  .arch::after { content: ''; position: absolute; z-index: 2; top: 0; left: 0; width: 130%; aspect-ratio: 520 / 620; translate: -11.54% -9.68%; background: url('./blattwerk/rankbogen.svg') no-repeat center / 100% 100%; pointer-events: none; }
+  .arch .title-slide > img { height: auto; aspect-ratio: 4 / 5; border-radius: 999px 999px 6px 6px; box-shadow: 0 0 0 2px var(--leaf), 0 0 0 9px var(--surface), 0 0 0 10px var(--line); }
+  .arch .title-slide > figcaption { padding-top: 24px; text-align: center; font-family: var(--heading); font-size: 1rem; font-style: italic; color: var(--muted); }
+  #titelbild-1 > img { object-position: 24% 55%; }
+
+  .section-heading { display: block; margin-bottom: 44px; text-align: center; }
+  .section-heading > p { max-width: 56ch; margin: 14px auto 0; font-size: 1rem; }
+  .section-heading::after { content: ''; display: block; height: 30px; margin-top: 20px; background: url('./blattwerk/zweig.svg') no-repeat center / 140px 30px; }
+
+  .topic-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 34px 26px; }
+  .topic-card { grid-column: span 2; padding: 28px 26px 76px; border-radius: 6px; box-shadow: var(--frame); }
+  .topic-card:nth-child(n + 4) { grid-column: span 3; flex-direction: row; align-items: center; gap: 30px; padding: 28px 92px 34px 26px; }
+  .topic-card:hover { border-color: var(--accent); background: var(--surface); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--accent); }
+  .topic-card::before { content: ''; flex: none; width: 110px; height: 120px; margin-bottom: 16px; background: no-repeat left center / contain; }
+  .topic-card:nth-child(n + 4)::before { margin-bottom: 0; }
+  .topic-card:nth-child(1)::before { background-image: url('./blattwerk/pusteblume.svg'); }
+  .topic-card:nth-child(2)::before { background-image: url('./blattwerk/sonnenblume.svg'); }
+  .topic-card:nth-child(3)::before { background-image: url('./blattwerk/setzling.svg'); }
+  .topic-card:nth-child(4)::before { background-image: url('./blattwerk/strauss.svg'); }
+  .topic-card:nth-child(5)::before { background-image: url('./blattwerk/nistkasten.svg'); }
+  .topic-card::after { content: ''; position: absolute; top: -11px; left: 50%; width: 90px; height: 24px; margin-left: -45px; background: rgb(222 196 132 / .55); box-shadow: 0 1px 2px rgb(36 51 31 / .15); transform: rotate(-2deg); }
+  .topic-card:nth-child(even)::after { transform: rotate(2deg); }
+  .topic-icon { display: none; }
+  .topic-number { display: block; position: absolute; top: 24px; right: 26px; font-family: var(--heading); font-size: .95rem; font-style: italic; color: var(--muted); }
+  .topic-number::before { content: 'Nr. '; }
+  .topic-audience { margin-bottom: 4px; font-family: var(--heading); font-size: 1rem; font-style: italic; color: var(--accent); }
+  .topic-card h3 { margin-bottom: 8px; font-size: 1.5rem; }
+  .topic-description { max-width: 34ch; font-size: .92rem; }
+  .topic-arrow { top: auto; right: 22px; bottom: 22px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--tab); background: var(--accent); color: #fff; font-size: 1.1rem; }
+  .topic-card:hover .topic-arrow { background: var(--forest); }
+
+  .leaf-band { position: relative; display: flow-root; background: var(--soft); }
+  .leaf-band::before, .leaf-band::after { content: ''; position: absolute; left: 0; right: 0; height: 22px; background: url('./blattwerk/ranke.svg') repeat-x left center / 240px 22px; pointer-events: none; }
+  .leaf-band::before { top: -11px; }
+  .leaf-band::after { bottom: -11px; transform: scaleY(-1); }
+  .member-section { margin-block: 76px; }
+  .member-grid { gap: 22px; }
+  .dates-card, .notice-card { padding: 34px 36px; }
+  .dates-card { border-radius: 6px; box-shadow: var(--frame); }
+  .notice-card { border: 0; border-radius: 4px 72px 4px 72px; background: var(--moss) url('./blattwerk/blattumriss.svg') no-repeat right 10px bottom 10px / 150px; }
+  .label { font-family: var(--heading); font-size: 1rem; font-style: italic; color: var(--accent); }
+  .documents-link { border: 1.5px dashed var(--accent); border-radius: 6px; background: var(--surface); }
+  .documents-link:hover { background: var(--surface); border-style: solid; }
+  .documents-link > span:last-child { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: var(--tab); background: var(--accent); color: #fff; }
+
+  .garden-intro { gap: 64px; align-items: center; overflow: visible; margin-block: 88px 96px; background: transparent; border-radius: 0; }
+  .intro-photo { min-height: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px 150px 10px 150px; background: var(--surface); }
+  .intro-photo img { height: 440px; border-radius: 4px 140px 4px 140px; }
+  .photo-caption { bottom: 32px; left: 32px; padding: 6px 14px; border: 1px solid var(--line); font-family: var(--heading); font-size: .85rem; font-style: italic; color: var(--ink); background: var(--surface); }
+  .intro-copy { padding: 16px 8px; }
+
+  .site-footer { position: relative; background: var(--forest); color: #f1ecd8; padding-block: 56px 20px; }
+  .site-footer::before { content: ''; position: absolute; bottom: calc(100% - 1px); left: 0; right: 0; height: 64px; background: url('./blattwerk/wiese.svg') repeat-x left bottom / 480px 64px; pointer-events: none; }
+  .footer-title { font-weight: 500; }
+  .footer-bottom { border-top: 1px dashed rgb(241 236 216 / .4); color: #d9d3bb; }
+
+  .breadcrumbs { justify-content: center; margin-bottom: 36px; font-family: var(--heading); font-size: .95rem; font-style: italic; }
+  .article-header { max-width: none; margin-bottom: 56px; text-align: center; }
+  .article-header h1 { margin-bottom: 20px; font-size: clamp(2.2rem, 4.2vw, 3.3rem); }
+  .article-header h1::after { content: ''; display: block; height: 26px; margin: 16px auto 0; background: url('./blattwerk/titelranke.svg') no-repeat center / 180px 26px; }
+  .article-header .lead { margin-inline: auto; }
+  .article-grid { justify-content: center; }
+  .news-feed article { border-bottom: 1px dashed var(--line); }
+  .news-feed h3 { font-size: 1.55rem; }
+  .post-cover { margin: 6px 6px 20px; border-radius: 6px 40px 6px 40px; box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line); }
+  .page-index { padding: 26px 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: var(--frame); }
+  .page-index a { padding-left: 26px; background: url('./blattwerk/blatt.svg') no-repeat 0 center / 14px 14px; }
+  .prose h2 { font-size: 1.8rem; }
+  .prose h2::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .4em; border-radius: 0 80% 0 80%; background: var(--leaf); vertical-align: .05em; }
+  .prose > ul:not([class]) { padding-left: 1.7em; list-style-image: url('./blattwerk/blatt.svg'); }
+  .prose > ul:not([class]) > li { padding-left: .2em; }
+  .prose li::marker { color: var(--accent); font-weight: 700; }
+  .prose a { text-decoration-color: var(--leaf); }
+  .prose p > img:only-child { margin: 7px; border-radius: 6px 56px 6px 56px; box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line); }
+  .prose td { background: var(--surface); }
+  .prose th { background: var(--soft); font-family: var(--heading); color: var(--accent); }
+  .team-profiles li { border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--frame); padding: 26px 24px; }
+  .team-profiles img { margin: 4px; border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--leaf); }
+  .team-profiles .team-role { margin-top: 20px; font-family: var(--heading); font-style: italic; font-weight: 400; color: var(--accent); }
+  .prose .photo-gallery ul { column-gap: 30px; }
+  .prose .photo-gallery li { padding: 6px; }
+  .photo-gallery img { border-radius: 6px 48px 6px 48px; box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line); }
+  .photo-gallery figcaption { padding-top: 16px; text-align: center; font-family: var(--heading); font-style: italic; }
+  .calendar-agenda li { position: relative; border-left: 0; padding: 4px 14px 4px 34px; }
+  .calendar-agenda li::before { content: ''; position: absolute; top: 8px; left: 6px; width: 18px; height: 18px; background: url('./blattwerk/blatt.svg') no-repeat center / contain; }
+  .calendar-day { border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--frame); }
+  .calendar-day::backdrop { background: rgb(36 51 31 / .5); }
+  [data-month-view]:not(:empty) {
+    --fc-monarch-background: var(--surface);
+    --fc-monarch-foreground: var(--ink);
+    --fc-monarch-border: var(--line);
+    --fc-monarch-highlight: #e8eed9;
+    --fc-monarch-primary-over: #234a27;
+    --fc-monarch-primary-down: #1f3b25;
+    --fc-monarch-secondary: var(--soft);
+    --fc-monarch-secondary-foreground: var(--ink);
+    --fc-monarch-secondary-over: #dbe5c4;
+    --fc-monarch-secondary-down: #cfdcb3;
+    --fc-monarch-selected: var(--accent);
+    --fc-monarch-selected-over: #234a27;
+    --fc-monarch-selected-down: #1f3b25;
+    --fc-monarch-tertiary: var(--accent);
+    --fc-monarch-tertiary-foreground: #fff;
+    --fc-monarch-tertiary-over: #234a27;
+    --fc-monarch-tertiary-down: #1f3b25;
+  }
+
+  @media (max-width: 1050px) {
+    .desktop-nav { gap: 0 20px; }
+    .desktop-nav a { font-size: .84rem; }
+    .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topic-card, .topic-card:nth-child(n + 4) { grid-column: auto; flex-direction: column; align-items: start; gap: 0; padding: 28px 26px 76px; }
+    .topic-card:nth-child(n + 4)::before { margin-bottom: 16px; }
+    .topic-card:nth-child(5) { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 30px; padding: 28px 92px 34px 26px; }
+    .topic-card:nth-child(5)::before { margin-bottom: 0; }
+    .garden-intro { gap: 40px; }
+    .intro-copy { padding: 16px 8px; }
+  }
+  @media (max-width: 900px) {
+    .leaf-hero { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-block: 60px 40px; }
+    .arch { width: min(78%, 400px); }
+  }
+  @media (max-width: 760px) {
+    .header-main { padding-block: 18px 4px; }
+    .mobile-menu { padding-bottom: 12px; }
+    .leaf-hero { margin-block: 44px 36px; }
+    .section-heading { margin-bottom: 36px; }
+    .section-heading > p { margin-top: 14px; }
+    .topic-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .topic-card, .topic-card:nth-child(n + 4), .topic-card:nth-child(5) { grid-column: auto; flex-direction: row; align-items: center; gap: 18px; padding: 20px 70px 22px 18px; }
+    .topic-card::before, .topic-card:nth-child(n + 4)::before { width: 78px; height: 86px; margin: 0; }
+    .topic-card h3 { font-size: 1.3rem; }
+    .topic-description { font-size: .86rem; }
+    .topic-number { top: 14px; right: 16px; }
+    .topic-arrow { right: 16px; bottom: 16px; width: 36px; height: 36px; }
+    .member-section { margin-block: 56px; }
+    .dates-card, .notice-card { padding: 28px 24px; }
+    .notice-card { border-radius: 4px 48px 4px 48px; }
+    .garden-intro { gap: 28px; margin-block: 64px 80px; }
+    .intro-photo { height: auto; padding: 10px; border-radius: 8px 90px 8px 90px; }
+    .intro-photo img { height: 300px; border-radius: 4px 82px 4px 82px; }
+    .photo-caption { bottom: 26px; left: 26px; }
+    .intro-copy { padding: 0 4px; }
+    .article-header { margin-bottom: 36px; }
+    .page-index { padding: 22px 20px; }
+    .breadcrumbs { margin-bottom: 26px; }
+  }
+  @media (max-width: 420px) {
+    .topic-card, .topic-card:nth-child(n + 4), .topic-card:nth-child(5) { gap: 14px; padding: 18px 60px 20px 14px; }
+    .topic-card::before, .topic-card:nth-child(n + 4)::before { width: 64px; height: 72px; }
+    .topic-number { display: none; }
+    .topic-arrow { right: 12px; bottom: 12px; }
+    .topic-audience { margin-bottom: 4px; }
+  }
 }
