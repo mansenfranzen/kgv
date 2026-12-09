@@ -37,11 +37,16 @@ const seiten = defineCollection({
 
 const start = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/start' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     eyebrow: z.string(),
     intro: z.string(),
+    titleImages: z.array(z.object({
+      src: image(),
+      alt: z.string().min(1),
+      caption: z.string().min(1),
+    })).min(2),
     topicsTitle: z.string(),
     topicsIntro: z.string(),
     membersTitle: z.string(),

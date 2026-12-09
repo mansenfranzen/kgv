@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
+import TitleGallery from '../components/TitleGallery.astro';
 import { homeContent, url } from '../lib/site';
 import { Image } from 'astro:assets';
 import harvest from '../assets/kartoffelernte.jpg';
@@ -24,6 +25,9 @@ const content = await homeContent();
         <a href={url('mein-garten/formulare/')}><Icon name="sprout" /><span><strong>Unterlagen finden</strong><span>Formulare, Regeln und Abläufe</span></span><span aria-hidden="true">→</span></a>
         <a href={url('mein-garten/bauen/')}><Icon name="tools" /><span><strong>Bauvorhaben klären</strong><span>Erst fragen, dann bauen</span></span><span aria-hidden="true">→</span></a>
       </nav>
+    </div>
+    <div class="container service-gallery">
+      <TitleGallery images={content.titleImages} sizes="(max-width: 1280px) 100vw, 1200px" />
     </div>
   </section>
   <div class="orientation-strip">

@@ -17,6 +17,8 @@
   .preview-banner { background: #eef3f6; color: #415769; }
   .service-hero { background: #173f58; color: #fff; padding-block: 58px; }
   .service-hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 85px; align-items: center; }
+  .service-gallery { margin-top: 32px; }
+  .service-gallery .title-slide > img { height: clamp(240px, 30vw, 360px); border-radius: 0; }
   .service-intro h1 { font-size: clamp(2.4rem, 4.1vw, 3.5rem); max-width: 15ch; }
   .service-intro .eyebrow { color: #ddeb8c; font-size: .68rem; }
   .service-intro .lead { color: #edf3f6; font-size: 1rem; margin-block: 24px; max-width: 44ch; }
