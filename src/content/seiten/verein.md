@@ -5,6 +5,26 @@ navTitle: "Verein & Kontakt"
 order: 5
 icon: people
 audience: "Für alle"
+team:
+  title: "Vorstand und Funktionäre"
+  notice: "Musterprofile zur Vorschau: Namen, gezeichnete Porträts und Selbstvorstellungen sind erfunden. Sie zeigen nicht die tatsächlichen Ansprechpersonen des Vereins."
+  members:
+    - name: "Mira Linden"
+      role: "Vorsitzende · Vorstand"
+      portrait: "../../assets/muster/mira.svg"
+      intro: "Ich höre gern zu und bringe Menschen an einen Tisch. Mein Lieblingsmoment ist der erste Rundgang zwischen den Beeten."
+    - name: "Jan Klee"
+      role: "Kassenwart · Vorstand"
+      portrait: "../../assets/muster/jan.svg"
+      intro: "Ich mag übersichtliche Zahlen genauso wie ordentlich beschriftete Saatguttüten. Abrechnungen erkläre ich am liebsten Schritt für Schritt."
+    - name: "Toni Aster"
+      role: "Gartenfachberatung"
+      portrait: "../../assets/muster/toni.svg"
+      intro: "Ich probiere aus, welche Kräuter auch mit wenig Wasser gut wachsen. Meine Erfahrungen teile ich gern direkt am Beet."
+    - name: "Nora Hain"
+      role: "Betreuung des Vereinsheims"
+      portrait: "../../assets/muster/nora.svg"
+      intro: "Ich mag es, wenn aus einem leeren Raum ein Treffpunkt wird. Am liebsten plane ich den großen Tisch, an dem alle Platz finden."
 ---
 ## So erreichen Sie uns
 
@@ -49,7 +69,7 @@ Besuch Rücksicht und beachten Sie die Regeln vor Ort.
 
 ## Vereinsunterlagen
 
-Satzung, Beitragsordnung und weitere freigegebene Unterlagen werden
-zentral bereitgestellt, sobald aktuelle Originale vorliegen.
+In der Dokumentenübersicht können Sie eine ausdrücklich als Muster
+gekennzeichnete Satzung ansehen. Freigegebene Originale liegen noch nicht vor.
 
-[Zum Stand der Unterlagen](../mein-garten/formulare/)
+[Zu den Musterunterlagen](../mein-garten/formulare/)

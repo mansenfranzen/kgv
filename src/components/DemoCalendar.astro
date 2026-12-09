@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  calendar: NonNullable<CollectionEntry<'seiten'>['data']['calendar']>;
+}
+const { calendar } = Astro.props;
+const events = [...calendar.events].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+const months = Map.groupBy(events, (event) => event.date.slice(0, 7));
+const monthFormat = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayFormat = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+
+function weeksOf(first: Date) {
+  const offset = (first.getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  return Array.from({ length: Math.ceil((offset + days) / 7) }, (_, week) =>
+    weekdays.map((_, column) => {
+      const day = week * 7 + column - offset + 1;
+      return day > 0 && day <= days ? day : null;
+    })
+  );
+}
+---
+<section aria-labelledby="demokalender">
+  <h2 id="demokalender">{calendar.title}</h2>
+  <p>{calendar.notice}</p>
+  {Array.from(months, ([month, entries]) => {
+    const first = new Date(`${month}-01T00:00:00Z`);
+    const byDate = Map.groupBy(entries, (event) => event.date);
+    return (
+      <section class="calendar-month" aria-labelledby={`monat-${month}`}>
+        <h3 id={`monat-${month}`}>{monthFormat.format(first)}</h3>
+        <div class="calendar-layout">
+          <table class="month-grid" aria-labelledby={`monat-${month}`}>
+            <thead><tr>{weekdays.map((name) => <th scope="col"><abbr title={name}>{name.slice(0, 2)}</abbr></th>)}</tr></thead>
+            <tbody>{weeksOf(first).map((week) => <tr>{week.map((day) => {
+              if (day === null) return <td></td>;
+              const date = `${month}-${String(day).padStart(2, '0')}`;
+              const onDay = byDate.get(date);
+              return <td>{onDay
+                ? <a href={`#tag-${date}`} aria-label={`${dayFormat.format(new Date(date))}: ${onDay.map((event) => event.title).join(', ')}`}>{day}</a>
+                : day}</td>;
+            })}</tr>)}</tbody>
+          </table>
+          <ul class="calendar-agenda">
+            {Array.from(byDate, ([date, dayEvents]) => (
+              <li id={`tag-${date}`} tabindex="-1">
+                <strong><time datetime={date}>{dayFormat.format(new Date(date))}</time></strong>
+                {dayEvents.map((event) => <p>
+                  <time datetime={`${date}T${event.time}`}>{event.time} Uhr</time> · {event.title}<br />
+                  <span>{event.place}</span>
+                </p>)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+</section>

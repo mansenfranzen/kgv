@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  team: NonNullable<CollectionEntry<'seiten'>['data']['team']>;
+}
+const { team } = Astro.props;
+---
+<section aria-labelledby="vereinsteam">
+  <h2 id="vereinsteam">{team.title}</h2>
+  <p>{team.notice}</p>
+  <ul class="team-profiles">
+    {team.members.map((member) => (
+      <li>
+        <Image src={member.portrait} alt={`Gezeichnetes Musterporträt von ${member.name}`} width={88} height={88} loading="lazy" />
+        <p class="team-role">{member.role}</p>
+        <h3>{member.name}</h3>
+        <p>{member.intro}</p>
+      </li>
+    ))}
+  </ul>
+</section>

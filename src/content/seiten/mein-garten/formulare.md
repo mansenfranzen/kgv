@@ -1,25 +1,29 @@
 ---
 title: "Formulare und Unterlagen"
-description: "Eine zentrale Übersicht der benötigten Unterlagen – mit ehrlichem Veröffentlichungsstand."
+description: "Musterdateien zum Kennenlernen und der Stand der noch fehlenden Vereinsunterlagen."
 parent: mein-garten
 ---
-## Noch keine Downloads verfügbar
+## Musterunterlagen zum Herunterladen
 
-Für diese Vorschau liegen keine freigegebenen Originalformulare vor.
-Deshalb gibt es hier keine scheinbaren Download-Knöpfe oder
-nachgebauten Anträge. Diese Übersicht zeigt, welche Unterlagen
-vorbereitet werden sollen.
+**Nur zur Demonstration:** Diese Textdateien sind keine gültigen Formulare
+oder Vereinssatzungen. Bitte nicht ausfüllen oder einreichen. Die Links
+laden die jeweilige Musterdatei herunter.
 
-| Bereich | Geplante Unterlagen | Stand |
-| --- | --- | --- |
-| Verein | Satzung, Beitragsordnung | Originale fehlen |
-| Gartennutzung | Gartenordnung, Wasser- und Gemeinschaftsarbeitsregeln | Originale fehlen |
-| Zahlungen | SEPA-Mandat einschließlich Datenschutzhinweisen | Original fehlt |
-| Änderungen | Persönliche Daten, Bankverbindung | Verfahren freigeben |
-| Schäden | Schadens- und Störungsmeldung | Verfahren freigeben |
-| Gartenabgabe | Kündigung, Rückgabe, Wertermittlung | Originale fehlen |
-| Bauen | Bauantrag, Anleitung, Skizzenvorlage | Originale fehlen |
-| Vereinsheim | Mietanfrage, Bedingungen, Hausordnung | Originale fehlen |
+| Musterdatei | Was finde ich darin? |
+| --- | --- |
+| <a href="../../muster/satzung-muster.txt" download>Satzung (TXT)</a> | Ein Beispiel für den Aufbau einer Satzung mit Abschnitt und Erläuterung. |
+| <a href="../../muster/bauantrag-muster.txt" download>Bauantrag (TXT)</a> | Eine erfundene Projektskizze für ein Kräuterbeet. |
+| <a href="../../muster/mietanfrage-muster.txt" download>Mietanfrage Vereinsheim (TXT)</a> | Ein Lesebeispiel für Anlass, Raumnutzung und offene Fragen. |
+
+## Welche Originale fehlen noch?
+
+Für keine der Musterdateien liegt hier ein freigegebenes Original vor.
+Auch für weitere Unterlagen steht die Veröffentlichung noch aus:
+
+- Beitrags- und Gartenordnung, Wasser- und Gemeinschaftsarbeitsregeln
+- SEPA-Mandat mit Datenschutzhinweisen und Änderungen persönlicher Daten
+- Schadens- und Störungsmeldung, Gartenabgabe und Wertermittlung
+- Bauanleitung, Skizzenvorlage sowie Mietbedingungen und Hausordnung
 
 ## Welcher Weg ist bis dahin vorgesehen?
 
