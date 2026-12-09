@@ -160,6 +160,11 @@ offiziellen Start klären (siehe unten).
   das Bild, ohne zu scrollen oder den Tastaturfokus zu versetzen. Die
   Auswahl mit Tab und Pfeiltasten funktioniert auch ohne JavaScript.
 - Themenseiten: [`src/content/seiten/`](./src/content/seiten/).
+- Beiträge für **Neues & Termine** in [`src/content/seiten/termine/`](./src/content/seiten/termine/)
+  als Markdown-Unterseiten mit `parent: termine` anlegen. `title` und
+  `description` ergeben Überschrift und Teaser; `post.author` und
+  `post.date` (Text im Format `JJJJ-MM-TT`) stehen auf Übersicht und
+  Leseseite. Die Übersicht zeigt die neuesten Beiträge zuerst.
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.
 - Fotogalerien: Frontmatter-Feld `gallery` einer Themenseite mit `title`
@@ -180,7 +185,8 @@ Nur drei Bereiche enthalten ausdrücklich fiktive Beispiele:
 
 - Der [Demokalender](./src/content/seiten/termine.md) zeigt Termine ab
   der aktuellen Ortszeit in Heidelberg für die nächsten zwei Jahre. Nur
-  die ersten drei stehen zusätzlich in der Vorschau. Die lokal gebündelte
+  die ersten drei stehen in der Terminspalte über dem Kalender, neben den
+  aktuellen Beiträgen. Die lokal gebündelte
   [FullCalendar-Monatsansicht](https://fullcalendar.io/) lässt sich auch durch
   leere Monate blättern; ein Klick auf einen Termin zeigt Uhrzeit und
   Treffpunkt. Ohne JavaScript sind die Termine als chronologische Liste
