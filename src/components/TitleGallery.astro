@@ -7,20 +7,21 @@ interface Props {
   sizes: string;
 }
 const { images, sizes } = Astro.props;
-const slideId = (index: number) => `titelbild-${(index + images.length) % images.length + 1}`;
+const slideId = (index: number) => `titelbild-${index + 1}`;
 ---
 <section class="title-gallery" aria-label="Titelbilder aus dem Garten">
   {images.map((image, index) => (
     <figure class="title-slide" id={slideId(index)} tabindex="-1">
       <Image src={image.src} alt={image.alt} widths={[480, 800, 1216]} sizes={sizes} width={1216}
         format="webp" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
-      <figcaption class="title-toolbar">
-        <span><span class="title-counter">Bild {index + 1} von {images.length}</span>{image.caption}</span>
-        <span class="title-controls">
-          <a href={`#${slideId(index - 1)}`} aria-label="Zurück zum vorherigen Titelbild"><span aria-hidden="true">←</span> Zurück</a>
-          <a href={`#${slideId(index + 1)}`} aria-label="Weiter zum nächsten Titelbild">Weiter <span aria-hidden="true">→</span></a>
-        </span>
-      </figcaption>
+      <nav class="title-dots" aria-label="Titelbild auswählen">
+        {images.map((target, targetIndex) => (
+          <a href={`#${slideId(targetIndex)}`}
+            aria-label={`Bild ${targetIndex + 1} von ${images.length}: ${target.caption}`}
+            aria-current={targetIndex === index ? 'true' : undefined}></a>
+        ))}
+      </nav>
+      <figcaption>{image.caption}</figcaption>
     </figure>
   ))}
 </section>
