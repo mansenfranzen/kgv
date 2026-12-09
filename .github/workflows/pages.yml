@@ -1,0 +1,98 @@
+name: GitHub Pages
+
+on:
+  workflow_run:
+    workflows: [Website-Artefakte]
+    types: [completed]
+    branches: [main, 'design/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Entwurf ${{ matrix.slug }} bauen und prüfen
+    # Nur vom Standardbranch und nur nach erfolgreichen Push-Builds veröffentlichen.
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        slug: [gartenzeit, klar-und-nah, sonnenbeet]
+    env:
+      ASTRO_BASE: /${{ github.event.repository.name }}/${{ matrix.slug }}/
+      ASTRO_SITE: https://${{ github.repository_owner }}.github.io
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: design/${{ matrix.slug }}
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Navigation im Unterpfad prüfen
+        run: npm test
+      - name: Stand notieren
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: echo "- \`design/$SLUG\` @ \`$(git rev-parse --short HEAD)\` → \`$ASTRO_BASE\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: design-${{ matrix.slug }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  assemble:
+    name: Pages-Artefakt zusammenstellen
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: .github/pages
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: design-*
+          path: artifacts
+      - name: Übersicht und Entwürfe zusammenführen
+        run: |
+          mkdir site
+          cp .github/pages/index.html site/
+          for slug in gartenzeit klar-und-nah sonnenbeet; do
+            mv "artifacts/design-$slug" "site/$slug"
+            test -f "site/$slug/index.html"
+            grep -q "href=\"./$slug/\"" site/index.html
+          done
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site/
+
+  deploy:
+    name: Auf GitHub Pages veröffentlichen
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

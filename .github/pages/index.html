@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Drei Gestaltungsentwürfe für die Website des Kleingartenvereins Heidelberg-Kirchheim zur Abstimmung." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#244b38" />
+    <title>Entwürfe zur Abstimmung · KGV Kirchheim</title>
+    <style>
+      :root {
+        --ink: #23372d;
+        --muted: #546259;
+        --accent: #28553d;
+        --paper: #fafbf8;
+        --line: #d7dfd4;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { width: min(1100px, calc(100% - 40px)); margin: 56px auto; }
+      h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; line-height: 1.16; margin: 0; }
+      h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.03em; }
+      h2 { font-size: 1.6rem; }
+      p { margin: 0; }
+      .lead { margin-top: 16px; max-width: 62ch; color: var(--muted); font-size: 1.1rem; }
+      .notice { margin-top: 24px; padding: 16px 20px; border-left: 4px solid #a4481e; background: #fff; max-width: 70ch; }
+      ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      li { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+      li p { color: var(--muted); flex-grow: 1; }
+      a { color: inherit; text-underline-offset: .22em; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 24px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+      .button:hover { text-decoration: underline; filter: brightness(.92); }
+      :focus-visible { outline: 3px solid #a4481e; outline-offset: 5px; box-shadow: 0 0 0 5px #fff; }
+      footer { margin-top: 40px; color: var(--muted); font-size: .95rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kleingartenverein Heidelberg-Kirchheim</h1>
+      <p class="lead">Drei Gestaltungsentwürfe mit denselben Themen und Inhalten. Bitte einen Entwurf öffnen und vergleichen.</p>
+      <p class="notice"><strong>Nur zur Abstimmung, noch kein offizieller Vereinsauftritt.</strong> Termine, Musterdokumente und Vereinsprofile sind ausdrücklich fiktive Beispiele.</p>
+      <ul>
+        <li>
+          <h2>Gartenzeit</h2>
+          <p>Ruhiges Grün, warme Papierflächen, große Gartenbilder und einladende Themenkarten.</p>
+          <a class="button" href="./gartenzeit/">Entwurf Gartenzeit ansehen</a>
+        </li>
+        <li>
+          <h2>Klar &amp; nah</h2>
+          <p>Sachliches Serviceportal, blaue Akzente, große direkte Wege für Mitglieder.</p>
+          <a class="button" href="./klar-und-nah/">Entwurf Klar &amp; nah ansehen</a>
+        </li>
+        <li>
+          <h2>Sonnenbeet</h2>
+          <p>Verspielt und warm: Sonnengelb, Tonrot und Moosgrün, runde Formen, Wellenkanten und bunte Themenkarten.</p>
+          <a class="button" href="./sonnenbeet/">Entwurf Sonnenbeet ansehen</a>
+        </li>
+      </ul>
+      <footer>
+        <p>Quelltext und Hinweise: <a href="https://github.com/mansenfranzen/kgv">github.com/mansenfranzen/kgv</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
