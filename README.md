@@ -31,7 +31,10 @@ npm ci
 npm run dev
 ```
 
-Danach <http://localhost:4321> öffnen. Beenden mit `Strg+C`.
+Danach <http://127.0.0.1:4321/> öffnen. Im VS-Code-Dev-Container
+unter **Ports** die lokale Adresse des Astro-Ports öffnen. Falls 4321
+bereits belegt ist, den von Astro im Terminal genannten Port weiterleiten.
+Beenden mit `Strg+C`.
 Beim Branchwechsel den Server beenden und neu starten; bei geändertem
 Lockfile erneut `npm ci` ausführen.
 
