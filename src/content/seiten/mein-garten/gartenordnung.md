@@ -43,4 +43,4 @@ Die aktuelle Gartenordnung liegt für diese Vorschau nicht vor.
 Den Stand der Gartenordnung, Satzung, Pachtgrundlagen und baulichen
 Vorgaben finden Sie in der zentralen Übersicht des Vereins.
 
-[Zum Stand der Unterlagen](../../verein/#formulare-und-unterlagen)
+[Zum Stand der Unterlagen](../../verein/formulare/)
