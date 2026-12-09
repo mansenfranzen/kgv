@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Schlüsselblatt</title>
+  <desc id="motiv">Ein Gartenschlüssel mit einem Blatt als Griff. Die ausgesparte Blattader zeigt in Richtung der Schlüsselzähne.</desc>
+  <rect width="420" height="128" fill="#fff"/>
+  <g transform="rotate(-32 64 66)">
+    <path d="M49 61h65v21h-9v-8H94v10H83V73H49Z" fill="#173f58"/>
+    <path d="M14 39h18c22 0 36 13 36 33v10H52c-23 0-38-16-38-38Z" fill="#ddeb8c" stroke="#173f58" stroke-width="5"/>
+    <path d="m28 50 38 25" fill="none" stroke="#173f58" stroke-width="5"/>
+  </g>
+  <text x="131" y="61" fill="#1b3345" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" letter-spacing="-.8">Kleingartenverein</text>
+  <text x="132" y="87" fill="#173f58" font-family="Arial, Helvetica, sans-serif" font-size="19">Heidelberg-Kirchheim</text>
+</svg>

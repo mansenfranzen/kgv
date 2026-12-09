@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Samenbrief</title>
+  <desc id="motiv">Aus einem offenen, leicht schräg liegenden Briefumschlag wächst ein junger Trieb.</desc>
+  <rect width="420" height="128" fill="#faf9f4"/>
+  <g transform="rotate(-8 64 68)">
+    <path d="m21 63 36-25q6-4 12 0l38 25-43 32Z" fill="#d5ddc8" stroke="#2e543b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 78c3-18 1-28-3-42" fill="none" stroke="#2e543b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M63 51C45 50 37 39 36 25c18 1 28 9 27 26Zm1 8c0-18 11-27 31-29-1 18-11 27-31 29Z" fill="#2e543b"/>
+    <path d="M60 35C51 26 54 16 61 8c8 9 9 18-1 27Z" fill="#859577"/>
+    <path d="m21 63 40 20q4 2 8-1l38-19v38H21Z" fill="#f1ecdf" stroke="#2e543b" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="m22 100 29-20m55 20L78 80" fill="none" stroke="#2e543b" stroke-width="2.5"/>
+  </g>
+  <text x="137" y="51" fill="#596456" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2">KLEINGARTENVEREIN</text>
+  <text x="135" y="83" fill="#243e2f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>

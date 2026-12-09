@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Beetplan</title>
+  <desc id="motiv">Drei blaue Parzellen und ein limettengrünes Blatt sind durch ein weißes Wegekreuz verbunden.</desc>
+  <rect width="420" height="128" fill="#fff"/>
+  <g fill="#173f58">
+    <path d="M20 22h48v38H20zM20 67h31v39H20zM58 67h49v39H58z"/>
+    <path d="M75 60V44c0-15 10-22 25-22h7v10c0 18-11 28-28 28Z"/>
+  </g>
+  <path d="M81 53c0-16 5-24 19-25-1 13-7 22-19 25Z" fill="#ddeb8c"/>
+  <path d="m27 48 18-18m-5 23 19-19m8 48h30m-30 9h30" fill="none" stroke="#eef4f7" stroke-width="3.5"/>
+  <text x="131" y="61" fill="#1b3345" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" letter-spacing="-.8">Kleingartenverein</text>
+  <text x="132" y="87" fill="#173f58" font-family="Arial, Helvetica, sans-serif" font-size="19">Heidelberg-Kirchheim</text>
+</svg>
