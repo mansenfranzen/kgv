@@ -9,6 +9,22 @@ calendar:
   title: "Demokalender: Gartenaktionen"
   notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Hier finden Sie die Gartenaktionen der nächsten zwei Jahre."
   events:
+    - date: "2026-12-12"
+      time: "10:00"
+      title: "Winterbeete entdecken"
+      place: "Hochbeet im Beispielgarten"
+    - date: "2026-12-19"
+      time: "14:00"
+      title: "Zweige bestimmen"
+      place: "Obstwiese im Beispielgarten"
+    - date: "2027-01-09"
+      time: "11:00"
+      title: "Saatgut sortieren"
+      place: "Pflanztisch im Beispielgarten"
+    - date: "2027-01-23"
+      time: "14:30"
+      title: "Beete planen"
+      place: "Schautafel im Beispielgarten"
     - date: "2027-04-10"
       time: "10:00"
       title: "Saatgut tauschen"
@@ -43,22 +59,3 @@ gallery:
 Für diese Vorschau liegen keine freigegebenen Termine vor. Das bedeutet
 nicht, dass keine Veranstaltungen stattfinden. Bitte beachten Sie bis zur
 Veröffentlichung die Mitteilungen des Vereins.
-
-## Das begleitet uns durch das Jahr
-
-- **Wasser an und aus:** Der Verein informiert über das An- und Abstellen.
-- **Gemeinschaftsarbeit:** Gemeinsam kümmern wir uns um die Anlagen.
-- **Mitgliederversammlung:** Hier geht es um die Angelegenheiten des Vereins.
-- **Vegetationszeit:** Saisonale Hinweise helfen bei der Gartenpflege.
-
-Konkrete Einträge werden mit Datum, Uhrzeit, Ort und Teilnehmerkreis
-veröffentlicht. Änderungen und Absagen werden ausdrücklich gekennzeichnet.
-Nicht öffentliche Veranstaltungen einzelner Anlagen gehören nicht in
-diesen öffentlichen Kalender.
-
-## Neues aus dem Verein
-
-Freigegebene Berichte und Rückblicke werden hier ergänzt. Es liegen noch
-keine veröffentlichungsfertigen Berichte vor.
-
-[Informationen zur Gemeinschaftsarbeit](../mein-garten/#gemeinschaftsarbeit)

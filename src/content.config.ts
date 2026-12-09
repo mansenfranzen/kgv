@@ -12,6 +12,10 @@ const seiten = defineCollection({
     icon: z.enum(['calendar', 'sprout', 'tools', 'key', 'people', 'house']).optional(),
     audience: z.string().optional(),
     parent: z.string().optional(),
+    post: z.object({
+      author: z.string().trim().min(1),
+      date: z.iso.date(),
+    }).optional(),
     calendar: z.object({
       title: z.string(),
       notice: z.string(),

@@ -106,6 +106,13 @@
   .article-header { max-width: 900px; margin-bottom: 48px; }
   .article-header h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); margin-bottom: 24px; }
   .article-grid { display: grid; grid-template-columns: 255px minmax(0, 760px); gap: 65px; }
+  .article-grid.news-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 56px); }
+  .news-shortcut { display: none; }
+  .news-feed { margin-bottom: 44px; }
+  .news-feed article { padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .news-feed h3 { font-family: var(--heading); font-size: 1.5rem; }
+  .post-meta { margin-block: 8px 14px; color: var(--muted); font-size: .85rem; }
+  .news-feed .text-link { margin-top: 6px; color: var(--accent); }
   .page-index { align-self: start; padding: 24px; background: var(--soft); border-radius: var(--radius); }
   .page-index ul { list-style: none; padding: 0; margin: 0; }
   .page-index a { display: block; padding-block: 9px; font-size: .83rem; }
@@ -172,7 +179,8 @@
     .intro-photo { min-height: 0; height: 280px; }
     .intro-copy { padding: 30px 24px; }
     .footer-main, .footer-bottom { flex-direction: column; }
-    .article-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .article-grid, .article-grid.news-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .news-shortcut { display: inline-flex; }
     .article-header { margin-bottom: 30px; }
     .article-shell { padding-top: 20px; }
     .breadcrumbs { margin-bottom: 28px; }
