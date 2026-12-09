@@ -4,20 +4,47 @@ import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
 import TitleGallery from '../components/TitleGallery.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import harvest from '../assets/kartoffelernte.jpg';
 import { homeContent, url } from '../lib/site';
 const content = await homeContent();
+// Highlight the last sentence of the title like a marker stroke; a single sentence stays plain.
+const [titleStart, ...titleRest] = content.title.split(/(?<=[.!?])\s+/);
 ---
 <Layout title={content.title} description={content.description} home>
+  <section class="sun-hero">
+    <div class="container sun-hero-grid">
+      <div class="sun-copy">
+        <p class="sun-sticker"><Icon name="sprout" /> {content.eyebrow}</p>
+        <h1>{titleStart}{titleRest.length > 0 && <> <span class="sun-marker">{titleRest.join(' ')}</span></>}</h1>
+        <p class="lead">{content.intro}</p>
+        <div class="sun-actions">
+          <a class="button" href={url('mein-garten/')}>Für Mitglieder <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href={url('garten-bekommen/')}>Garten bekommen <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="sun-photo">
+        <TitleGallery images={content.titleImages} sizes="(max-width: 760px) 100vw, 600px" />
+      </div>
+    </div>
+  </section>
   <div class="container">
-    <section class="base-hero section-space">
-      <p class="eyebrow">{content.eyebrow}</p>
-      <h1>{content.title}</h1>
-      <p class="lead">{content.intro}</p>
-      <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
-      <TitleGallery images={content.titleImages} sizes="(max-width: 840px) 100vw, 800px" />
-    </section>
     <TopicGrid />
     <MemberUpdates />
+  </div>
+  <section class="sun-community" aria-labelledby="community-title">
+    <div class="container sun-community-grid">
+      <Image src={harvest} alt="Ein geflochtener Korb mit frisch geernteten Kartoffeln." widths={[280, 560]} sizes="280px" width={560} format="webp" loading="lazy" />
+      <div>
+        <p class="eyebrow">Unser Miteinander</p>
+        <h2 id="community-title">{content.communityTitle}</h2>
+        <p>{content.communityIntro}</p>
+        <a class="text-link" href={url('verein/')}>Unseren Verein kennenlernen <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="container">
     <GardenIntro />
   </div>
 </Layout>
