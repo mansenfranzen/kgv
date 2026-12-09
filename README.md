@@ -139,9 +139,13 @@ funktionieren auch GitHub-Pages-Unterpfade. Nach Link- oder
 
 Nur drei Bereiche enthalten ausdrücklich fiktive Beispiele:
 
-- Der [Demokalender](./src/content/seiten/termine.md) gruppiert die Einträge
-  im Feld `calendar.events` nach Monat. Markierte Tage führen zur lesbaren
-  Terminliste. Datum (`JJJJ-MM-TT`) und Uhrzeit (`HH:MM`) als Text eintragen.
+- Der [Demokalender](./src/content/seiten/termine.md) zeigt Termine ab
+  der aktuellen Ortszeit in Heidelberg für die nächsten zwei Jahre. Nur
+  die ersten drei stehen zusätzlich in der Vorschau. Monate mit Einträgen
+  lassen sich aufklappen; am markierten Tag sind alle Uhrzeiten und
+  Treffpunkte lesbar. Unter `calendar.events` Datum (`JJJJ-MM-TT`) und
+  Uhrzeit (`HH:MM`) als Text eintragen. Ohne JavaScript gilt der Stand
+  beim Build, sonst wird die Auswahl beim Öffnen aktualisiert.
 - Die [Dokumententabelle](./src/content/seiten/mein-garten/formulare.md)
   verlinkt [lokale TXT-Muster](./public/muster/). Jede Datei ist auch nach
   dem Herunterladen als ungültiges Beispiel erkennbar.

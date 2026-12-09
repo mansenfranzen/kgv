@@ -133,17 +133,54 @@ test('dots on the photo select a title image without navigation, scrolling or au
   expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
 });
 
-test('calendar links marked days to the matching agenda entries', async ({ page }) => {
+test('calendar lists only the next three entries and opens details for every marked day', async ({ page, javaScriptEnabled }) => {
+  const now = javaScriptEnabled === false ? new Date() : new Date('2027-01-01T12:00:00Z');
+  await page.clock.setFixedTime(now);
   await page.goto(route('/termine/'));
   const calendar = page.getByRole('region', { name: /Demokalender/ });
   await expect(calendar.getByText(/frei erfunden/)).toBeVisible();
-  const april = calendar.getByRole('table', { name: 'April 2027' });
-  const row = april.getByRole('row').filter({ has: page.getByRole('link', { name: /Saatgut tauschen/ }) });
-  await row.getByRole('cell').nth(5).getByRole('link', { name: 'Samstag, 10. April: Saatgut tauschen' }).click();
-  const entry = calendar.locator('li:target');
-  await expect(entry).toContainText('Tauschtisch im Beispielgarten');
-  await expect(entry.locator('time').last()).toHaveAttribute('datetime', '2027-04-10T10:00');
-  await expect(calendar.getByRole('table', { name: 'Mai 2027' }).getByRole('link', { name: /Blüten für Wildbienen/ })).toBeVisible();
+  const end = new Date(now);
+  end.setUTCFullYear(end.getUTCFullYear() + 2);
+  const fixtures = [
+    ['2027-04-10T10:00', 'Samstag, 10. April', 'April', 'Saatgut tauschen', 'Tauschtisch im Beispielgarten'],
+    ['2027-04-24T14:30', 'Samstag, 24. April', 'April', 'Kräuter am Wegesrand', 'Kräuterbeet im Beispielgarten'],
+    ['2027-05-08T11:00', 'Samstag, 8. Mai', 'Mai', 'Kompost entdecken', 'Schaukompost im Beispielgarten'],
+    ['2027-05-22T15:00', 'Samstag, 22. Mai', 'Mai', 'Blüten für Wildbienen', 'Blumenwiese im Beispielgarten'],
+  ].filter(([stamp]) => {
+    const time = Date.parse(`${stamp}:00+02:00`);
+    return now.getTime() < time + 60_000 && time < end.getTime();
+  });
+  const agenda = calendar.locator('[data-upcoming] li strong');
+  await expect(agenda).toHaveText(fixtures.slice(0, 3).map(([, , , title]) => title));
+  if (!fixtures.length) await expect(calendar.getByText(/keine Termine eingetragen/)).toBeVisible();
+  for (const [stamp, day, month, title, place] of fixtures) {
+    const table = calendar.getByRole('table', { name: `${month} 2027` });
+    if (!await table.isVisible()) await calendar.getByText(`${month} 2027`, { exact: true }).click();
+    const row = table.getByRole('row').filter({ has: page.getByRole('button', { name: `${day}: Termine anzeigen` }) });
+    await row.getByRole('cell').nth(5).getByRole('button').click();
+    const details = calendar.getByRole('dialog', { name: day });
+    await expect(details).toContainText(title);
+    await expect(details).toContainText(place);
+    await expect(details.locator('time')).toHaveAttribute('datetime', stamp);
+    await details.getByRole('button', { name: 'Schließen' }).click();
+  }
+});
+
+test('calendar rolls across the two-year boundary and drops elapsed appointments', async ({ page, javaScriptEnabled }) => {
+  test.skip(javaScriptEnabled === false, 'Ohne JavaScript gilt das Datum des statischen Builds.');
+  for (const [now, titles] of [
+    ['2025-04-10T08:00:00Z', []],
+    ['2025-04-10T08:01:00Z', ['Saatgut tauschen']],
+    ['2027-05-08T09:00:00Z', ['Kompost entdecken', 'Blüten für Wildbienen']],
+    ['2027-05-08T09:01:00Z', ['Blüten für Wildbienen']],
+    ['2027-05-22T13:01:00Z', []],
+  ] as const) {
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(route('/termine/'));
+    await expect(page.locator('[data-upcoming] li strong')).toHaveText([...titles]);
+    await expect(page.locator('.calendar-month:not([hidden])')).toHaveCount(titles.length ? 1 : 0);
+    await expect(page.locator('.month-grid td > button:not([hidden])')).toHaveCount(titles.length);
+  }
 });
 
 test('sample documents download and profiles introduce individuals', async ({ page }) => {

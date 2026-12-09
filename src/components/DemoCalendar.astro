@@ -1,11 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import CalendarEntry from './CalendarEntry.astro';
+import { calendarWindow, inWindow } from '../lib/calendar';
 
 interface Props {
   calendar: NonNullable<CollectionEntry<'seiten'>['data']['calendar']>;
 }
 const { calendar } = Astro.props;
 const events = [...calendar.events].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+const range = calendarWindow();
+const isUpcoming = (event: (typeof events)[number]) => inWindow(`${event.date}T${event.time}`, range);
+const upcoming = events.filter(isUpcoming);
 const months = Map.groupBy(events, (event) => event.date.slice(0, 7));
 const monthFormat = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const dayFormat = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -25,37 +30,70 @@ function weeksOf(first: Date) {
 <section aria-labelledby="demokalender">
   <h2 id="demokalender">{calendar.title}</h2>
   <p>{calendar.notice}</p>
+  <h3>Die nächsten Termine</h3>
+  <ul class="calendar-agenda" data-upcoming>
+    {upcoming.slice(0, 3).map((event) => <CalendarEntry event={event} />)}
+  </ul>
+  <p data-empty hidden={upcoming.length > 0}>Für die nächsten zwei Jahre sind keine Termine eingetragen.</p>
   {Array.from(months, ([month, entries]) => {
     const first = new Date(`${month}-01T00:00:00Z`);
     const byDate = Map.groupBy(entries, (event) => event.date);
     return (
-      <section class="calendar-month" aria-labelledby={`monat-${month}`}>
-        <h3 id={`monat-${month}`}>{monthFormat.format(first)}</h3>
-        <div class="calendar-layout">
-          <table class="month-grid" aria-labelledby={`monat-${month}`}>
-            <thead><tr>{weekdays.map((name) => <th scope="col"><abbr title={name}>{name.slice(0, 2)}</abbr></th>)}</tr></thead>
-            <tbody>{weeksOf(first).map((week) => <tr>{week.map((day) => {
-              if (day === null) return <td></td>;
-              const date = `${month}-${String(day).padStart(2, '0')}`;
-              const onDay = byDate.get(date);
-              return <td>{onDay
-                ? <a href={`#tag-${date}`} aria-label={`${dayFormat.format(new Date(date))}: ${onDay.map((event) => event.title).join(', ')}`}>{day}</a>
-                : day}</td>;
-            })}</tr>)}</tbody>
-          </table>
-          <ul class="calendar-agenda">
-            {Array.from(byDate, ([date, dayEvents]) => (
-              <li id={`tag-${date}`} tabindex="-1">
-                <strong><time datetime={date}>{dayFormat.format(new Date(date))}</time></strong>
-                {dayEvents.map((event) => <p>
-                  <time datetime={`${date}T${event.time}`}>{event.time} Uhr</time> · {event.title}<br />
-                  <span>{event.place}</span>
-                </p>)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <details class="calendar-month" name="kalendermonat"
+        hidden={!entries.some(isUpcoming)} open={month === upcoming[0]?.date.slice(0, 7)}>
+        <summary id={`monat-${month}`}>{monthFormat.format(first)}</summary>
+        <table class="month-grid" aria-labelledby={`monat-${month}`}>
+          <thead><tr>{weekdays.map((name) => <th scope="col"><abbr title={name}>{name.slice(0, 2)}</abbr></th>)}</tr></thead>
+          <tbody>{weeksOf(first).map((week) => <tr>{week.map((day) => {
+            if (day === null) return <td></td>;
+            const date = `${month}-${String(day).padStart(2, '0')}`;
+            const onDay = byDate.get(date);
+            if (!onDay) return <td>{day}</td>;
+            const visible = onDay.some(isUpcoming);
+            const label = dayFormat.format(new Date(date));
+            return <td>
+              <span hidden={visible}>{day}</span>
+              <button type="button" popovertarget={`tag-${date}`} hidden={!visible} aria-label={`${label}: Termine anzeigen`}>{day}</button>
+              <div popover="auto" id={`tag-${date}`} class="calendar-day" role="dialog" aria-label={label}>
+                <strong>{label}</strong>
+                <ul class="calendar-agenda">{onDay.map((event) => <CalendarEntry event={event} hidden={!isUpcoming(event)} />)}</ul>
+                <button type="button" popovertarget={`tag-${date}`} popovertargetaction="hide">Schließen</button>
+              </div>
+            </td>;
+          })}</tr>)}</tbody>
+        </table>
+      </details>
     );
   })}
 </section>
+<script>
+  import { calendarWindow, inWindow } from '../lib/calendar';
+
+  // Downloaded static previews can be opened long after their build date.
+  const range = calendarWindow();
+  for (const calendar of document.querySelectorAll('section[aria-labelledby="demokalender"]')) {
+    const next: HTMLElement[] = [];
+    for (const month of calendar.querySelectorAll<HTMLDetailsElement>('.calendar-month')) {
+      let hasEvents = false;
+      for (const day of month.querySelectorAll<HTMLElement>('.calendar-day')) {
+        let marked = false;
+        for (const entry of day.querySelectorAll('li')) {
+          entry.hidden = !inWindow(entry.querySelector('time')!.dateTime, range);
+          if (!entry.hidden) {
+            marked = true;
+            if (next.length < 3) next.push(entry);
+          }
+        }
+        const cell = day.closest('td')!;
+        cell.querySelector('button')!.hidden = !marked;
+        cell.querySelector('span')!.hidden = marked;
+        hasEvents ||= marked;
+      }
+      month.hidden = !hasEvents;
+    }
+    const first = calendar.querySelector<HTMLDetailsElement>('.calendar-month:not([hidden])');
+    if (first) first.open = true;
+    calendar.querySelector('[data-upcoming]')!.replaceChildren(...next.map((entry) => entry.cloneNode(true)));
+    calendar.querySelector<HTMLElement>('[data-empty]')!.hidden = next.length > 0;
+  }
+</script>
