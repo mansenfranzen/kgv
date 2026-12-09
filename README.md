@@ -4,6 +4,13 @@ Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
 Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt. GitHub Pages wird nicht automatisch veröffentlicht.**
 
+**Aktueller Entwurf: Sonnenbeet.** Ein verspielter, sonniger Auftritt in
+warmen Naturtönen: Sonnengelb, Tonrot und Moosgrün auf cremefarbenem
+Grund. Wellenkanten, abgerundete Bildformen, eine Pinnwand mit
+Notizzetteln und bunte, leicht schräg gesetzte Themenkarten wirken
+einladend; kräftige Umrisse und große Schaltflächen halten die Wege
+klar erkennbar.
+
 ## Die drei Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |
