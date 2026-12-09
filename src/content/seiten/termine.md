@@ -6,8 +6,8 @@ order: 1
 icon: calendar
 audience: "Für Mitglieder"
 calendar:
-  title: "Demokalender: Frühling im Garten"
-  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Wählen Sie einen markierten Tag, um die öffentliche Beispielaktion in der Terminliste zu lesen."
+  title: "Demokalender: Gartenaktionen"
+  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Der Kalender zeigt Monate mit Terminen in den nächsten zwei Jahren. Wählen Sie einen Monat und dann einen markierten Tag für Uhrzeit und Treffpunkt."
   events:
     - date: "2027-04-10"
       time: "10:00"
