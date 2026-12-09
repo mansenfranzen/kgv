@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Wiesenklee</title>
+  <desc id="motiv">Ein rosaroter Kleekopf steht über drei grünen Blättchen mit hellen Winkeln.</desc>
+  <rect width="420" height="128" fill="#f7f2e3"/>
+  <path d="M47 109Q64 82 66 47" fill="none" stroke="#486c40" stroke-width="3.3"/>
+  <g fill="#60874e"><path d="M57 83C31 86 18 77 19 65C32 55 49 63 57 83Z"/><path d="M57 83C43 71 42 54 52 50C65 51 69 69 57 83Z"/><path d="M57 83C69 62 86 57 97 64C99 79 77 87 57 83Z"/></g>
+  <path d="m31 66 7 8 10-1m1-14 7 6 4-5m13 13 10-1 4-7" stroke="#c6d6a1" stroke-width="2.4" fill="none"/>
+  <g fill="#ad637c" stroke="#83485e" stroke-width="1.2"><path d="M67 30q-11-7-6-15q9 0 6 15Z"/><path d="M58 37q-11-7-6-15q9 0 6 15Z"/><path d="M76 37q-11-7-6-15q9 0 6 15Z"/><path d="M52 46q-11-7-6-15q9 0 6 15Z"/><path d="M62 45q-11-7-6-15q9 0 6 15Z"/><path d="M71 45q-11-7-6-15q9 0 6 15Z"/><path d="M81 46q-11-7-6-15q9 0 6 15Z"/><path d="M57 53q-11-7-6-15q9 0 6 15Z"/><path d="M67 53q-11-7-6-15q9 0 6 15Z"/><path d="M77 53q-11-7-6-15q9 0 6 15Z"/><path d="M63 59q-11-7-6-15q9 0 6 15Z"/><path d="M72 58q-11-7-6-15q9 0 6 15Z"/></g>
+  <text x="128" y="52" fill="#435b3b" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Kleingartenverein</text>
+  <text x="127" y="83" fill="#24331f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>

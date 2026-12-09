@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Spatenstich</title>
+  <desc id="motiv">Ein grünes Spatenblatt mit ausgespartem Griff steht auf einer kurzen Bodenlinie.</desc>
+  <rect width="420" height="128" fill="#fff"/>
+  <path fill="#1f5a3f" fill-rule="evenodd" d="M45 18H79V28Q79 39 66 43V58H85V71Q85 87 62 99Q39 87 39 71V58H58V43Q45 39 45 28ZM51 24V28Q51 38 62 38Q73 38 73 28V24Z"/>
+  <path d="M29 104H95" stroke="#1f5a3f" stroke-width="3"/>
+  <text x="128" y="52" fill="#46524b" font-family="Arial, Helvetica, sans-serif" font-size="15">Kleingartenverein</text>
+  <text x="127" y="82" fill="#1c2620" font-family="Arial, Helvetica, sans-serif" font-size="26">Heidelberg-Kirchheim</text>
+</svg>

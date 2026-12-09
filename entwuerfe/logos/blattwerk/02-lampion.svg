@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Lampion</title>
+  <desc id="motiv">Unter zwei grünen Blättern hängt eine orangefarbene Lampionfrucht mit feinen Längsadern.</desc>
+  <rect width="420" height="128" fill="#f7f2e3"/>
+  <path d="M37 106Q42 60 60 30Q68 18 78 28Q83 34 80 46" fill="none" stroke="#46623a" stroke-width="3"/>
+  <path d="M50 54Q19 53 18 27Q43 27 50 54Z" fill="#537b43"/><path d="M53 48Q48 18 65 13Q69 33 53 48Z" fill="#76954e"/>
+  <path d="M80 42C104 44 108 64 96 81Q85 95 81 104Q75 94 63 84C44 66 53 46 80 42Z" fill="#da8349" stroke="#98512f" stroke-width="2"/>
+  <g stroke="#98512f" fill="none" stroke-width="1.6"><path d="M80 44Q56 62 81 102Q101 69 80 44Zm0 0Q76 73 81 102"/></g>
+  <path d="m67 47 12-9 12 7-11-1-4 6 1-7Z" fill="#486a39"/>
+  <text x="128" y="52" fill="#435b3b" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Kleingartenverein</text>
+  <text x="127" y="83" fill="#24331f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Farnfeder</title>
+  <desc id="motiv">An einem gebogenen Farnstiel wechseln sich helle und dunkle Fiederblätter ab.</desc>
+  <rect width="420" height="128" fill="#f7f2e3"/>
+  <path d="M35 111Q57 69 75 20" fill="none" stroke="#365d37" stroke-width="3"/>
+  <g><path d="M43 93q-29 -3 -29 -22q29 4 29 22Z" fill="#436d3e"/>
+    <path d="M43 91q7 -17 35 -20q-6 16 -35 20Z" fill="#75954c"/>
+    <path d="M46.8 84q-26.2 -3 -26.2 -22q26.2 4 26.2 22Z" fill="#436d3e"/>
+    <path d="M46.8 82q7 -17 32.2 -20q-6 16 -32.2 20Z" fill="#75954c"/>
+    <path d="M50.6 75q-23.4 -3 -23.4 -22q23.4 4 23.4 22Z" fill="#436d3e"/>
+    <path d="M50.6 73q7 -17 29.4 -20q-6 16 -29.4 20Z" fill="#75954c"/>
+    <path d="M54.4 66q-20.6 -3 -20.6 -22q20.6 4 20.6 22Z" fill="#436d3e"/>
+    <path d="M54.4 64q7 -17 26.6 -20q-6 16 -26.6 20Z" fill="#75954c"/>
+    <path d="M58.2 57q-17.8 -3 -17.8 -22q17.8 4 17.8 22Z" fill="#436d3e"/>
+    <path d="M58.2 55q7 -17 23.8 -20q-6 16 -23.8 20Z" fill="#75954c"/>
+    <path d="M62 48q-15 -3 -15 -22q15 4 15 22Z" fill="#436d3e"/>
+    <path d="M62 46q7 -17 21 -20q-6 16 -21 20Z" fill="#75954c"/>
+    <path d="M65.8 39q-12.200000000000003 -3 -12.200000000000003 -22q12.200000000000003 4 12.200000000000003 22Z" fill="#436d3e"/>
+    <path d="M65.8 37q7 -17 18.200000000000003 -20q-6 16 -18.200000000000003 20Z" fill="#75954c"/>
+    <path d="M69.6 30q-9.400000000000002 -3 -9.400000000000002 -22q9.400000000000002 4 9.400000000000002 22Z" fill="#436d3e"/>
+    <path d="M69.6 28q7 -17 15.400000000000002 -20q-6 16 -15.400000000000002 20Z" fill="#75954c"/></g><path d="M70 29Q67 15 83 11Q82 22 70 29Z" fill="#75954c"/>
+  <text x="128" y="52" fill="#435b3b" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Kleingartenverein</text>
+  <text x="127" y="83" fill="#24331f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>

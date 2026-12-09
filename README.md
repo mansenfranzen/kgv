@@ -19,9 +19,9 @@ Vereinsauftritt.** Öffentliche Vorschau aller Entwürfe:
 Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
 gewünschten Branch wählen, nicht alle Design-Branches zusammenführen.
 
-Die [Logoauswahl](./entwuerfe/logos/README.md) zeigt fünf Vorschläge je
-Design für Gartenzeit, Klar & nah und Sonnenbeet. Zu sehen sind sie auf der
-Übersichtsseite der Vorschau, nicht in den Entwürfen selbst.
+Die [Logoauswahl](./entwuerfe/logos/README.md) zeigt fünf Vorschläge für
+jeden der fünf Entwürfe. Alle 25 stehen in der [Logogalerie der Vorschau](https://mansenfranzen.github.io/kgv/#logos),
+nicht in den Entwürfen selbst.
 
 ## Lokal ansehen
 

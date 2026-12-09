@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Wittumblüte</title>
+  <desc id="motiv">Ein Obstbaumzweig trägt zwei helle Blüten, eine Knospe und junge grüne Blätter.</desc>
+  <rect width="420" height="128" fill="#f7f2e3"/>
+  <defs><g id="bluete">
+      <path transform="rotate(0)" d="M0 0C-12 -4 -12 -18 -5 -18Q-1 -18 0 -15Q4 -21 9 -17C15 -10 8 -2 0 0Z" fill="#fffdf5" stroke="#996f74" stroke-width="1.5"/>
+      <path transform="rotate(72)" d="M0 0C-12 -4 -12 -18 -5 -18Q-1 -18 0 -15Q4 -21 9 -17C15 -10 8 -2 0 0Z" fill="#fffdf5" stroke="#996f74" stroke-width="1.5"/>
+      <path transform="rotate(144)" d="M0 0C-12 -4 -12 -18 -5 -18Q-1 -18 0 -15Q4 -21 9 -17C15 -10 8 -2 0 0Z" fill="#fffdf5" stroke="#996f74" stroke-width="1.5"/>
+      <path transform="rotate(216)" d="M0 0C-12 -4 -12 -18 -5 -18Q-1 -18 0 -15Q4 -21 9 -17C15 -10 8 -2 0 0Z" fill="#fffdf5" stroke="#996f74" stroke-width="1.5"/>
+      <path transform="rotate(288)" d="M0 0C-12 -4 -12 -18 -5 -18Q-1 -18 0 -15Q4 -21 9 -17C15 -10 8 -2 0 0Z" fill="#fffdf5" stroke="#996f74" stroke-width="1.5"/>
+      <circle r="4.3" fill="#d79f32"/><circle cx="-1" cy="-1" r="1.2" fill="#865727"/>
+    </g></defs>
+  <path d="M22 104Q54 82 94 23M45 85Q46 66 42 54M68 61Q80 66 89 60" fill="none" stroke="#765638" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M49 81Q24 84 19 68Q39 64 49 81Zm11-12Q59 45 70 32Q79 52 60 69Zm19-21Q89 27 110 31Q102 47 79 48Z" fill="#679053"/>
+  <path d="M95 25Q89 12 99 10Q110 17 95 25Z" fill="#bb7884"/>
+  <use href="#bluete" transform="translate(42 50) rotate(-17)"/><use href="#bluete" transform="translate(90 61) rotate(23) scale(.8)"/>
+  <text x="128" y="52" fill="#435b3b" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Kleingartenverein</text>
+  <text x="127" y="83" fill="#24331f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>
