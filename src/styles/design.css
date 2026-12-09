@@ -20,12 +20,6 @@
   .hero-photo { --photo-height: 470px; position: relative; min-width: 0; }
   .hero-photo .title-slide > img { height: var(--photo-height); border-radius: 130px 12px 12px 12px; }
   .hero-badge { position: absolute; top: calc(var(--photo-height) - 52px); left: -22px; transform: translateY(-100%); display: flex; gap: 14px; align-items: center; padding: 18px 24px; background: #fffef7; border: 1px solid var(--line); border-radius: 6px; font-size: .8rem; line-height: 1.5; box-shadow: 0 6px 20px #1832240c; }
-  .quick-paths { display: flex; align-items: center; gap: 28px; padding: 24px 0; border-block: 1px solid var(--line); }
-  .quick-paths > span { text-transform: uppercase; letter-spacing: .11em; font-size: .65rem; font-weight: 700; color: var(--muted); }
-  .quick-paths a { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 44px; font-size: .8rem; text-decoration: none; }
-  .quick-paths a > svg { width: 21px; }
-  .quick-paths a > span { margin-left: auto; }
-  .quick-paths a:hover { text-decoration: underline; }
   .topic-card:nth-child(-n+3) { background: #f0f2e8; }
   .topic-card:nth-child(-n+3):hover { background: #e5ebdb; }
   .topic-icon { background: #e8ecde; border-radius: 50%; }
@@ -41,8 +35,6 @@
     .garden-hero { gap: 28px; }
     .hero-photo { --photo-height: 455px; }
     .hero-actions { gap: 12px; }
-    .quick-paths { gap: 18px; }
-    .quick-paths > span { max-width: 9ch; }
   }
   @media (max-width: 760px) {
     .garden-hero { grid-template-columns: 1fr; gap: 20px; padding-block: 30px; }
@@ -52,9 +44,6 @@
     .hero-photo { --photo-height: 330px; margin-top: 10px; }
     .hero-photo .title-slide > img { border-radius: 80px 8px 8px 8px; }
     .hero-badge { left: 16px; padding: 12px 18px; }
-    .quick-paths { display: grid; grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
-    .quick-paths > span { max-width: none; margin-bottom: 4px; }
-    .quick-paths a { font-size: .88rem; }
     .topic-card { min-height: 0; }
     .garden-intro { border-bottom-right-radius: 40px; }
   }
