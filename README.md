@@ -1,6 +1,6 @@
 # Kleingartenverein Heidelberg-Kirchheim
 
-Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
+Statische Astro-Website mit gemeinsamen Markdown-Inhalten und fünf
 Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt.** Öffentliche Vorschau aller Entwürfe:
 <https://mansenfranzen.github.io/kgv/>
@@ -10,13 +10,15 @@ mit warmem Papierhintergrund, grünen Themenkarten und direktem Zugang zu
 Mitgliederaufgaben. Die organische Bildform und die Serifenschrift
 betonen Naturnähe; die Navigation bleibt sachlich und gut lesbar.
 
-## Die drei Entwürfe
+## Die fünf Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |
 | --- | --- | --- |
 | `design/gartenzeit` | Gartenzeit | Ruhiges Grün, warme Papierflächen, große Gartenbilder und einladende Themenkarten |
 | `design/klar-und-nah` | Klar & nah | Sachliches Serviceportal, blaue Akzente, große direkte Wege für Mitglieder |
 | `design/sonnenbeet` | Sonnenbeet | Verspielt und warm: Sonnengelb, Tonrot und Moosgrün, runde Formen, Wellenkanten und bunte Themenkarten |
+| `design/schlicht` | Schlicht | Reduziert und ruhig: viel Weißraum, nur eine Akzentfarbe, feine Linien statt Kästen und Themen als einfache Liste |
+| `design/blattwerk` | Blattwerk | Ganz Natur: Blätter, Ranken und Blüten, Herbarium-Etiketten statt Kästen, ein Rankbogen ums Titelbild und eine Wiese am Seitenende |
 
 `main` enthält die gemeinsame, bewusst schlichte Inhalts- und Technikbasis.
 Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
@@ -124,14 +126,16 @@ Die Vorschau ist freigegeben und öffentlich erreichbar:
 | Gartenzeit | <https://mansenfranzen.github.io/kgv/gartenzeit/> |
 | Klar & nah | <https://mansenfranzen.github.io/kgv/klar-und-nah/> |
 | Sonnenbeet | <https://mansenfranzen.github.io/kgv/sonnenbeet/> |
+| Schlicht | <https://mansenfranzen.github.io/kgv/schlicht/> |
+| Blattwerk | <https://mansenfranzen.github.io/kgv/blattwerk/> |
 
 Der Workflow [GitHub Pages](./.github/workflows/pages.yml) startet nach
 jedem erfolgreichen Push-Lauf von **Website-Artefakte** auf `main` oder
 `design/**` sowie manuell. Er verwendet immer den Workflow und die
 [Übersichtsseite](./.github/pages/index.html) von `main`, baut den aktuellen
-Stand aller drei Design-Branches mit eigenem Unterpfad
+Stand aller Design-Branches aus der Matrix mit eigenem Unterpfad
 (`ASTRO_BASE=/kgv/<entwurf>/`), führt `check` und alle Tests aus und
-veröffentlicht nur, wenn alle drei Entwürfe bestehen. Sonst bleibt die
+veröffentlicht nur, wenn alle Entwürfe bestehen. Sonst bleibt die
 vorherige Veröffentlichung online.
 
 ```sh
