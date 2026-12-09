@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Mayenpfütz</title>
+  <desc id="motiv">Eine goldgelbe Ente mit grünem Blattflügel auf einer Wasserwelle erinnert an den einstigen Entenpfuhl am Standort des Kirchheimer Rathauses.</desc>
+  <rect width="420" height="128" fill="#fdf6e7"/>
+  <g stroke="#3b2a1e" stroke-width="3.5" stroke-linejoin="round">
+    <path d="m94 44 18 5q-5 10-22 9Z" fill="#a3401b"/>
+    <path d="M18 57c11 6 19 4 30 1 8-2 13-2 18 0-3-5-6-10-5-18 1-12 10-20 21-19 13 1 20 12 16 24-1 5-5 10-7 14 4 12-2 23-14 29-13 7-34 6-46-3-9-7-12-16-13-28Z" fill="#f2b632"/>
+    <path d="M35 68c11 1 19-11 37-6-3 17-21 23-37 6Z" fill="#4f6a22"/>
+  </g>
+  <circle cx="86" cy="38" r="3" fill="#3b2a1e"/>
+  <path d="M17 98q11-6 23-1t23 0 23-1 23-1" fill="none" stroke="#3b2a1e" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="135" y="40" fill="#4f6a22" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="17">Kleingartenverein</text>
+  <text x="134" y="72" fill="#3b2a1e" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="25">Heidelberg-Kirchheim</text>
+  <path d="M136 90q7 4 14 0t14 0" fill="none" stroke="#a3401b" stroke-width="4" stroke-linecap="round"/>
+  <text x="174" y="96" fill="#a3401b" font-family="'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700">Mayenpfütz</text>
+</svg>

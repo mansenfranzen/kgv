@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Gießrunde</title>
+  <desc id="motiv">Eine gelbe Gießkanne mit bogenförmigem Henkel und roter Tülle gibt drei Tropfen ab.</desc>
+  <rect width="420" height="128" fill="#fdf6e7"/>
+  <g transform="rotate(12 60 65)" stroke="#3b2a1e" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M26 69C-2 56 10 28 30 33c11 2 17 10 17 18l-9 2c-1-8-6-13-12-13-11-1-16 13 3 21Z" fill="#a3401b"/>
+    <path d="M47 48c-1-19 3-29 14-30 11 0 16 11 15 29h-7c0-15-3-22-8-22s-7 8-7 23Z" fill="#f2b632"/>
+    <path d="m66 63 26-23 5 7-22 39Z" fill="#f2b632"/>
+    <path d="m88 41 8-9 10 12-9 8Z" fill="#a3401b"/>
+    <path d="M29 45q23-5 47 0l1 40c0 11-11 16-26 16-16 0-27-5-26-16Z" fill="#f2b632"/>
+    <path d="M42 75q8-11 19-14-2 16-17 21Z" fill="#4f6a22" stroke-width="2.5"/>
+  </g>
+  <path d="M108 64q7 6 6 11c-2 6-10 4-9-2 0-2 1-5 3-9Zm-9 13q6 7 4 11c-3 5-9 1-8-3 0-3 2-6 4-8Zm14 9q5 7 3 10c-3 5-9 1-7-4Z" fill="#4f6a22"/>
+  <text x="135" y="46" fill="#4f6a22" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="17">Kleingartenverein</text>
+  <text x="134" y="78" fill="#3b2a1e" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="25">Heidelberg-Kirchheim</text>
+  <path d="M136 91q12 4 25 0t25 0" fill="none" stroke="#a3401b" stroke-width="4" stroke-linecap="round"/>
+</svg>

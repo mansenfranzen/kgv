@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Freie Bank</title>
+  <desc id="motiv">Eine helle Sitzbank steht auf blauem Grund. An einem Ende wächst ein limettengrünes Blatt aus der Lehne.</desc>
+  <rect width="420" height="128" fill="#fff"/>
+  <rect x="17" y="17" width="94" height="94" rx="4" fill="#173f58"/>
+  <path d="M34 54h57v9H34zm0 14h57v6H34zm-5 11h68v8H29zm8 7h7v11h-7zm45 0h7v11h-7z" fill="#fff"/>
+  <path d="M71 54c-10-1-16-6-16-16 9 0 15 4 17 12 0-16 8-25 24-25 0 16-8 26-21 27v2Z" fill="#ddeb8c"/>
+  <text x="131" y="61" fill="#1b3345" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" letter-spacing="-.8">Kleingartenverein</text>
+  <text x="132" y="87" fill="#173f58" font-family="Arial, Helvetica, sans-serif" font-size="19">Heidelberg-Kirchheim</text>
+</svg>

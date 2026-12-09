@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Rankentor</title>
+  <desc id="motiv">Zwei offene Torflügel unter einem von Blättern gesäumten Gartenbogen.</desc>
+  <rect width="420" height="128" fill="#faf9f4"/>
+  <path d="M27 100V58a37 37 0 0 1 74 0v42" fill="none" stroke="#2e543b" stroke-width="4"/>
+  <g fill="#2e543b">
+    <path d="M36 39C22 41 16 32 15 24c12-1 20 3 21 15Zm12-11C37 27 33 19 34 12c11 1 17 7 14 16Z"/>
+    <path d="M81 26c0-11 7-17 18-17-1 11-7 17-18 17Zm16 16c3-12 11-17 22-16-3 12-10 18-22 16Z"/>
+    <path d="m25 66 23 10v26l-23-8zm78 0L80 76v26l23-8z"/>
+  </g>
+  <path d="m32 76 9 4m-9 3 9 4m55-11-9 4m9 3-9 4" fill="none" stroke="#edf0e4" stroke-width="2.5"/>
+  <path d="M72 82c-17 7-7 14-18 21-4 3-10 5-18 7 21 0 34-4 39-12 5-7-10-10-3-16Z" fill="#859577"/>
+  <text x="137" y="51" fill="#596456" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2">KLEINGARTENVEREIN</text>
+  <text x="135" y="83" fill="#243e2f" font-family="Georgia, 'Times New Roman', serif" font-size="27">Heidelberg-Kirchheim</text>
+</svg>

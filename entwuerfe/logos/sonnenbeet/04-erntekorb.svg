@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="titel motiv">
+  <title id="titel">Kleingartenverein Heidelberg-Kirchheim – Erntekorb</title>
+  <desc id="motiv">Ein gelber Korb mit geschwungenem Flechtband sammelt einen Apfel, eine Möhre und grünes Blattgemüse.</desc>
+  <rect width="420" height="128" fill="#fdf6e7"/>
+  <g stroke="#3b2a1e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M35 69c-2-29 8-48 24-51 18-3 33 18 37 46" fill="none" stroke-width="7"/>
+    <path d="M32 73c-13-14-11-30 0-33 5-1 8 1 11 2 7-7 20-5 22 7 1 11-6 18-12 25Z" fill="#a3401b"/>
+    <path d="M41 42q0-9-6-15" fill="none"/>
+    <path d="m67 74 9-29q3-8 11-4t5 11L78 74Z" fill="#fcdcb5"/>
+    <path d="m84 42 5-19m-4 18 14-13m-15 12-5-12" fill="none" stroke="#4f6a22" stroke-width="5"/>
+    <path d="M49 73c-7-15-4-25 5-30 5 2 9 7 9 11 2-8 6-13 11-15 8 12 4 23-6 34Z" fill="#4f6a22"/>
+    <path d="m20 69 88-5-9 36q-2 7-10 8l-44 3q-9 0-13-8Z" fill="#f2b632"/>
+    <path d="m18 65 91-6 1 11-91 6Z" fill="#fcdcb5"/>
+    <path d="M31 85q9-6 18-2t18-1 17-1 18-2m-65 17q8-5 16-1t17-1 16-1 13-1" fill="none" stroke="#a3401b" stroke-width="4"/>
+  </g>
+  <text x="135" y="46" fill="#4f6a22" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="17">Kleingartenverein</text>
+  <text x="134" y="78" fill="#3b2a1e" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="25">Heidelberg-Kirchheim</text>
+  <path d="M136 91q12 4 25 0t25 0" fill="none" stroke="#a3401b" stroke-width="4" stroke-linecap="round"/>
+</svg>
