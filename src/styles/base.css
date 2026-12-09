@@ -111,6 +111,7 @@
   .news-feed { margin-bottom: 44px; }
   .news-feed article { padding-block: 22px; border-bottom: 1px solid var(--line); }
   .news-feed h3 { font-family: var(--heading); font-size: 1.5rem; }
+  .post-cover { width: min(100%, 370px); margin-bottom: 14px; border-radius: var(--radius); }
   .post-meta { margin-block: 8px 14px; color: var(--muted); font-size: .85rem; }
   .news-feed .text-link { margin-top: 6px; color: var(--accent); }
   .page-index { align-self: start; padding: 24px; background: var(--soft); border-radius: var(--radius); }
