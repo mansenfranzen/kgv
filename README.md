@@ -123,7 +123,7 @@ Deployment-Workflow mit `upload-pages-artifact` / `deploy-pages`.
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.
 - Reihenfolge und Kacheln: Frontmatter-Felder `order`, `navTitle`, `icon`
-  und `audience` der sechs Hauptseiten.
+  und `audience` der fünf Hauptseiten.
 - Unterseiten: `parent: mein-garten`; maximal eine Ebene unter dem Thema.
 - Inhaltsverzeichnis: automatisch aus den `##`-Überschriften.
 
@@ -144,7 +144,7 @@ Die bereitgestellten Vorschläge und das Stimmungsbild aus zwei
 Rückmeldungen sind die Grundlage, kein formaler Vorstandsbeschluss:
 
 - Mitglieder zuerst, danach Garteninteressierte und Öffentlichkeit.
-- „Erkennen statt suchen“: sechs verständliche Themen, direkte Links,
+- „Erkennen statt suchen“: fünf verständliche Themen, direkte Links,
   große Ziele, einfache Sprache, kein verschachteltes Menü.
 - Gemeinschaft und Naturnähe; freundlich, ruhig und nicht überladen.
 - Vorerst Ablaufhinweise; Download-Bereiche ohne erfundene Originale.

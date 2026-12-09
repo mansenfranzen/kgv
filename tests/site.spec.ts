@@ -4,10 +4,10 @@ import AxeBuilder from '@axe-core/playwright';
 const prefix = (process.env.ASTRO_BASE ?? '/').replace(/\/$/, '');
 const route = (path: string) => `${prefix}${path}`;
 
-test('all six topics, honest status and keyboard access', async ({ page }, testInfo) => {
+test('main topics, honest status and keyboard access', async ({ page }, testInfo) => {
   await page.goto(route('/'));
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.topic-card')).toHaveCount(6);
+  await expect(page.locator('.topic-card')).toHaveCount(5);
   await expect(page.getByText('Noch keine bestätigten Termine', { exact: true })).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Zum Inhalt springen' })).toBeFocused();
@@ -26,6 +26,11 @@ test('all six topics, honest status and keyboard access', async ({ page }, testI
   await expect(page.getByText('zum 1. Dezember', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Zurück zu Mein Garten' }).click();
   await expect(page).toHaveURL(/\/mein-garten\/$/);
+  await page.getByRole('link', { name: 'Bauvorhaben vorbereiten' }).click();
+  await expect(page).toHaveURL(route('/mein-garten/bauen/'));
+  await expect(page.locator('h1')).toHaveText('Bauen im Garten');
+  await page.getByRole('navigation', { name: 'Brotkrümelnavigation' }).getByRole('link', { name: 'Mein Garten' }).click();
+  await expect(page).toHaveURL(route('/mein-garten/'));
 });
 
 test('all linked pages, fragments and images resolve without horizontal overflow', async ({ page }) => {

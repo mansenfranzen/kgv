@@ -1,9 +1,7 @@
 ---
 title: "Bauen im Garten"
 description: "Erst fragen, dann bauen: Vorhaben klären, Unterlagen vorbereiten und Genehmigung abwarten."
-navTitle: "Bauen im Garten"
-order: 3
-icon: tools
+parent: mein-garten
 audience: "Für Mitglieder"
 ---
 ## Erst fragen, dann bauen.
@@ -31,7 +29,7 @@ Für diese Vorschau liegen keine bestätigten Maße, Grenzabstände oder
 Listen zulässiger Bauten vor. Deshalb nennen wir hier keine pauschalen
 Freigaben.
 
-[Zur Gartenordnung](../mein-garten/gartenordnung/#bauen-und-umbauen)
+[Zur Gartenordnung](../gartenordnung/#bauen-und-umbauen)
 
 ## Ansprechperson und Bauantrag
 
@@ -39,5 +37,5 @@ Name und Kontakt für Bau und Anlagenwesen müssen noch freigegeben werden.
 Auch das Original-Bauantragsformular und eine mögliche Skizzenvorlage
 liegen noch nicht vor.
 
-[Zum Stand der Unterlagen](../mein-garten/formulare/)
-· [Verein & Kontakt](../verein/)
+[Zum Stand der Unterlagen](../formulare/)
+· [Verein & Kontakt](../../verein/)

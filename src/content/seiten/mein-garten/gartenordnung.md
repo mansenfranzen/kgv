@@ -35,7 +35,7 @@ Neue Bauten, Umbauten und Rückbau müssen vorab geklärt werden. Genaue
 Maße und Abstände werden hier erst veröffentlicht, wenn die
 verbindlichen Regelungen vorliegen.
 
-[So bereiten Sie ein Bauvorhaben vor](../../bauen/)
+[So bereiten Sie ein Bauvorhaben vor](../bauen/)
 
 ## Originaltext noch ausstehend
 
