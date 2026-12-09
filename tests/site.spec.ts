@@ -230,6 +230,23 @@ test('sample documents download and profiles introduce individuals', async ({ pa
   }
 });
 
+test('photo galleries show every garden photo with a caption', async ({ page }) => {
+  const sources = new Set<string>();
+  for (const [path, count] of [['/termine/', 3], ['/mein-garten/', 3], ['/garten-bekommen/', 2], ['/verein/', 3]] as const) {
+    await page.goto(route(path));
+    const gallery = page.locator('.photo-gallery');
+    const title = await gallery.getByRole('heading', { level: 2 }).innerText();
+    await expect(page.getByRole('complementary', { name: 'Auf dieser Seite' }).getByRole('link', { name: title })).toHaveAttribute('href', '#bilder');
+    const figures = gallery.getByRole('figure');
+    await expect(figures).toHaveCount(count);
+    for (const figure of await figures.all()) {
+      await expect(figure.locator('figcaption')).not.toBeEmpty();
+      sources.add(await figure.getByRole('img').getAttribute('src') ?? '');
+    }
+  }
+  expect(sources.size).toBe(11);
+});
+
 test('key pages pass automated accessibility checks', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'no-javascript', 'Axe needs script execution; navigation is tested separately without JavaScript.');
   for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/mein-garten/kosten/', '/termine/', '/mein-garten/formulare/', '/verein/']) {
