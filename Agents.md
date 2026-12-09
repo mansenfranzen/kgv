@@ -36,6 +36,7 @@ freigegebenen Dateien. Keine Bewerbungsliste oder internen Veranstaltungen.
   Markdown-Links relativ zur finalen Route einschließlich trailing slash.
 - Bilder über `astro:assets`, mit korrekten Alternativtexten und Maßen.
   Keine erkennbaren Personen ohne ausdrückliche Veröffentlichungsfreigabe.
+  Für die Kinderfotos aus `material/images/` liegt sie vor (siehe README).
 - Kein Tracking, keine externen Fonts, keine clientseitige Datenerfassung.
 - Native Navigation und `<details>` funktionieren ohne JavaScript.
 - Gemeinsame Styles in `base.css`, Design-Änderungen in `design.css`
