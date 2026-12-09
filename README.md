@@ -154,6 +154,9 @@ offiziellen Start klären (siehe unten).
 - Themenseiten: [`src/content/seiten/`](./src/content/seiten/).
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.
+- Fotogalerien: Frontmatter-Feld `gallery` einer Themenseite mit `title`
+  und `images` (`src`, `alt`, `caption`). Die Galerie steht am Seitenende
+  und erscheint im Inhaltsverzeichnis.
 - Reihenfolge und Kacheln: Frontmatter-Felder `order`, `navTitle`, `icon`
   und `audience` der fünf Hauptseiten.
 - Unterseiten: `parent: mein-garten`; maximal eine Ebene unter dem Thema.
@@ -209,20 +212,33 @@ Bewerbungsstatus und Vergabeverfahren, Beiträge, Ruhezeiten, Bauvorgaben,
 Kündigungsfristen sowie Ausstattung und Mietbedingungen des Vereinsheims.
 
 Die lokalen Quellen unter `material/` und Arbeitsaufträge unter
-`prompts/` werden nicht automatisch mitveröffentlicht. Es werden nur
-ausgewählte Gartenbilder ohne erkennbare Personen übernommen. Originale
-mit Personen und personenbezogene Umfrage-Rohdaten gehören nicht in
-den Build. Die Bildnutzung muss trotzdem vor dem öffentlichen Start
-bestätigt werden.
+`prompts/` werden nicht automatisch mitveröffentlicht. Personenbezogene
+Umfrage-Rohdaten gehören nicht in den Build. Alle 14 Fotos aus
+`material/images/` sind übernommen. Fünf zeigen erkennbare Kinder; laut
+Auftraggeber liegt dafür die Einwilligung der Sorgeberechtigten zur
+öffentlichen Veröffentlichung vor (Stand 9. Dezember 2026). Wird eine
+Einwilligung widerrufen, das Bild aus Frontmatter und `src/assets/`
+entfernen und neu veröffentlichen. Weitere Personenfotos nur mit
+ausdrücklicher Freigabe aufnehmen.
 
-| Übernommenes Bild | Quelldatei unter `material/images/` |
-| --- | --- |
-| `garten-fruehling.jpg` | `IMG_20260513_133612.jpg` |
-| `garten-sommer.jpg` | `IMG_20260721_202801.jpg` |
-| `kartoffelernte.jpg` | `IMG_20260815_101126.jpg` |
-| `garten-herbst.jpg` | `IMG_20261019_144500.jpg` |
+| Übernommenes Bild | Quelldatei unter `material/images/` | Verwendung |
+| --- | --- | --- |
+| `garten-fruehling.jpg` | `IMG_20260513_133612.jpg` | Startseite |
+| `beete-mai.jpg` | `IMG_20260529_093431.jpg` | Termine |
+| `pergola.jpg` | `IMG_20260619_084708.jpg` | Mein Garten |
+| `kornblumen.jpg` | `IMG_20260627_092615.jpg` | Verein (Kind) |
+| `hochbeete-abend.jpg` | `IMG_20260707_202447.jpg` | Mein Garten |
+| `garten-sommer.jpg` | `IMG_20260721_202801.jpg` | Startseite |
+| `fruehstueck-im-garten.jpg` | `IMG_20260815_085142.jpg` | Verein (Kinder) |
+| `kartoffelernte.jpg` | `IMG_20260815_101126.jpg` | Termine |
+| `kuerbis-und-puppe.jpg` | `IMG_20260906_113655.jpg` | Garten bekommen (Kind) |
+| `kuerbisernte.jpg` | `IMG_20260906_141255.jpg` | Garten bekommen (Kind) |
+| `raupen-am-kohl.jpg` | `IMG_20260917_115722.jpg` | Termine |
+| `spaten-im-beet.jpg` | `IMG_20260919_180411.jpg` | Verein (Kind) |
+| `rankbogen-herbst.jpg` | `IMG_20261009_173900.jpg` | Mein Garten |
+| `garten-herbst.jpg` | `IMG_20261019_144500.jpg` | Startseite |
 
-Metadaten der übernommenen Bilder werden nicht mitgeführt.
+Die ausgelieferten Bilder enthalten keine EXIF- oder Standortdaten.
 
 ## Tests
 
