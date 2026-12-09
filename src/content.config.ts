@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 
 const seiten = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/seiten' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     navTitle: z.string().optional(),
@@ -12,6 +12,26 @@ const seiten = defineCollection({
     icon: z.enum(['calendar', 'sprout', 'tools', 'key', 'people', 'house']).optional(),
     audience: z.string().optional(),
     parent: z.string().optional(),
+    calendar: z.object({
+      title: z.string(),
+      notice: z.string(),
+      events: z.array(z.object({
+        date: z.iso.date(),
+        time: z.iso.time({ precision: -1 }),
+        title: z.string().min(1),
+        place: z.string().min(1),
+      })).min(1),
+    }).optional(),
+    team: z.object({
+      title: z.string(),
+      notice: z.string(),
+      members: z.array(z.object({
+        name: z.string().min(1),
+        role: z.string().min(1),
+        portrait: image(),
+        intro: z.string().min(1),
+      })).min(1),
+    }).optional(),
   }),
 });
 

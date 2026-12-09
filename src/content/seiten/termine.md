@@ -5,6 +5,26 @@ navTitle: "Neues & Termine"
 order: 1
 icon: calendar
 audience: "Für Mitglieder"
+calendar:
+  title: "Demokalender: Frühling im Garten"
+  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Wählen Sie einen markierten Tag, um die öffentliche Beispielaktion in der Terminliste zu lesen."
+  events:
+    - date: "2027-04-10"
+      time: "10:00"
+      title: "Saatgut tauschen"
+      place: "Tauschtisch im Beispielgarten"
+    - date: "2027-04-24"
+      time: "14:30"
+      title: "Kräuter am Wegesrand"
+      place: "Kräuterbeet im Beispielgarten"
+    - date: "2027-05-08"
+      time: "11:00"
+      title: "Kompost entdecken"
+      place: "Schaukompost im Beispielgarten"
+    - date: "2027-05-22"
+      time: "15:00"
+      title: "Blüten für Wildbienen"
+      place: "Blumenwiese im Beispielgarten"
 ---
 ## Noch keine bestätigten Termine
 

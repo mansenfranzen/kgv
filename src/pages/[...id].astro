@@ -2,6 +2,8 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import DemoCalendar from '../components/DemoCalendar.astro';
+import TeamProfiles from '../components/TeamProfiles.astro';
 import { url } from '../lib/site';
 
 export async function getStaticPaths() {
@@ -14,6 +16,12 @@ interface Props {
 }
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
+const { calendar, team } = page.data;
+const sections = [
+  ...(calendar ? [{ slug: 'demokalender', text: calendar.title }] : []),
+  ...(team ? [{ slug: 'vereinsteam', text: team.title }] : []),
+  ...headings.filter((heading) => heading.depth === 2),
+];
 const parent = page.data.parent ? await getEntry('seiten', page.data.parent) : undefined;
 if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${page.data.parent}`);
 ---
@@ -32,10 +40,14 @@ if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${
     <div class="article-grid">
       <aside class="page-index" aria-label="Auf dieser Seite">
         <p class="eyebrow">Auf dieser Seite</p>
-        <ul>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
       </aside>
       <div>
-        <article class="prose"><Content /></article>
+        <article class="prose">
+          {calendar && <DemoCalendar calendar={calendar} />}
+          {team && <TeamProfiles team={team} />}
+          <Content />
+        </article>
         <a class="button back-link" href={parent ? url(`${parent.id}/`) : url()}>
           <span aria-hidden="true">←</span> {parent ? `Zurück zu ${parent.data.title}` : 'Zurück zur Startseite'}
         </a>
