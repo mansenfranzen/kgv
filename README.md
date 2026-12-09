@@ -5,6 +5,13 @@ Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt.** Öffentliche Vorschau aller Entwürfe:
 <https://mansenfranzen.github.io/kgv/>
 
+**Aktueller Entwurf: Blattwerk.** Ganz auf Naturmotive bedacht: Ranken säumen
+Kopf und Mitgliederband, ein Rankbogen mit Blüten, Schmetterling und Biene
+rahmt das Titelbild, die Themen wirken wie Herbarium-Etiketten mit kleinen
+Pflanzenzeichnungen, und am Seitenende wächst eine Wiese. Die Grafiken liegen
+als einfache SVG-Dateien in `src/styles/blattwerk/` und werden nur über
+`design.css` eingebunden.
+
 ## Die fünf Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |
