@@ -76,7 +76,7 @@ test('all linked pages, fragments and images resolve without horizontal overflow
       }
     }
   }
-  expect(visited.size).toBe(13);
+  expect(visited.size).toBe(15);
 });
 
 test('dots on the photo select a title image without navigation, scrolling or autoplay', async ({ page, isMobile, javaScriptEnabled }) => {
@@ -133,8 +133,34 @@ test('dots on the photo select a title image without navigation, scrolling or au
   expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
 });
 
+test('news feed shows dated teasers beside the agenda and links to the full posts', async ({ page, isMobile }) => {
+  await page.goto(route('/termine/'));
+  const agenda = page.locator('[data-upcoming]');
+  const feed = page.getByRole('region', { name: 'Aktuelle Beiträge' });
+  const [sidebar, content] = await Promise.all([agenda.boundingBox(), feed.boundingBox()]);
+  if (!sidebar || !content) throw new Error('Terminliste und Beiträge müssen sichtbar sein.');
+  if (isMobile) expect(sidebar.y + sidebar.height).toBeLessThanOrEqual(content.y);
+  else expect(sidebar.x + sidebar.width).toBeLessThanOrEqual(content.x);
+
+  const posts = feed.getByRole('article');
+  await expect(posts.getByRole('heading')).toHaveText(['Ein Blick in die Musterunterlagen', 'Das begleitet uns durch das Gartenjahr']);
+  await expect(posts.locator('time')).toHaveText(['9. Dezember 2026', '8. Dezember 2026']);
+  for (const post of await posts.all()) {
+    const title = await post.getByRole('heading').innerText();
+    const teaser = await post.locator('p:not(.post-meta)').innerText();
+    expect(teaser.trim()).not.toBe('');
+    await expect(post).toContainText('Von Redaktion der Website-Vorschau');
+    await post.getByRole('link', { name: `Weiterlesen: ${title}` }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('.lead')).toHaveText(teaser);
+    await expect(page.locator('article .prose p').first()).not.toBeEmpty();
+    await page.getByRole('link', { name: 'Zurück zu Neues & Termine' }).click();
+    await expect(page).toHaveURL(route('/termine/'));
+  }
+});
+
 test('calendar lists the next three entries and makes every appointment readable', async ({ page, javaScriptEnabled }) => {
-  const now = javaScriptEnabled === false ? new Date() : new Date('2027-03-01T12:00:00Z');
+  const now = javaScriptEnabled === false ? new Date() : new Date('2026-12-09T12:00:00Z');
   await page.clock.setFixedTime(now);
   await page.goto(route('/termine/'));
   const calendar = page.getByRole('region', { name: /Demokalender/ });
@@ -142,12 +168,16 @@ test('calendar lists the next three entries and makes every appointment readable
   const end = new Date(now);
   end.setUTCFullYear(end.getUTCFullYear() + 2);
   const fixtures = [
-    ['2027-04-10T10:00', '10. April', 'April', 'Saatgut tauschen', 'Tauschtisch im Beispielgarten'],
-    ['2027-04-24T14:30', '24. April', 'April', 'Kräuter am Wegesrand', 'Kräuterbeet im Beispielgarten'],
-    ['2027-05-08T11:00', '8. Mai', 'Mai', 'Kompost entdecken', 'Schaukompost im Beispielgarten'],
-    ['2027-05-22T15:00', '22. Mai', 'Mai', 'Blüten für Wildbienen', 'Blumenwiese im Beispielgarten'],
+    ['2026-12-12T10:00+01:00', '12. Dezember', 'Dezember 2026', 'Winterbeete entdecken', 'Hochbeet im Beispielgarten'],
+    ['2026-12-19T14:00+01:00', '19. Dezember', 'Dezember 2026', 'Zweige bestimmen', 'Obstwiese im Beispielgarten'],
+    ['2027-01-09T11:00+01:00', '9. Januar', 'Januar 2027', 'Saatgut sortieren', 'Pflanztisch im Beispielgarten'],
+    ['2027-01-23T14:30+01:00', '23. Januar', 'Januar 2027', 'Beete planen', 'Schautafel im Beispielgarten'],
+    ['2027-04-10T10:00+02:00', '10. April', 'April 2027', 'Saatgut tauschen', 'Tauschtisch im Beispielgarten'],
+    ['2027-04-24T14:30+02:00', '24. April', 'April 2027', 'Kräuter am Wegesrand', 'Kräuterbeet im Beispielgarten'],
+    ['2027-05-08T11:00+02:00', '8. Mai', 'Mai 2027', 'Kompost entdecken', 'Schaukompost im Beispielgarten'],
+    ['2027-05-22T15:00+02:00', '22. Mai', 'Mai 2027', 'Blüten für Wildbienen', 'Blumenwiese im Beispielgarten'],
   ].filter(([stamp]) => {
-    const time = Date.parse(`${stamp}:00+02:00`);
+    const time = Date.parse(stamp);
     return now.getTime() < time + 60_000 && time < end.getTime();
   });
   const agenda = calendar.locator('[data-upcoming] li strong');
@@ -160,15 +190,20 @@ test('calendar lists the next three entries and makes every appointment readable
     for (const [stamp, , , title, place] of fixtures) {
       const item = items.filter({ hasText: title });
       await expect(item).toContainText(place);
-      await expect(item.locator('time')).toHaveAttribute('datetime', stamp);
+      await expect(item.locator('time')).toHaveAttribute('datetime', stamp.slice(0, 16));
     }
     return;
   }
-  await expect(calendar.getByRole('table', { name: 'März 2027' })).toBeVisible();
+  const firstMonth = calendar.getByRole('table', { name: 'Dezember 2026' });
+  await expect(firstMonth).toBeVisible();
+  const agendaBox = await calendar.locator('[data-upcoming]').boundingBox();
+  const monthBox = await firstMonth.boundingBox();
+  if (!agendaBox || !monthBox) throw new Error('Terminliste und Monat müssen sichtbar sein.');
+  expect(agendaBox.y + agendaBox.height).toBeLessThanOrEqual(monthBox.y);
   await expect(calendar.getByRole('button', { name: 'Vorheriger Monat' })).toBeDisabled();
   for (const [stamp, day, month, title, place] of fixtures) {
-    const table = calendar.getByRole('table', { name: `${month} 2027` });
-    if (!await table.isVisible()) await calendar.getByRole('button', { name: 'Nächster Monat' }).click();
+    const table = calendar.getByRole('table', { name: month });
+    for (let i = 0; i < 3 && !await table.isVisible(); i++) await calendar.getByRole('button', { name: 'Nächster Monat' }).click();
     const row = table.getByRole('row').filter({ has: page.getByRole('button', { name: title }) });
     const saturday = row.getByRole('cell').nth(5);
     await expect(saturday).toHaveAccessibleName(new RegExp(day));
@@ -178,18 +213,18 @@ test('calendar lists the next three entries and makes every appointment readable
     const details = calendar.getByRole('dialog', { name: 'Termindetails' });
     await expect(details).toContainText(title);
     await expect(details).toContainText(place);
-    await expect(details.locator('time')).toHaveAttribute('datetime', stamp);
+    await expect(details.locator('time')).toHaveAttribute('datetime', stamp.slice(0, 16));
     await details.getByRole('button', { name: 'Schließen' }).click();
   }
   await calendar.getByRole('button', { name: 'Dieser Monat' }).click();
-  await expect(calendar.getByRole('table', { name: 'März 2027' })).toBeVisible();
+  await expect(firstMonth).toBeVisible();
 });
 
 test('calendar rolls across the two-year boundary and drops elapsed appointments', async ({ page, javaScriptEnabled }) => {
   test.skip(javaScriptEnabled === false, 'Ohne JavaScript gilt das Datum des statischen Builds.');
   for (const [now, titles] of [
-    ['2025-04-10T08:00:00Z', []],
-    ['2025-04-10T08:01:00Z', ['Saatgut tauschen']],
+    ['2024-12-12T09:00:00Z', []],
+    ['2024-12-12T09:01:00Z', ['Winterbeete entdecken']],
     ['2027-05-08T09:00:00Z', ['Kompost entdecken', 'Blüten für Wildbienen']],
     ['2027-05-08T09:01:00Z', ['Blüten für Wildbienen']],
     ['2027-05-22T13:01:00Z', []],
@@ -199,7 +234,7 @@ test('calendar rolls across the two-year boundary and drops elapsed appointments
     await expect(page.locator('[data-upcoming] li strong')).toHaveText([...titles]);
     const month = page.locator('[data-month-view]');
     await expect(month.getByRole('table')).toBeVisible();
-    if (now.startsWith('2025')) {
+    if (now.startsWith('2024')) {
       const next = month.getByRole('button', { name: 'Nächster Monat' });
       for (let i = 0; i < 24; i++) await next.click();
       await expect(next).toBeDisabled();
@@ -236,7 +271,7 @@ test('photo galleries show every garden photo with a caption', async ({ page }) 
     await page.goto(route(path));
     const gallery = page.locator('.photo-gallery');
     const title = await gallery.getByRole('heading', { level: 2 }).innerText();
-    await expect(page.getByRole('complementary', { name: 'Auf dieser Seite' }).getByRole('link', { name: title })).toHaveAttribute('href', '#bilder');
+    await expect(page.getByRole('navigation', { name: 'Auf dieser Seite' }).getByRole('link', { name: title })).toHaveAttribute('href', '#bilder');
     const figures = gallery.getByRole('figure');
     await expect(figures).toHaveCount(count);
     for (const figure of await figures.all()) {
