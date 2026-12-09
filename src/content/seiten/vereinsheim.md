@@ -41,5 +41,5 @@ Bitte senden Sie noch keine Anfrage über diese Vorschau. Eine
 freigegebene Ansprechperson und gegebenenfalls ein Antragsformular
 werden ergänzt.
 
-[Zur Muster-Mietanfrage und den Vereinsunterlagen](../verein/#formulare-und-unterlagen)
+[Zur Muster-Mietanfrage und den Vereinsunterlagen](../verein/formulare/#für-gäste-des-vereinsheims)
 · [Verein & Kontakt](../verein/)
