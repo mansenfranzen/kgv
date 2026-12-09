@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  event: NonNullable<CollectionEntry<'seiten'>['data']['calendar']>['events'][number];
+  hidden?: boolean;
+}
+const { event, hidden } = Astro.props;
+const stamp = `${event.date}T${event.time}`;
+const [year, month, day] = event.date.split('-');
+---
+<li hidden={hidden}>
+  <strong>{event.title}</strong><br />
+  <time datetime={stamp}>{day}.{month}.{year}, {event.time} Uhr</time><br />
+  <span>{event.place}</span>
+</li>
