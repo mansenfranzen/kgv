@@ -7,7 +7,7 @@ icon: calendar
 audience: "Für Mitglieder"
 calendar:
   title: "Demokalender: Gartenaktionen"
-  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Der Kalender zeigt Monate mit Terminen in den nächsten zwei Jahren. Wählen Sie einen Monat und dann einen markierten Tag für Uhrzeit und Treffpunkt."
+  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Hier finden Sie die Gartenaktionen der nächsten zwei Jahre."
   events:
     - date: "2027-04-10"
       time: "10:00"
