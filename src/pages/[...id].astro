@@ -42,7 +42,7 @@ if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${
       <p class="lead">{page.data.description}</p>
       {calendar && <a class="text-link news-shortcut" href="#neues-aus-dem-verein">Direkt zu den Beiträgen ↓</a>}
     </header>
-    <div class:list={['article-grid', { 'news-grid': calendar }]}>
+    <div class="article-grid">
       <aside aria-label={calendar ? 'Termine' : 'Auf dieser Seite'}>
         {calendar ? <DemoCalendar calendar={calendar} /> : <nav class="page-index" aria-label="Auf dieser Seite">
           <p class="eyebrow">Auf dieser Seite</p>

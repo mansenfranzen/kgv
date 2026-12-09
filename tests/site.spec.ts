@@ -134,6 +134,8 @@ test('dots on the photo select a title image without navigation, scrolling or au
 });
 
 test('news feed shows dated teasers beside the agenda and links to the full posts', async ({ page, isMobile }) => {
+  await page.goto(route('/mein-garten/'));
+  const indexWidth = await page.getByRole('navigation', { name: 'Auf dieser Seite' }).evaluate((index) => index.getBoundingClientRect().width);
   await page.goto(route('/termine/'));
   const agenda = page.locator('[data-upcoming]');
   const feed = page.getByRole('region', { name: 'Aktuelle Beiträge' });
@@ -142,6 +144,7 @@ test('news feed shows dated teasers beside the agenda and links to the full post
   await expect(page.getByText(/Alle Termine, Uhrzeiten und Treffpunkte/)).toHaveCount(0);
   const [sidebar, content] = await Promise.all([agenda.boundingBox(), feed.boundingBox()]);
   if (!sidebar || !content) throw new Error('Terminliste und Beiträge müssen sichtbar sein.');
+  expect(sidebar.width).toBe(indexWidth);
   if (isMobile) expect(sidebar.y + sidebar.height).toBeLessThanOrEqual(content.y);
   else expect(sidebar.x + sidebar.width).toBeLessThanOrEqual(content.x);
 
@@ -170,7 +173,7 @@ test('calendar lists the next three entries and makes every appointment readable
   await page.clock.setFixedTime(now);
   await page.goto(route('/termine/'));
   const calendar = page.getByRole('complementary', { name: 'Termine', exact: true });
-  await expect(calendar.getByRole('heading', { name: 'Die nächsten Termine (Beispiele)' })).toBeVisible();
+  await expect(calendar.getByRole('heading', { name: 'Nächste Termine', exact: true })).toBeVisible();
   const end = new Date(now);
   end.setUTCFullYear(end.getUTCFullYear() + 2);
   const fixtures = [
