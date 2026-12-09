@@ -2,7 +2,8 @@
 
 Statische Astro-Website mit gemeinsamen Markdown-Inhalten und drei
 Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
-Vereinsauftritt. GitHub Pages wird nicht automatisch veröffentlicht.**
+Vereinsauftritt.** Öffentliche Vorschau aller Entwürfe:
+<https://mansenfranzen.github.io/kgv/>
 
 **Aktueller Entwurf: Klar & nah.** Ein serviceorientierter Aufbau mit
 großen Direktlinks, dunkelblauem Einstiegsbereich, heller Hinweisleiste
@@ -95,14 +96,13 @@ Variante einen eigenen leeren Download-Ordner verwenden. Anmeldung und
 Leserechte sind zum Artefakt-Download erforderlich. Artefakte bleiben
 30 Tage verfügbar; danach den Workflow erneut ausführen.
 
-### Vorbereitet für GitHub Pages
+### Unterpfad-Build
 
 Zusätzlich entsteht je Lauf ein Artefakt `pages-…`. Dessen URLs verwenden
 den Repository-Unterpfad `/kgv/`; beim Fork den neuen Repository-Namen.
-Es wird **kein Deploy-Job ausgeführt**, keine Pages-Einstellung geändert
-und keine öffentliche Vorschau aktiviert.
+Dieser Workflow veröffentlicht selbst nichts.
 
-Den Pages-Build lokal prüfen:
+Den Unterpfad-Build lokal prüfen:
 
 ```sh
 ASTRO_BASE=/kgv/ ASTRO_SITE=https://mansenfranzen.github.io npm run build
@@ -110,11 +110,44 @@ ASTRO_BASE=/kgv/ npm test
 ASTRO_BASE=/kgv/ npm run preview
 ```
 
-Dann <http://localhost:4321/kgv/> öffnen. Ein späterer Pages-Deploy benötigt
-eine ausdrückliche Freigabe, einen freigegebenen Design-Branch und einen
-Deployment-Workflow mit `upload-pages-artifact` / `deploy-pages`.
-`noindex` ist kein Zugriffsschutz; auch ein Repository-Branch ist im
-öffentlichen Repository öffentlich einsehbar.
+Dann <http://localhost:4321/kgv/> öffnen.
+
+## Öffentliche Vorschau auf GitHub Pages
+
+Die Vorschau ist freigegeben und öffentlich erreichbar:
+
+| Seite | Adresse |
+| --- | --- |
+| Übersicht | <https://mansenfranzen.github.io/kgv/> |
+| Gartenzeit | <https://mansenfranzen.github.io/kgv/gartenzeit/> |
+| Klar & nah | <https://mansenfranzen.github.io/kgv/klar-und-nah/> |
+| Sonnenbeet | <https://mansenfranzen.github.io/kgv/sonnenbeet/> |
+
+Der Workflow [GitHub Pages](./.github/workflows/pages.yml) startet nach
+jedem erfolgreichen Push-Lauf von **Website-Artefakte** auf `main` oder
+`design/**` sowie manuell. Er verwendet immer den Workflow und die
+[Übersichtsseite](./.github/pages/index.html) von `main`, baut den aktuellen
+Stand aller drei Design-Branches mit eigenem Unterpfad
+(`ASTRO_BASE=/kgv/<entwurf>/`), führt `check` und alle Tests aus und
+veröffentlicht nur, wenn alle drei Entwürfe bestehen. Sonst bleibt die
+vorherige Veröffentlichung online.
+
+```sh
+gh workflow run pages.yml --ref main
+gh run list --workflow pages.yml --limit 5
+```
+
+Einen Entwurf lokal wie auf Pages prüfen, zum Beispiel Sonnenbeet:
+
+```sh
+ASTRO_BASE=/kgv/sonnenbeet/ npm run build
+ASTRO_BASE=/kgv/sonnenbeet/ npm test
+```
+
+Neue oder umbenannte Design-Branches in der Matrix von `pages.yml` und in
+der Übersichtsseite ergänzen. Alles im Build ist öffentlich; `noindex` ist
+kein Zugriffsschutz. Bildrechte und fiktive Beispiele vor einem
+offiziellen Start klären (siehe unten).
 
 ## Inhalte bearbeiten
 

@@ -7,9 +7,11 @@ alternative Entwürfe, kein gemeinsamer Feature-Stack. `main` ist die
 gemeinsame Inhaltsbasis. Nicht ungefragt einen Entwurf zum Gewinner
 machen oder die Designs zusammenführen.
 
-Es ist ausdrücklich **keine öffentliche Pages-Vorschau freigegeben**.
-Der Workflow darf Build-Artefakte liefern, aber nicht deployen. Keine
-Pages-Konfiguration oder Domain ohne Zustimmung verändern.
+Die öffentliche Pages-Vorschau ist freigegeben: [`pages.yml`](./.github/workflows/pages.yml)
+veröffentlicht die drei Entwürfe unter `/kgv/<entwurf>/` und die
+[Übersicht](./.github/pages/index.html) unter `/kgv/`. `build.yml` liefert
+nur Artefakte. Routen, Pages-Konfiguration oder Domain nicht ohne
+Zustimmung verändern. Alles im Build ist öffentlich.
 
 ## Informationsarchitektur
 
@@ -60,4 +62,4 @@ um einen fehlerhaften Entwurf erfolgreich erscheinen zu lassen.
 
 Wesentliche Schritte separat und nachvollziehbar committen.
 GitHub-Interaktionen über `gh`. Vor Abschluss relevante Actions prüfen
-und Links zu den herunterladbaren Artefakten nennen.
+und Links zu den herunterladbaren Artefakten und der Pages-Vorschau nennen.
