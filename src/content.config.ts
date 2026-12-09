@@ -32,6 +32,14 @@ const seiten = defineCollection({
         intro: z.string().min(1),
       })).min(1),
     }).optional(),
+    gallery: z.object({
+      title: z.string(),
+      images: z.array(z.object({
+        src: image(),
+        alt: z.string().min(1),
+        caption: z.string().min(1),
+      })).min(1),
+    }).optional(),
   }),
 });
 
