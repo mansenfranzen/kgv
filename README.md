@@ -120,7 +120,8 @@ Deployment-Workflow mit `upload-pages-artifact` / `deploy-pages`.
 - Startseite: [`src/content/start/start.md`](./src/content/start/start.md).
 - Titelgalerie: Dort unter `titleImages` Bildpfad, Alternativtext und
   Bildunterschrift pflegen. Das erste Bild bleibt stehen, bis jemand
-  „Weiter“ oder „Zurück“ wählt. Die Links funktionieren auch ohne JavaScript.
+  einen der Punkte am unteren Bildrand wählt. Die Punkte sind auch per
+  Tastatur und ohne JavaScript bedienbar.
 - Themenseiten: [`src/content/seiten/`](./src/content/seiten/).
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.

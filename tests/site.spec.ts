@@ -78,17 +78,30 @@ test('all linked pages, fragments and images resolve without horizontal overflow
   expect(visited.size).toBe(13);
 });
 
-test('title photos only change on request, in both directions', async ({ page }) => {
+test('dots on the photo select a title image directly, without autoplay', async ({ page }) => {
   await page.clock.install();
   await page.goto(route('/'));
   const gallery = page.getByRole('region', { name: 'Titelbilder aus dem Garten' });
   const active = gallery.getByRole('figure');
   const count = await gallery.locator('figure').count();
   expect(count).toBeGreaterThan(1);
+  const nav = active.getByRole('navigation', { name: 'Titelbild auswählen' });
+  const dots = nav.getByRole('link');
+  await expect(dots).toHaveCount(count);
+  await expect(nav).toHaveText('');
+  await expect(dots.first()).toHaveAttribute('aria-current', 'true');
+  const [photo, controls] = await Promise.all([active.getByRole('img').boundingBox(), nav.boundingBox()]);
+  if (!photo || !controls) throw new Error('Das Titelbild und die Punkte müssen sichtbar sein.');
+  expect(controls.y).toBeGreaterThanOrEqual(photo.y + photo.height * .75);
+  expect(controls.y + controls.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
+  expect(controls.x).toBeGreaterThanOrEqual(photo.x);
+  expect(controls.x + controls.width).toBeLessThanOrEqual(photo.x + photo.width + 1);
   const sources = new Set<string>();
-  for (let number = 1; number <= count; number++) {
+  for (let number = count; number >= 1; number--) {
+    await dots.nth(number - 1).click();
     await expect(active).toHaveCount(1);
-    await expect(active).toContainText(`Bild ${number} von ${count}`);
+    const caption = await active.locator('figcaption').innerText();
+    await expect(nav.locator('a[aria-current="true"]')).toHaveAccessibleName(`Bild ${number} von ${count}: ${caption}`);
     const image = active.getByRole('img');
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
@@ -97,14 +110,12 @@ test('title photos only change on request, in both directions', async ({ page })
     sources.add(source);
     await page.clock.fastForward('05:00');
     await expect(active.getByRole('img')).toHaveAttribute('src', source);
-    await active.getByRole('link', { name: 'Weiter zum nächsten Titelbild' }).click();
   }
   expect(sources.size).toBe(count);
-  await expect(active).toContainText(`Bild 1 von ${count}`);
-  const back = active.getByRole('link', { name: 'Zurück zum vorherigen Titelbild' });
-  await back.focus();
+  await dots.last().focus();
   await page.keyboard.press('Enter');
-  await expect(active).toContainText(`Bild ${count} von ${count}`);
+  await expect(dots.last()).toHaveAttribute('aria-current', 'true');
+  await expect(active).toHaveAttribute('id', `titelbild-${count}`);
 });
 
 test('calendar links marked days to the matching agenda entries', async ({ page }) => {
