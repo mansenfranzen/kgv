@@ -6,7 +6,7 @@ order: 1
 icon: calendar
 audience: "Für Mitglieder"
 calendar:
-  title: "Die nächsten Termine (Beispiele)"
+  title: "Nächste Termine"
   events:
     - date: "2026-12-12"
       time: "10:00"

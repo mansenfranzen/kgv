@@ -166,8 +166,9 @@ offiziellen Start klären (siehe unten).
   `post.date` (Text im Format `JJJJ-MM-TT`) stehen auf Übersicht und
   Leseseite. `post.pinned: true` hält den Bildbeitrag ganz oben; die übrigen
   Beiträge folgen nach Datum. Bei einem Beitrag mit `gallery` erscheint das
-  erste Bild als Vorschau, die ganze Galerie auf der Leseseite. Neben dem
-  Beitragsfeed stehen ausschließlich die nächsten Termine und der Kalender.
+  erste Bild als Vorschau, die ganze Galerie auf der Leseseite. „Nächste
+  Termine“ und Kalender nutzen dieselbe linke Spalte wie das Inhaltsverzeichnis
+  der anderen Themenseiten. Auf Mobilgeräten stehen sie über den Beiträgen.
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.
 - Fotogalerien: Frontmatter-Feld `gallery` einer Themenseite mit `title`
