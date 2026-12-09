@@ -1,8 +1,8 @@
 import { getCollection, getEntry } from 'astro:content';
 
 export const design = {
-  name: 'Inhaltsbasis',
-  branch: 'main',
+  name: 'Blattwerk',
+  branch: 'design/blattwerk',
 };
 
 export function url(path = '') {

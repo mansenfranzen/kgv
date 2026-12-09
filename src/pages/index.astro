@@ -6,18 +6,30 @@ import GardenIntro from '../components/GardenIntro.astro';
 import TitleGallery from '../components/TitleGallery.astro';
 import { homeContent, url } from '../lib/site';
 const content = await homeContent();
+// Every sentence of the title gets its own line.
+const sentences = content.title.split(/(?<=[.!?])\s+/);
 ---
 <Layout title={content.title} description={content.description} home>
   <div class="container">
-    <section class="base-hero section-space">
-      <p class="eyebrow">{content.eyebrow}</p>
-      <h1>{content.title}</h1>
-      <p class="lead">{content.intro}</p>
-      <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
-      <TitleGallery images={content.titleImages} sizes="(max-width: 840px) 100vw, 800px" />
+    <section class="leaf-hero">
+      <div class="leaf-hero-text">
+        <p class="eyebrow">{content.eyebrow}</p>
+        <h1>{sentences.map((sentence) => <span class="leaf-line">{sentence}{' '}</span>)}</h1>
+        <p class="lead">{content.intro}</p>
+        <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="arch">
+        <TitleGallery images={content.titleImages} sizes="(max-width: 900px) 80vw, 440px" />
+      </div>
     </section>
     <TopicGrid />
-    <MemberUpdates />
+  </div>
+  <div class="leaf-band">
+    <div class="container">
+      <MemberUpdates />
+    </div>
+  </div>
+  <div class="container">
     <GardenIntro />
   </div>
 </Layout>
