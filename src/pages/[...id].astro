@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DemoCalendar from '../components/DemoCalendar.astro';
 import TeamProfiles from '../components/TeamProfiles.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
 import { url } from '../lib/site';
 
 export async function getStaticPaths() {
@@ -16,11 +17,12 @@ interface Props {
 }
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
-const { calendar, team } = page.data;
+const { calendar, team, gallery } = page.data;
 const sections = [
   ...(calendar ? [{ slug: 'demokalender', text: calendar.title }] : []),
   ...(team ? [{ slug: 'vereinsteam', text: team.title }] : []),
   ...headings.filter((heading) => heading.depth === 2),
+  ...(gallery ? [{ slug: 'bilder', text: gallery.title }] : []),
 ];
 const parent = page.data.parent ? await getEntry('seiten', page.data.parent) : undefined;
 if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${page.data.parent}`);
@@ -48,6 +50,7 @@ if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${
           <div class="prose">
             {team && <TeamProfiles team={team} />}
             <Content />
+            {gallery && <PhotoGallery gallery={gallery} />}
           </div>
         </article>
         <a class="button back-link" href={parent ? url(`${parent.id}/`) : url()}>

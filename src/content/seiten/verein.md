@@ -25,6 +25,18 @@ team:
       role: "Betreuung des Vereinsheims"
       portrait: "../../assets/muster/nora.svg"
       intro: "Ich mag es, wenn aus einem leeren Raum ein Treffpunkt wird. Am liebsten plane ich den großen Tisch, an dem alle Platz finden."
+gallery:
+  title: "Gemeinsam im Garten"
+  images:
+    - src: "../../assets/fruehstueck-im-garten.jpg"
+      alt: "Zwei Kinder frühstücken Brezeln an einem Gartentisch auf der Wiese, auf dem Tisch stehen Brötchen, eine Thermoskanne und Becher."
+      caption: "Frühstück im Grünen"
+    - src: "../../assets/kornblumen.jpg"
+      alt: "Ein lachendes Kind steht vor einem Beet mit blühenden Kornblumen, dahinter große Sonnenblumenblätter."
+      caption: "Kornblumen im Juni"
+    - src: "../../assets/spaten-im-beet.jpg"
+      alt: "Ein Kind mit rosa Hut stützt sich lachend auf einen Spaten, auf einem Gartenweg zwischen Beeten."
+      caption: "Mit anpacken im Beet"
 ---
 ## So erreichen Sie uns
 

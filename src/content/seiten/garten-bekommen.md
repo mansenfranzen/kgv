@@ -5,6 +5,15 @@ navTitle: "Garten bekommen"
 order: 4
 icon: key
 audience: "Für Interessierte"
+gallery:
+  title: "Gärtnern für Groß und Klein"
+  images:
+    - src: "../../assets/kuerbisernte.jpg"
+      alt: "Ein lächelndes Kind hält einen großen hellen Kürbis und eine gestreifte Zucchini im Arm, dahinter Blumenbeete und Mais."
+      caption: "Stolz auf die eigene Ernte"
+    - src: "../../assets/kuerbis-und-puppe.jpg"
+      alt: "Ein Kleinkind steht mit einer Puppe im Arm barfuß im Beet neben einem großen hellen Kürbis, dahinter Sonnenblumen."
+      caption: "Ein Kürbis, fast so groß wie das Kind"
 ---
 ## Bewerbungsstand noch nicht bestätigt
 
