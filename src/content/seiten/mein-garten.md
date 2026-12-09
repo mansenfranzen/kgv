@@ -1,36 +1,31 @@
 ---
 title: "Mein Garten"
-description: "Regeln, Wasser, Gemeinschaftsarbeit, Kosten und Formulare für Ihren Gartenalltag."
+description: "Vom gemeinsamen Gartenweg bis zum eigenen Beet: Hinweise für das Miteinander, für Bauvorhaben, Wasser und Gartenübergabe."
 navTitle: "Mein Garten"
 order: 2
 icon: sprout
 audience: "Für Mitglieder"
-gallery:
-  title: "Eindrücke aus den Gärten"
-  images:
-    - src: "../../assets/hochbeete-abend.jpg"
-      alt: "Hochbeete mit Zucchini, Mais und Tomaten vor einer Gartenlaube mit Pergola unter bewölktem Abendhimmel."
-      caption: "Hochbeete an einem Sommerabend"
-    - src: "../../assets/pergola.jpg"
-      alt: "Eine hölzerne Pergola auf einer Rasenfläche, dahinter ein weißes Gartenhaus und ein Gewächshaus."
-      caption: "Pergola auf der Gartenwiese"
-    - src: "../../assets/rankbogen-herbst.jpg"
-      alt: "Ein Gartenweg mit Rindenmulch führt durch einen hölzernen Rankbogen, daneben verblühte Sonnenblumen."
-      caption: "Rankbogen im Herbst"
+headerImage:
+  src: "../../assets/hochbeete-abend.jpg"
+  alt: "Hochbeete mit Zucchini, Mais und Tomaten vor einer Gartenlaube mit Pergola unter bewölktem Abendhimmel."
 ---
-## Gut miteinander gärtnern
+## Gut miteinander Gärtnern
 
-Obst und Gemüse selbst anzubauen steht im Mittelpunkt. Ein Garten bietet
-auch Erholung und die Möglichkeit, Natur zu erleben. Regelmäßige Pflege
-und Rücksicht gehören dazu.
+Wer im Beet sät, erntet und zwischendurch auf der Bank verschnauft, soll sich
+hier wohlfühlen. Das gilt auch für die Menschen auf der anderen Seite der
+Hecke. Lassen wir die Wege sauber und gönnen wir einander Ruhe – so bleibt
+Platz zum Gärtnern, zum Entdecken und für ein gutes Gespräch.
 
-## Gartenordnung
+Manches wächst uns allein über den Kopf. Bei der Gemeinschaftsarbeit pflegen
+wir deshalb Wege und Anlagen zusammen. Wenn Sie mithelfen möchten oder einen
+Termin nicht wahrnehmen können, klären Sie Anmeldung und Stunden bitte
+frühzeitig mit dem Verein.
 
-Bundeskleingartengesetz, Pachtvertrag, Gartenordnung und die darauf
-beruhenden Vorgaben bilden den Rahmen für die Gartennutzung. Sie helfen,
-den Charakter der Anlagen und ein gutes Miteinander zu erhalten.
-
-[Gartenordnung und Regeln einordnen](./gartenordnung/)
+Die Gartenordnung gibt uns dafür einen gemeinsamen Rahmen: etwa für
+Ruhezeiten, den Umgang mit Abfällen oder ein Fest im Garten. Unsere
+[Hinweise zur Gartenordnung](./gartenordnung/) helfen bei der Orientierung.
+Den Stand der verbindlichen Unterlagen finden Sie bei
+[Verein & Kontakt](../verein/#formulare-und-unterlagen).
 
 ## Bauen im Garten
 
@@ -47,37 +42,6 @@ Wasserverlust über die bekannten Kontaktwege des Vereins.
 
 Feste Ablesetermine und konkrete Zuständigkeiten liegen für diese
 Vorschau noch nicht vor. [Zu Neues & Termine](../termine/)
-
-## Gemeinschaftsarbeit
-
-Gemeinschaftsarbeit hilft, gemeinsam genutzte Wege und Anlagen zu pflegen.
-Sie ist Teil des Vereinslebens. Die verbindlichen Stunden, die Anmeldung
-und das Vorgehen bei Verhinderung müssen noch vom Verein ergänzt werden.
-Bitte klären Sie diese Punkte frühzeitig.
-
-## Ruhe und Sauberkeit
-
-Nehmen Sie Rücksicht auf Ihre Nachbarschaft. Ein Kleingarten ist kein
-Sportplatz, Schwimmbad oder dauerhafter Veranstaltungsort. Kinder können
-hier entdecken, wie Gemüse wächst und wie Natur funktioniert.
-
-Gelegentliches Feiern muss mit den geltenden Regeln vereinbar bleiben.
-Die verbindlichen Ruhezeiten, Abfallregeln und Vorgaben für Spielgeräte
-und Wasserbecken sind der aktuellen Gartenordnung zu entnehmen.
-
-## Kosten und Zahlungen
-
-Welche Kosten regelmäßig anfallen und wann die Jahresendabrechnung
-eingezogen wird, ist auf einer eigenen Seite zusammengefasst.
-
-[Kosten und Zahlungen ansehen](./kosten/)
-
-## Formulare und Unterlagen
-
-Anleitungen und freigegebene Formulare sollen an einer Stelle erreichbar
-sein. Aktuell stehen noch keine Originalformulare zum Download bereit.
-
-[Zum Stand der Unterlagen](./formulare/)
 
 ## Garten abgeben
 

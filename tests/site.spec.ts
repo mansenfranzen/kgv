@@ -21,11 +21,13 @@ test('main topics, honest status and keyboard access', async ({ page }, testInfo
     await page.locator('.topic-card').filter({ hasText: 'Mein Garten' }).click();
   }
   await expect(page).toHaveURL(/\/mein-garten\/$/);
-  await page.getByRole('link', { name: 'Kosten und Zahlungen ansehen' }).click();
-  await expect(page.locator('h1')).toHaveText('Kosten und Zahlungen');
-  await expect(page.getByText('zum 1. Dezember', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Zurück zu Mein Garten' }).click();
-  await expect(page).toHaveURL(/\/mein-garten\/$/);
+  const cover = page.locator('.article-header').getByRole('img', { name: /Hochbeete mit Zucchini/ });
+  await expect(cover).toBeVisible();
+  await expect(cover).toHaveAttribute('src', /hochbeete-abend/);
+  await expect(page.locator('.photo-gallery')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Auf dieser Seite' }).getByRole('link')).toHaveText([
+    'Gut miteinander Gärtnern', 'Bauen im Garten', 'Wasserversorgung', 'Garten abgeben',
+  ]);
   await page.getByRole('link', { name: 'Bauvorhaben vorbereiten' }).click();
   await expect(page).toHaveURL(route('/mein-garten/bauen/'));
   await expect(page.locator('h1')).toHaveText('Bauen im Garten');
@@ -76,7 +78,7 @@ test('all linked pages, fragments and images resolve without horizontal overflow
       }
     }
   }
-  expect(visited.size).toBe(17);
+  expect(visited.size).toBe(16);
 });
 
 test('dots on the photo select a title image without navigation, scrolling or autoplay', async ({ page, isMobile, javaScriptEnabled }) => {
@@ -255,14 +257,22 @@ test('calendar rolls across the two-year boundary and drops elapsed appointments
 });
 
 test('sample documents download and profiles introduce individuals', async ({ page }) => {
-  await page.goto(route('/mein-garten/formulare/'));
-  const files = page.getByRole('table').getByRole('link');
-  await expect(files).toHaveCount(3);
+  await page.goto(route('/'));
+  await page.getByRole('link', { name: /Formulare & Unterlagen/ }).click();
+  await expect(page).toHaveURL(route('/verein/#formulare-und-unterlagen'));
+  const documents = page.getByRole('table').filter({ hasText: 'Unterlagen und aktueller Stand' });
+  await expect(documents.locator('a[download]')).toHaveText(['Satzung (TXT)', 'Bauantrag (TXT)', 'Mietanfrage Vereinsheim (TXT)']);
+  await expect(documents.getByRole('row').filter({ hasText: 'Mitgliedsantrag' })).toContainText('nicht zum Download');
+  await expect(documents.getByRole('link', { name: 'Hinweise zur Gartenordnung' })).toBeVisible();
   const downloaded = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Bauantrag (TXT)', exact: true }).click();
   expect((await downloaded).suggestedFilename()).toBe('bauantrag-muster.txt');
 
-  await page.goto(route('/verein/'));
+  await page.getByRole('link', { name: 'Kosten und Zahlungen ansehen' }).click();
+  await expect(page).toHaveURL(route('/verein/kosten/'));
+  await expect(page.locator('h1')).toHaveText('Kosten und Zahlungen');
+  await expect(page.getByText('zum 1. Dezember', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Zurück zu Verein & Kontakt' }).click();
   const team = page.getByRole('region', { name: 'Vorstand und Funktionäre' });
   await expect(team.getByText(/sind erfunden/)).toBeVisible();
   const profiles = team.getByRole('listitem');
@@ -274,9 +284,19 @@ test('sample documents download and profiles introduce individuals', async ({ pa
   }
 });
 
+test('former garden bookmarks lead to the moved club resources', async ({ page }) => {
+  for (const [oldPath, target] of [
+    ['/mein-garten/kosten/', '/verein/kosten/'],
+    ['/mein-garten/formulare/', '/verein/#formulare-und-unterlagen'],
+  ]) {
+    await page.goto(route(oldPath));
+    await expect(page).toHaveURL(route(target));
+  }
+});
+
 test('photo galleries show every garden photo with a caption', async ({ page }) => {
   const sources = new Set<string>();
-  for (const [path, count] of [['/termine/gartenjahr-in-bildern/', 3], ['/mein-garten/', 3], ['/garten-bekommen/', 2], ['/verein/', 3]] as const) {
+  for (const [path, count] of [['/termine/gartenjahr-in-bildern/', 3], ['/garten-bekommen/', 2], ['/verein/', 3]] as const) {
     await page.goto(route(path));
     const gallery = page.locator('.photo-gallery');
     const title = await gallery.getByRole('heading', { level: 2 }).innerText();
@@ -288,12 +308,12 @@ test('photo galleries show every garden photo with a caption', async ({ page }) 
       sources.add(await figure.getByRole('img').getAttribute('src') ?? '');
     }
   }
-  expect(sources.size).toBe(11);
+  expect(sources.size).toBe(8);
 });
 
 test('key pages pass automated accessibility checks', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'no-javascript', 'Axe needs script execution; navigation is tested separately without JavaScript.');
-  for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/mein-garten/kosten/', '/termine/', '/mein-garten/formulare/', '/verein/']) {
+  for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/verein/kosten/', '/termine/', '/verein/']) {
     await page.goto(route(path));
     if (path === '/termine/') await expect(page.locator('[data-month-view]').getByRole('table')).toBeVisible();
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
