@@ -2,13 +2,13 @@
 
 ## Auftrag und Grenzen
 
-Astro erzeugt statische Vereinsseiten. Die drei `design/*`-Branches sind
+Astro erzeugt statische Vereinsseiten. Die `design/*`-Branches sind
 alternative Entwürfe, kein gemeinsamer Feature-Stack. `main` ist die
 gemeinsame Inhaltsbasis. Nicht ungefragt einen Entwurf zum Gewinner
 machen oder die Designs zusammenführen.
 
 Die öffentliche Pages-Vorschau ist freigegeben: [`pages.yml`](./.github/workflows/pages.yml)
-veröffentlicht die drei Entwürfe unter `/kgv/<entwurf>/` und die
+veröffentlicht alle Entwürfe unter `/kgv/<entwurf>/` und die
 [Übersicht](./.github/pages/index.html) unter `/kgv/`. `build.yml` liefert
 nur Artefakte. Routen, Pages-Konfiguration oder Domain nicht ohne
 Zustimmung verändern. Alles im Build ist öffentlich.
