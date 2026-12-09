@@ -5,6 +5,13 @@ Gestaltungsentwürfen. **Nur zur Abstimmung, noch kein offizieller
 Vereinsauftritt.** Öffentliche Vorschau aller Entwürfe:
 <https://mansenfranzen.github.io/kgv/>
 
+**Aktueller Entwurf: Schlicht.** Ein zurückhaltender Auftritt mit viel
+Weißraum und nur einer Akzentfarbe, einem tiefen Grün. Große, leichte
+Überschriften in serifenloser Schrift, eine schmale Beschriftungsspalte
+links und feine Linien statt Kästen halten die Seiten ruhig. Die Themen
+stehen als einfache Liste, Motto und doppelter Kontaktlink im Kopf entfallen,
+und die Schaltflächen sind dunkel und eckig.
+
 ## Die fünf Entwürfe
 
 | Branch | Ansatz | Schwerpunkt |
