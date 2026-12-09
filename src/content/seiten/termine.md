@@ -6,8 +6,7 @@ order: 1
 icon: calendar
 audience: "Für Mitglieder"
 calendar:
-  title: "Demokalender: Gartenaktionen"
-  notice: "Alle Termine, Uhrzeiten und Treffpunkte sind frei erfunden und keine Einladungen. Hier finden Sie die Gartenaktionen der nächsten zwei Jahre."
+  title: "Die nächsten Termine (Beispiele)"
   events:
     - date: "2026-12-12"
       time: "10:00"
@@ -41,21 +40,4 @@ calendar:
       time: "15:00"
       title: "Blüten für Wildbienen"
       place: "Blumenwiese im Beispielgarten"
-gallery:
-  title: "Das Gartenjahr in Bildern"
-  images:
-    - src: "../../assets/beete-mai.jpg"
-      alt: "Frisch angehäufelte Beetreihen mit jungen Pflanzen, dahinter Nachbargärten mit Lauben und einem Foliengewächshaus."
-      caption: "Mai: frisch angelegte Beete"
-    - src: "../../assets/kartoffelernte.jpg"
-      alt: "Ein Weidenkorb voller frisch geernteter gelber und roter Kartoffeln auf einem Holztisch."
-      caption: "August: Kartoffelernte"
-    - src: "../../assets/raupen-am-kohl.jpg"
-      alt: "Eine Hand hält ein Kohlblatt, auf dessen Unterseite eine Gruppe gelb-schwarz gepunkteter Raupen sitzt."
-      caption: "September: Raupen auf dem Kohl"
 ---
-## Noch keine bestätigten Termine
-
-Für diese Vorschau liegen keine freigegebenen Termine vor. Das bedeutet
-nicht, dass keine Veranstaltungen stattfinden. Bitte beachten Sie bis zur
-Veröffentlichung die Mitteilungen des Vereins.

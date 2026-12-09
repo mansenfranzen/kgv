@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import { url } from '../lib/site';
 import PostMeta from './PostMeta.astro';
 
@@ -8,16 +9,18 @@ interface Props {
 }
 const { parent } = Astro.props;
 const children = await getCollection('seiten', ({ data }) => data.parent === parent);
-const posts = children.flatMap(({ id, data: { post, title, description } }) =>
-  post ? [{ id, post, title, description }] : []
-).sort((a, b) => b.post.date.localeCompare(a.post.date) || a.title.localeCompare(b.title, 'de'));
+const posts = children.flatMap(({ id, data: { post, title, description, gallery } }) =>
+  post ? [{ id, post, title, description, cover: gallery?.images[0] }] : []
+).sort((a, b) => Number(b.post.pinned) - Number(a.post.pinned)
+  || b.post.date.localeCompare(a.post.date) || a.title.localeCompare(b.title, 'de'));
 ---
 <section class="news-feed" aria-labelledby="neues-aus-dem-verein">
   <h2 id="neues-aus-dem-verein">Aktuelle Beiträge</h2>
-  {posts.map(({ id, post, title, description }) => (
+  {posts.map(({ id, post, title, description, cover }) => (
     <article>
       <h3>{title}</h3>
       <PostMeta post={post} />
+      {cover && <Image class="post-cover" src={cover.src} alt={cover.alt} widths={[400, 760]} sizes="(max-width: 760px) 90vw, 370px" width={760} format="webp" />}
       <p>{description}</p>
       <a class="text-link" href={url(`${id}/`)} aria-label={`Weiterlesen: ${title}`}>Weiterlesen <span aria-hidden="true">→</span></a>
     </article>
