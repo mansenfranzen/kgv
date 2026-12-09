@@ -15,10 +15,10 @@ const seiten = defineCollection({
     post: z.object({
       author: z.string().trim().min(1),
       date: z.iso.date(),
+      pinned: z.boolean().default(false),
     }).optional(),
     calendar: z.object({
       title: z.string(),
-      notice: z.string(),
       events: z.array(z.object({
         date: z.iso.date(),
         time: z.iso.time({ precision: -1 }),

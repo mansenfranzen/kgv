@@ -15,8 +15,6 @@ const more = new Set(upcoming.slice(3));
 <section class="event-calendar" aria-labelledby="demokalender">
   <div class="prose">
     <h2 id="demokalender">{calendar.title}</h2>
-    <p>{calendar.notice}</p>
-    <h3>Die nächsten Termine</h3>
     <ul class="calendar-agenda" data-upcoming>
       {upcoming.slice(0, 3).map((event) => <CalendarEntry event={event} />)}
     </ul>

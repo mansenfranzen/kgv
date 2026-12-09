@@ -164,7 +164,10 @@ offiziellen Start klären (siehe unten).
   als Markdown-Unterseiten mit `parent: termine` anlegen. `title` und
   `description` ergeben Überschrift und Teaser; `post.author` und
   `post.date` (Text im Format `JJJJ-MM-TT`) stehen auf Übersicht und
-  Leseseite. Die Übersicht zeigt die neuesten Beiträge zuerst.
+  Leseseite. `post.pinned: true` hält den Bildbeitrag ganz oben; die übrigen
+  Beiträge folgen nach Datum. Bei einem Beitrag mit `gallery` erscheint das
+  erste Bild als Vorschau, die ganze Galerie auf der Leseseite. Neben dem
+  Beitragsfeed stehen ausschließlich die nächsten Termine und der Kalender.
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
   als responsive WebP-Dateien optimiert.
 - Fotogalerien: Frontmatter-Feld `gallery` einer Themenseite mit `title`
