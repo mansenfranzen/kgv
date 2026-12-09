@@ -65,15 +65,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          sparse-checkout: .github/pages
+          sparse-checkout: |
+            .github/pages
+            entwuerfe/logos
       - uses: actions/download-artifact@v8.0.2
         with:
           pattern: design-*
           path: artifacts
-      - name: Übersicht und Entwürfe zusammenführen
+      - name: Übersicht, Logos und Entwürfe zusammenführen
         run: |
           mkdir site
           cp .github/pages/index.html site/
+          mkdir site/logos
+          cp -r entwuerfe/logos/*/ site/logos/
           for dir in artifacts/design-*; do
             slug="${dir#artifacts/design-}"
             mv "$dir" "site/$slug"
@@ -83,6 +87,13 @@ jobs:
           # Die Übersicht darf nur auf vorhandene Entwürfe verweisen.
           for target in $(grep -oE 'href="\./[a-z0-9-]+/"' site/index.html | cut -d'"' -f2); do
             test -f "site/${target#./}index.html"
+          done
+          # Jedes Logo wird gezeigt, und jede Logo-Verknüpfung zeigt auf eine Datei.
+          for svg in site/logos/*/*.svg; do
+            grep -qF "src=\"./${svg#site/}\"" site/index.html
+          done
+          for target in $(grep -oE '(src|href)="\./logos/[^"]+"' site/index.html | cut -d'"' -f2); do
+            test -f "site/${target#./}"
           done
       - uses: actions/upload-pages-artifact@v5.0.0
         with:

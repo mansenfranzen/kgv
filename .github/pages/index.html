@@ -34,6 +34,16 @@
       .designs { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
       .designs > li { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
       .designs > li p { color: var(--muted); flex-grow: 1; }
+      .jump { margin-top: 16px; }
+      .logos { margin-top: 72px; }
+      .logo-group { margin-top: 48px; }
+      .logo-group > p { margin-top: 10px; max-width: 70ch; color: var(--muted); }
+      .logo-grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+      .logo-grid figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+      .logo-grid a.logo-link { display: block; }
+      .logo-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+      .logo-grid figcaption { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+      .logo-grid figcaption strong { color: var(--ink); }
       a { color: inherit; text-underline-offset: .22em; }
       .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 24px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
       .button:hover { text-decoration: underline; filter: brightness(.92); }
@@ -46,6 +56,7 @@
       <h1>Kleingartenverein Heidelberg-Kirchheim</h1>
       <p class="lead">Fünf Gestaltungsentwürfe mit denselben Themen und Inhalten. Bitte einen Entwurf öffnen und vergleichen.</p>
       <p class="notice"><strong>Nur zur Abstimmung, noch kein offizieller Vereinsauftritt.</strong> Termine, Musterdokumente und Vereinsprofile sind ausdrücklich fiktive Beispiele.</p>
+      <p class="jump"><a href="#logos">Zu den Logovorschlägen</a></p>
       <section class="designs-section" aria-labelledby="entwuerfe-titel">
         <h2 id="entwuerfe-titel">Gestaltungsentwürfe</h2>
         <ul class="designs">
@@ -75,6 +86,118 @@
             <a class="button" href="./blattwerk/">Entwurf Blattwerk ansehen</a>
           </li>
         </ul>
+      </section>
+      <section class="logos" id="logos" aria-labelledby="logos-titel">
+        <h2 id="logos-titel">Logovorschläge</h2>
+        <p class="lead">Fünf Vorschläge je Design, noch kein offizielles Vereinszeichen. Zum Vergleichen hat jede Reihe einen festen Schriftzug; nur das Bildzeichen wechselt. Nr. 05 erzählt jeweils etwas aus Heidelberg-Kirchheim. Ein Klick auf ein Logo öffnet es einzeln. Für Schlicht und Blattwerk gibt es noch keine eigenen Vorschläge.</p>
+        <section class="logo-group" aria-labelledby="logos-gartenzeit">
+          <h3 id="logos-gartenzeit">Gartenzeit</h3>
+          <p>Ruhiges Tannengrün auf warmem Papier. Die geschwungenen Konturen und die Serifenschrift passen zu den Gartenbildern, ohne ihnen Konkurrenz zu machen.</p>
+          <ul class="logo-grid">
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/gartenzeit/01-rankentor.svg"><img src="./logos/gartenzeit/01-rankentor.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Rankentor. Zwei offene Torflügel unter einem von Blättern gesäumten Gartenbogen." /></a>
+                <figcaption><strong>01 · Rankentor.</strong> Der Weg führt durch zwei offene Torflügel. Die Einladung ist auch ohne Schrift verständlich.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/gartenzeit/02-samenbrief.svg"><img src="./logos/gartenzeit/02-samenbrief.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Samenbrief. Aus einem offenen, leicht schräg liegenden Briefumschlag wächst ein junger Trieb." /></a>
+                <figcaption><strong>02 · Samenbrief.</strong> Aus einem offenen Umschlag wächst ein Trieb. Saatgut lässt sich weitergeben, genau wie Gartenwissen.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/gartenzeit/03-jahresringe.svg"><img src="./logos/gartenzeit/03-jahresringe.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Jahresringe. Eine Baumscheibe mit unregelmäßigen Jahresringen; ein kleiner Keimling treibt am Rand aus." /></a>
+                <figcaption><strong>03 · Jahresringe.</strong> Aus altem Holz treibt ein Blatt. Die Ringe stehen für Erfahrung, der Trieb für Menschen, die neu dazukommen.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/gartenzeit/04-gartentisch.svg"><img src="./logos/gartenzeit/04-gartentisch.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Gartentisch. Ein runder Tisch von oben mit drei Stühlen und einem Zweig. Eine Seite bleibt offen." /></a>
+                <figcaption><strong>04 · Gartentisch.</strong> Drei Stühle stehen um einen runden Tisch. Eine Seite bleibt frei: Hier kann jemand dazukommen.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/gartenzeit/05-wittum-apfel.svg"><img src="./logos/gartenzeit/05-wittum-apfel.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Wittum-Apfel. In der Silhouette eines Apfels steht ein heller Hochstamm auf einer Wiese. Das Motiv erinnert an die Streuobstwiese im Kirchheimer Gewann Wittum." /></a>
+                <figcaption><strong>05 · Wittum-Apfel · Ortsmotiv.</strong> Wer in den Apfel schaut, entdeckt einen Hochstamm auf einer Wiese. Vorbild ist die <a href="https://www.heidelberg.de/HD/Presse/17_04_2025+_natuerlich+heidelberg_+laedt+zum+tag+der+streuobstwiese+ein.html">Streuobstwiese im Kirchheimer Gewann Wittum</a>.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+        <section class="logo-group" aria-labelledby="logos-klar-und-nah">
+          <h3 id="logos-klar-und-nah">Klar &amp; nah</h3>
+          <p>Dunkelblau auf Weiß, Limettengrün als Signal. Wenige geometrische Flächen und eine kräftige, serifenlose Schrift folgen dem Prinzip „Erkennen statt suchen“.</p>
+          <ul class="logo-grid">
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/klar-und-nah/01-beetplan.svg"><img src="./logos/klar-und-nah/01-beetplan.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Beetplan. Drei blaue Parzellen und ein limettengrünes Blatt sind durch ein weißes Wegekreuz verbunden." /></a>
+                <figcaption><strong>01 · Beetplan.</strong> Von oben werden aus einzelnen Beeten Nachbarn. Die weißen Wege halten die Parzellen auseinander und verbinden sie zugleich.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/klar-und-nah/02-schluesselblatt.svg"><img src="./logos/klar-und-nah/02-schluesselblatt.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Schlüsselblatt. Ein Gartenschlüssel mit einem Blatt als Griff. Die ausgesparte Blattader zeigt in Richtung der Schlüsselzähne." /></a>
+                <figcaption><strong>02 · Schlüsselblatt.</strong> Der Griff eines Gartenschlüssels ist ein Blatt. Das Zeichen verbindet Zugang und Garten in einer Silhouette.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/klar-und-nah/03-wegweiser.svg"><img src="./logos/klar-und-nah/03-wegweiser.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Wegweiser. Zwei kantige Blätter weisen wie Richtungsschilder nach rechts und links. Ihr gemeinsamer Stiel steht auf einer Beetlinie." /></a>
+                <figcaption><strong>03 · Wegweiser.</strong> Zwei Blätter werden zu Richtungsschildern an einem Stiel. Ein Zeichen für alle, die sich im Vereinsleben orientieren wollen.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/klar-und-nah/04-freie-bank.svg"><img src="./logos/klar-und-nah/04-freie-bank.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Freie Bank. Eine helle Sitzbank steht auf blauem Grund. An einem Ende wächst ein limettengrünes Blatt aus der Lehne." /></a>
+                <figcaption><strong>04 · Freie Bank.</strong> Eine Bank, auf deren Lehne ein Blatt wächst: ein leicht erkennbarer Treffpunkt, an dem noch Platz ist.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/klar-und-nah/05-gleis-26.svg"><img src="./logos/klar-und-nah/05-gleis-26.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Gleis 26. Eine Straßenbahn zeigt die Nummer 26. Ein Blatt wird zum Stromabnehmer: die Verbindung von Stadtteil und Garten." /></a>
+                <figcaption><strong>05 · Gleis 26 · Ortsmotiv.</strong> Die <strong>26</strong> in der Frontscheibe steht für die <a href="https://www.rnv-online.de/media/rnv-online.de/Fahrtinfo/Fahrplaene/Aushangfahrplaene_2020/01026P_1_01144_22.pdf">Straßenbahnlinie nach Kirchheim</a>. Anstelle eines Stromabnehmers trägt sie ein Blatt.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+        <section class="logo-group" aria-labelledby="logos-sonnenbeet">
+          <h3 id="logos-sonnenbeet">Sonnenbeet</h3>
+          <p>Sonnengelb, Tonrot und Moosgrün mit dunklen Konturen. Die rundlichen Formen und der kleine Wellenstrich greifen die Aufkleber und Wellenkanten des Entwurfs auf.</p>
+          <ul class="logo-grid">
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/sonnenbeet/01-ringelsonne.svg"><img src="./logos/sonnenbeet/01-ringelsonne.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Ringelsonne. Eine goldgelbe Ringelblume mit einem tonroten Sonnenkern wächst aus zwei moosgrünen Blättern." /></a>
+                <figcaption><strong>01 · Ringelsonne.</strong> Auf den ersten Blick eine Sonne, auf den zweiten eine Ringelblume. Die geschwungenen Linien im Kern erinnern an Beetfurchen.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/sonnenbeet/02-radieschenpaar.svg"><img src="./logos/sonnenbeet/02-radieschenpaar.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Radieschenpaar. Zwei unterschiedlich große Radieschen mit gebogenen Wurzeln und grünen Schöpfen lehnen aneinander." /></a>
+                <figcaption><strong>02 · Radieschenpaar.</strong> Zwei ungleiche Knollen lehnen sich aneinander. Zusammengehörigkeit braucht keine Gleichförmigkeit.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/sonnenbeet/03-giessrunde.svg"><img src="./logos/sonnenbeet/03-giessrunde.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Gießrunde. Eine gelbe Gießkanne mit bogenförmigem Henkel und roter Tülle gibt drei Tropfen ab." /></a>
+                <figcaption><strong>03 · Gießrunde.</strong> Die gekippte Kanne ist schon in Aktion: ein Zeichen für die alltägliche Fürsorge, wenn jemand das Nachbarbeet mitgießt.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/sonnenbeet/04-erntekorb.svg"><img src="./logos/sonnenbeet/04-erntekorb.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Erntekorb. Ein gelber Korb mit geschwungenem Flechtband sammelt einen Apfel, eine Möhre und grünes Blattgemüse." /></a>
+                <figcaption><strong>04 · Erntekorb.</strong> Apfel, Möhre und Blattgemüse passen in denselben Korb. Gemeinsam ernten und teilen steht im Mittelpunkt.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <a class="logo-link" href="./logos/sonnenbeet/05-mayenpfuetz.svg"><img src="./logos/sonnenbeet/05-mayenpfuetz.svg" width="420" height="128" alt="Kleingartenverein Heidelberg-Kirchheim – Mayenpfütz. Eine goldgelbe Ente mit grünem Blattflügel auf einer Wasserwelle erinnert an den einstigen Entenpfuhl am Standort des Kirchheimer Rathauses." /></a>
+                <figcaption><strong>05 · Mayenpfütz · Ortsmotiv.</strong> Eine Ente mit Blattflügel erinnert an den Weiher, den der Volksmund <a href="https://www.rnz.de/region/heidelberg_artikel,-Heidelberg-Wie-Kirchheim-zu-seinem-Rathaus-kam-_arid,1289407.html">„Mayenpfütz“ oder „Entenpfuhl“</a> nannte. An seinem Standort steht heute das Kirchheimer Rathaus.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
       </section>
       <footer>
         <p>Quelltext und Hinweise: <a href="https://github.com/mansenfranzen/kgv">github.com/mansenfranzen/kgv</a></p>
