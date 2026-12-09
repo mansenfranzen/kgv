@@ -49,10 +49,20 @@ test('all linked pages, fragments and images resolve without horizontal overflow
       await expect(image).toHaveAttribute('alt', /.+/);
       await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
     }
-    const links = await page.locator('a[href]').evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
-    for (const link of links) {
+    const links = await page.locator('a[href]').evaluateAll((anchors) => anchors.map((anchor) => ({
+      link: (anchor as HTMLAnchorElement).href, download: anchor.hasAttribute('download'),
+    })));
+    for (const { link, download } of links) {
       const target = new URL(link);
       expect(target.origin, link).toBe('http://127.0.0.1:4321');
+      if (download) {
+        expect(target.pathname, link).toMatch(new RegExp(`^${prefix}/muster/.+\\.txt$`));
+        const file = await page.request.get(link);
+        expect(file.status(), link).toBe(200);
+        expect(file.headers()['content-type'], link).toContain('text/plain');
+        expect(await file.text(), link).toMatch(/^MUSTER – /);
+        continue;
+      }
       if (!visited.has(target.pathname)) queue.push(target.pathname);
       if (target.hash && target.pathname === path) {
         expect(await page.locator('[id]').evaluateAll((nodes, id) => nodes.some((node) => node.id === id), decodeURIComponent(target.hash.slice(1))), link).toBe(true);
@@ -66,9 +76,42 @@ test('all linked pages, fragments and images resolve without horizontal overflow
   expect(visited.size).toBe(13);
 });
 
+test('calendar links marked days to the matching agenda entries', async ({ page }) => {
+  await page.goto(route('/termine/'));
+  const calendar = page.getByRole('region', { name: /Demokalender/ });
+  await expect(calendar.getByText(/frei erfunden/)).toBeVisible();
+  const april = calendar.getByRole('table', { name: 'April 2027' });
+  const row = april.getByRole('row').filter({ has: page.getByRole('link', { name: /Saatgut tauschen/ }) });
+  await row.getByRole('cell').nth(5).getByRole('link', { name: 'Samstag, 10. April: Saatgut tauschen' }).click();
+  const entry = calendar.locator('li:target');
+  await expect(entry).toContainText('Tauschtisch im Beispielgarten');
+  await expect(entry.locator('time').last()).toHaveAttribute('datetime', '2027-04-10T10:00');
+  await expect(calendar.getByRole('table', { name: 'Mai 2027' }).getByRole('link', { name: /Blüten für Wildbienen/ })).toBeVisible();
+});
+
+test('sample documents download and profiles introduce individuals', async ({ page }) => {
+  await page.goto(route('/mein-garten/formulare/'));
+  const files = page.getByRole('table').getByRole('link');
+  await expect(files).toHaveCount(3);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Bauantrag (TXT)', exact: true }).click();
+  expect((await downloaded).suggestedFilename()).toBe('bauantrag-muster.txt');
+
+  await page.goto(route('/verein/'));
+  const team = page.getByRole('region', { name: 'Vorstand und Funktionäre' });
+  await expect(team.getByText(/sind erfunden/)).toBeVisible();
+  const profiles = team.getByRole('listitem');
+  await expect(profiles).toHaveCount(4);
+  for (const profile of await profiles.all()) {
+    const name = await profile.getByRole('heading', { level: 3 }).innerText();
+    await expect(profile.getByRole('img', { name: `Gezeichnetes Musterporträt von ${name}` })).toBeVisible();
+    await expect(profile).toContainText(/Ich /);
+  }
+});
+
 test('key pages pass automated accessibility checks', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'no-javascript', 'Axe needs script execution; navigation is tested separately without JavaScript.');
-  for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/mein-garten/kosten/']) {
+  for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/mein-garten/kosten/', '/termine/', '/mein-garten/formulare/', '/verein/']) {
     await page.goto(route(path));
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations, `${path}: ${JSON.stringify(result.violations)}`).toEqual([]);

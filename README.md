@@ -127,10 +127,21 @@ zur Kostenseite, dort führt `../../verein/` zur Kontaktseite. Dadurch
 funktionieren auch GitHub-Pages-Unterpfade. Nach Link- oder
 Überschriftsänderungen die Tests ausführen.
 
-Es gibt keine erfundenen Termine, Kostenbeträge, Kontaktpersonen,
-freien Gärten oder herunterladbaren Scheinformulare. Noch fehlende
-Informationen werden sichtbar als solche benannt. Die Vorschau nimmt
-keine Anträge oder personenbezogenen Daten entgegen.
+Nur drei Bereiche enthalten ausdrücklich fiktive Beispiele:
+
+- Der [Demokalender](./src/content/seiten/termine.md) gruppiert die Einträge
+  im Feld `calendar.events` nach Monat. Markierte Tage führen zur lesbaren
+  Terminliste. Datum (`JJJJ-MM-TT`) und Uhrzeit (`HH:MM`) als Text eintragen.
+- Die [Dokumententabelle](./src/content/seiten/mein-garten/formulare.md)
+  verlinkt [lokale TXT-Muster](./public/muster/). Jede Datei ist auch nach
+  dem Herunterladen als ungültiges Beispiel erkennbar.
+- Die [Vereinsseite](./src/content/seiten/verein.md) enthält unter
+  `team.members` erfundene Rollenprofile mit Ich-Text und einem eigens
+  [gezeichneten Porträt](./src/assets/muster/), keine echten Kontaktdaten.
+
+Vor einem offiziellen Start diese Beispiele entfernen oder durch
+freigegebene Inhalte ersetzen. Es gibt keine erfundenen Kostenbeträge
+oder freien Gärten. Die Vorschau nimmt keine Anträge oder Personendaten entgegen.
 
 ### Redaktionelle Entscheidungen und offene Freigaben
 
@@ -141,7 +152,7 @@ Rückmeldungen sind die Grundlage, kein formaler Vorstandsbeschluss:
 - „Erkennen statt suchen“: fünf verständliche Themen, direkte Links,
   große Ziele, einfache Sprache, kein verschachteltes Menü.
 - Gemeinschaft und Naturnähe; freundlich, ruhig und nicht überladen.
-- Vorerst Ablaufhinweise; Download-Bereiche ohne erfundene Originale.
+- Ablaufhinweise und klar gekennzeichnete Musterdownloads, keine erfundenen Originale.
 - Keine Liste freier Gärten und keine internen Kolonieveranstaltungen.
 - Der Kassenhinweis zum 1. Dezember ist als noch zu bestätigende
   Information gekennzeichnet; Beträge und konkrete FED-Leistungen fehlen.
