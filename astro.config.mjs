@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 const base = process.env.ASTRO_BASE ?? '/';
-const verein = `${base.replace(/\/$/, '')}/verein/`;
+const formulare = `${base.replace(/\/$/, '')}/verein/formulare/`;
 
 export default defineConfig({
   site: process.env.ASTRO_SITE ?? 'https://mansenfranzen.github.io',
@@ -9,7 +9,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   redirects: {
-    '/mein-garten/kosten': `${verein}kosten/`,
-    '/mein-garten/formulare': `${verein}#formulare-und-unterlagen`,
+    '/mein-garten/kosten': `${formulare}#kosten-und-zahlungen`,
+    '/verein/kosten': `${formulare}#kosten-und-zahlungen`,
+    '/mein-garten/formulare': formulare,
   },
 });

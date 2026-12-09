@@ -10,6 +10,8 @@ Bitte klären Sie Ihr Vorhaben mit der zuständigen Ansprechperson für Bau
 und Anlagenwesen, bevor Sie Materialien kaufen oder mit Arbeiten beginnen.
 Das gilt auch für Änderungen an bestehenden Bauten.
 
+![Ein Kind mit rosa Hut stützt sich auf einen Spaten. Auf dem Gartenweg dahinter sind Beete zu sehen.](../../../assets/spaten-im-beet.jpg)
+
 ## In drei Schritten zum geklärten Vorhaben
 
 1. **Vorhaben besprechen.** Beschreiben Sie, was Sie neu bauen, verändern
@@ -37,5 +39,5 @@ Name und Kontakt für Bau und Anlagenwesen müssen noch freigegeben werden.
 Auch das Original-Bauantragsformular und eine mögliche Skizzenvorlage
 liegen noch nicht vor.
 
-[Zum Stand der Unterlagen](../../verein/#formulare-und-unterlagen)
+[Zum Musterbauantrag und zum Stand der Unterlagen](../../verein/formulare/#für-pächterinnen-und-pächter)
 · [Verein & Kontakt](../../verein/)

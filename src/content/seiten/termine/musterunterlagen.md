@@ -16,4 +16,4 @@ Alle drei lassen sich als Textdateien herunterladen. Sie sind als Muster
 gekennzeichnet und keine gültigen Vereinsunterlagen. Bitte füllen Sie
 sie nicht aus und reichen Sie sie nicht ein.
 
-[Zur Tabelle mit den Musterdateien und zum Stand der Originale](../../verein/#formulare-und-unterlagen)
+[Zu den Musterdateien und zum Stand der Originale](../../verein/formulare/)
