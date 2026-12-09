@@ -4,8 +4,7 @@ import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
 import { homeContent, url } from '../lib/site';
-import { Image } from 'astro:assets';
-import summer from '../assets/garten-sommer.jpg';
+import TitleGallery from '../components/TitleGallery.astro';
 import Icon from '../components/Icon.astro';
 const content = await homeContent();
 ---
@@ -21,10 +20,10 @@ const content = await homeContent();
           <a class="text-link" href={url('garten-bekommen/')}>Garten bekommen <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <Image src={summer} alt="Sonnenblumen, Gemüsebeete und eine hölzerne Pergola im warmen Abendlicht." widths={[480, 800, 1216]} sizes="(max-width: 760px) 100vw, 55vw" width={1216} format="webp" loading="eager" fetchpriority="high" />
-        <figcaption><Icon name="sprout" /><span>Selbst anbauen.<br /><strong>Gemeinsam wachsen.</strong></span></figcaption>
-      </figure>
+      <div class="hero-photo">
+        <TitleGallery images={content.titleImages} sizes="(max-width: 760px) 100vw, 55vw" />
+        <p class="hero-badge"><Icon name="sprout" /><span>Selbst anbauen.<br /><strong>Gemeinsam wachsen.</strong></span></p>
+      </div>
     </section>
     <div class="quick-paths" aria-label="Häufig gesuchte Informationen">
       <span>Schnell gefunden</span>
