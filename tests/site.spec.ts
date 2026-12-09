@@ -76,7 +76,7 @@ test('all linked pages, fragments and images resolve without horizontal overflow
       }
     }
   }
-  expect(visited.size).toBe(15);
+  expect(visited.size).toBe(17);
 });
 
 test('dots on the photo select a title image without navigation, scrolling or autoplay', async ({ page, isMobile, javaScriptEnabled }) => {
@@ -137,14 +137,19 @@ test('news feed shows dated teasers beside the agenda and links to the full post
   await page.goto(route('/termine/'));
   const agenda = page.locator('[data-upcoming]');
   const feed = page.getByRole('region', { name: 'Aktuelle Beiträge' });
+  await expect(page.getByRole('navigation', { name: 'Auf dieser Seite' })).toHaveCount(0);
+  await expect(page.getByText('Demokalender: Gartenaktionen')).toHaveCount(0);
+  await expect(page.getByText(/Alle Termine, Uhrzeiten und Treffpunkte/)).toHaveCount(0);
   const [sidebar, content] = await Promise.all([agenda.boundingBox(), feed.boundingBox()]);
   if (!sidebar || !content) throw new Error('Terminliste und Beiträge müssen sichtbar sein.');
   if (isMobile) expect(sidebar.y + sidebar.height).toBeLessThanOrEqual(content.y);
   else expect(sidebar.x + sidebar.width).toBeLessThanOrEqual(content.x);
 
   const posts = feed.getByRole('article');
-  await expect(posts.getByRole('heading')).toHaveText(['Ein Blick in die Musterunterlagen', 'Das begleitet uns durch das Gartenjahr']);
-  await expect(posts.locator('time')).toHaveText(['9. Dezember 2026', '8. Dezember 2026']);
+  await expect(page.locator('main article')).toHaveCount(4);
+  await expect(posts.getByRole('heading')).toHaveText(['Das Gartenjahr in Bildern', 'Ein Blick in die Musterunterlagen', 'Noch keine bestätigten Termine', 'Das begleitet uns durch das Gartenjahr']);
+  await expect(posts.locator('time')).toHaveText(['9. Dezember 2026', '9. Dezember 2026', '9. Dezember 2026', '8. Dezember 2026']);
+  await expect(posts.first().getByRole('img')).toBeVisible();
   for (const post of await posts.all()) {
     const title = await post.getByRole('heading').innerText();
     const teaser = await post.locator('p:not(.post-meta)').innerText();
@@ -153,7 +158,8 @@ test('news feed shows dated teasers beside the agenda and links to the full post
     await post.getByRole('link', { name: `Weiterlesen: ${title}` }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('.lead')).toHaveText(teaser);
-    await expect(page.locator('article .prose p').first()).not.toBeEmpty();
+    if (title === 'Das Gartenjahr in Bildern') await expect(page.getByRole('figure')).toHaveCount(3);
+    else await expect(page.locator('article .prose p').first()).not.toBeEmpty();
     await page.getByRole('link', { name: 'Zurück zu Neues & Termine' }).click();
     await expect(page).toHaveURL(route('/termine/'));
   }
@@ -163,8 +169,8 @@ test('calendar lists the next three entries and makes every appointment readable
   const now = javaScriptEnabled === false ? new Date() : new Date('2026-12-09T12:00:00Z');
   await page.clock.setFixedTime(now);
   await page.goto(route('/termine/'));
-  const calendar = page.getByRole('region', { name: /Demokalender/ });
-  await expect(calendar.getByText(/frei erfunden/)).toBeVisible();
+  const calendar = page.getByRole('complementary', { name: 'Termine', exact: true });
+  await expect(calendar.getByRole('heading', { name: 'Die nächsten Termine (Beispiele)' })).toBeVisible();
   const end = new Date(now);
   end.setUTCFullYear(end.getUTCFullYear() + 2);
   const fixtures = [
@@ -267,7 +273,7 @@ test('sample documents download and profiles introduce individuals', async ({ pa
 
 test('photo galleries show every garden photo with a caption', async ({ page }) => {
   const sources = new Set<string>();
-  for (const [path, count] of [['/termine/', 3], ['/mein-garten/', 3], ['/garten-bekommen/', 2], ['/verein/', 3]] as const) {
+  for (const [path, count] of [['/termine/gartenjahr-in-bildern/', 3], ['/mein-garten/', 3], ['/garten-bekommen/', 2], ['/verein/', 3]] as const) {
     await page.goto(route(path));
     const gallery = page.locator('.photo-gallery');
     const title = await gallery.getByRole('heading', { level: 2 }).innerText();
