@@ -133,8 +133,8 @@ test('dots on the photo select a title image without navigation, scrolling or au
   expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
 });
 
-test('calendar lists only the next three entries and opens details for every marked day', async ({ page, javaScriptEnabled }) => {
-  const now = javaScriptEnabled === false ? new Date() : new Date('2027-01-01T12:00:00Z');
+test('calendar lists the next three entries and makes every appointment readable', async ({ page, javaScriptEnabled }) => {
+  const now = javaScriptEnabled === false ? new Date() : new Date('2027-03-01T12:00:00Z');
   await page.clock.setFixedTime(now);
   await page.goto(route('/termine/'));
   const calendar = page.getByRole('region', { name: /Demokalender/ });
@@ -142,10 +142,10 @@ test('calendar lists only the next three entries and opens details for every mar
   const end = new Date(now);
   end.setUTCFullYear(end.getUTCFullYear() + 2);
   const fixtures = [
-    ['2027-04-10T10:00', 'Samstag, 10. April', 'April', 'Saatgut tauschen', 'Tauschtisch im Beispielgarten'],
-    ['2027-04-24T14:30', 'Samstag, 24. April', 'April', 'Kräuter am Wegesrand', 'Kräuterbeet im Beispielgarten'],
-    ['2027-05-08T11:00', 'Samstag, 8. Mai', 'Mai', 'Kompost entdecken', 'Schaukompost im Beispielgarten'],
-    ['2027-05-22T15:00', 'Samstag, 22. Mai', 'Mai', 'Blüten für Wildbienen', 'Blumenwiese im Beispielgarten'],
+    ['2027-04-10T10:00', '10. April', 'April', 'Saatgut tauschen', 'Tauschtisch im Beispielgarten'],
+    ['2027-04-24T14:30', '24. April', 'April', 'Kräuter am Wegesrand', 'Kräuterbeet im Beispielgarten'],
+    ['2027-05-08T11:00', '8. Mai', 'Mai', 'Kompost entdecken', 'Schaukompost im Beispielgarten'],
+    ['2027-05-22T15:00', '22. Mai', 'Mai', 'Blüten für Wildbienen', 'Blumenwiese im Beispielgarten'],
   ].filter(([stamp]) => {
     const time = Date.parse(`${stamp}:00+02:00`);
     return now.getTime() < time + 60_000 && time < end.getTime();
@@ -153,17 +153,36 @@ test('calendar lists only the next three entries and opens details for every mar
   const agenda = calendar.locator('[data-upcoming] li strong');
   await expect(agenda).toHaveText(fixtures.slice(0, 3).map(([, , , title]) => title));
   if (!fixtures.length) await expect(calendar.getByText(/keine Termine eingetragen/)).toBeVisible();
+  if (javaScriptEnabled === false) {
+    if (fixtures.length > 3) await calendar.getByText('Weitere Termine', { exact: true }).click();
+    const items = calendar.getByRole('listitem');
+    await expect(items).toHaveCount(fixtures.length);
+    for (const [stamp, , , title, place] of fixtures) {
+      const item = items.filter({ hasText: title });
+      await expect(item).toContainText(place);
+      await expect(item.locator('time')).toHaveAttribute('datetime', stamp);
+    }
+    return;
+  }
+  await expect(calendar.getByRole('table', { name: 'März 2027' })).toBeVisible();
+  await expect(calendar.getByRole('button', { name: 'Vorheriger Monat' })).toBeDisabled();
   for (const [stamp, day, month, title, place] of fixtures) {
     const table = calendar.getByRole('table', { name: `${month} 2027` });
-    if (!await table.isVisible()) await calendar.getByText(`${month} 2027`, { exact: true }).click();
-    const row = table.getByRole('row').filter({ has: page.getByRole('button', { name: `${day}: Termine anzeigen` }) });
-    await row.getByRole('cell').nth(5).getByRole('button').click();
-    const details = calendar.getByRole('dialog', { name: day });
+    if (!await table.isVisible()) await calendar.getByRole('button', { name: 'Nächster Monat' }).click();
+    const row = table.getByRole('row').filter({ has: page.getByRole('button', { name: title }) });
+    const saturday = row.getByRole('cell').nth(5);
+    await expect(saturday).toHaveAccessibleName(new RegExp(day));
+    const button = saturday.getByRole('button', { name: title });
+    await button.focus();
+    await button.press('Enter');
+    const details = calendar.getByRole('dialog', { name: 'Termindetails' });
     await expect(details).toContainText(title);
     await expect(details).toContainText(place);
     await expect(details.locator('time')).toHaveAttribute('datetime', stamp);
     await details.getByRole('button', { name: 'Schließen' }).click();
   }
+  await calendar.getByRole('button', { name: 'Dieser Monat' }).click();
+  await expect(calendar.getByRole('table', { name: 'März 2027' })).toBeVisible();
 });
 
 test('calendar rolls across the two-year boundary and drops elapsed appointments', async ({ page, javaScriptEnabled }) => {
@@ -178,8 +197,16 @@ test('calendar rolls across the two-year boundary and drops elapsed appointments
     await page.clock.setFixedTime(new Date(now));
     await page.goto(route('/termine/'));
     await expect(page.locator('[data-upcoming] li strong')).toHaveText([...titles]);
-    await expect(page.locator('.calendar-month:not([hidden])')).toHaveCount(titles.length ? 1 : 0);
-    await expect(page.locator('.month-grid td > button:not([hidden])')).toHaveCount(titles.length);
+    const month = page.locator('[data-month-view]');
+    await expect(month.getByRole('table')).toBeVisible();
+    if (now.startsWith('2025')) {
+      const next = month.getByRole('button', { name: 'Nächster Monat' });
+      for (let i = 0; i < 24; i++) await next.click();
+      await expect(next).toBeDisabled();
+    }
+    const events = month.getByRole('table').getByRole('button');
+    await expect(events).toHaveCount(titles.length);
+    for (const title of titles) await expect(month.getByRole('button', { name: title })).toBeVisible();
   }
 });
 
@@ -207,6 +234,7 @@ test('key pages pass automated accessibility checks', async ({ page }, testInfo)
   test.skip(testInfo.project.name === 'no-javascript', 'Axe needs script execution; navigation is tested separately without JavaScript.');
   for (const path of ['/', '/mein-garten/', '/garten-bekommen/', '/mein-garten/kosten/', '/termine/', '/mein-garten/formulare/', '/verein/']) {
     await page.goto(route(path));
+    if (path === '/termine/') await expect(page.locator('[data-month-view]').getByRole('table')).toBeVisible();
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations, `${path}: ${JSON.stringify(result.violations)}`).toEqual([]);
   }
