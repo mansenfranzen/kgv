@@ -15,7 +15,7 @@ betonen Naturnähe; die Navigation bleibt sachlich und gut lesbar.
 | --- | --- | --- |
 | `design/gartenzeit` | Gartenzeit | Ruhiges Grün, warme Papierflächen, große Gartenbilder und einladende Themenkarten |
 | `design/klar-und-nah` | Klar & nah | Sachliches Serviceportal, blaue Akzente, große direkte Wege für Mitglieder |
-| `design/gartenjournal` | Gartenjournal | Redaktioneller Aufbau, erdige Farben, große Typografie und Bildgeschichten |
+| `design/sonnenbeet` | Sonnenbeet | Verspielt und warm: Sonnengelb, Tonrot und Moosgrün, runde Formen, Wellenkanten und bunte Themenkarten |
 
 `main` enthält die gemeinsame, bewusst schlichte Inhalts- und Technikbasis.
 Alle Entwürfe bieten dieselben Themen und Inhalte. Zum Vergleichen den
