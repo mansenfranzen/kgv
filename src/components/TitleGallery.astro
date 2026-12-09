@@ -7,21 +7,25 @@ interface Props {
   sizes: string;
 }
 const { images, sizes } = Astro.props;
-const slideId = (index: number) => `titelbild-${index + 1}`;
 ---
-<section class="title-gallery" aria-label="Titelbilder aus dem Garten">
+<div class="title-gallery" role="radiogroup" aria-label="Titelbilder aus dem Garten" style={`--count: ${images.length}`}>
   {images.map((image, index) => (
-    <figure class="title-slide" id={slideId(index)} tabindex="-1">
-      <Image src={image.src} alt={image.alt} widths={[480, 800, 1216]} sizes={sizes} width={1216}
-        format="webp" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
-      <nav class="title-dots" aria-label="Titelbild auswählen">
-        {images.map((target, targetIndex) => (
-          <a href={`#${slideId(targetIndex)}`}
-            aria-label={`Bild ${targetIndex + 1} von ${images.length}: ${target.caption}`}
-            aria-current={targetIndex === index ? 'true' : undefined}></a>
-        ))}
-      </nav>
-      <figcaption>{image.caption}</figcaption>
-    </figure>
+    <Fragment>
+      <input class="title-dot" type="radio" name="titelbild" checked={index === 0} style={`grid-column: ${index + 2}`}
+        aria-label={`Bild ${index + 1} von ${images.length}: ${image.caption}`} aria-controls={`titelbild-${index + 1}`} />
+      <figure class="title-slide" id={`titelbild-${index + 1}`}>
+        <Image src={image.src} alt={image.alt} widths={[480, 800, 1216]} sizes={sizes} width={1216}
+          format="webp" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+        <figcaption>{image.caption}</figcaption>
+      </figure>
+    </Fragment>
   ))}
-</section>
+</div>
+<script>
+  for (const dot of document.querySelectorAll<HTMLInputElement>('.title-dot')) {
+    // Let the click select a photo without taking the reader's keyboard focus.
+    dot.addEventListener('pointerdown', (event) => {
+      if (event.button === 0) event.preventDefault();
+    });
+  }
+</script>
