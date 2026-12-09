@@ -45,6 +45,8 @@ test('all linked pages, fragments and images resolve without horizontal overflow
     await expect(page.locator('h1')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
     for (const image of await page.locator('img').all()) {
+      const slide = await image.evaluate((img) => img.closest('.title-slide')?.id);
+      if (slide) await page.goto(`${path}#${slide}`);
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute('alt', /.+/);
       await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
@@ -74,6 +76,35 @@ test('all linked pages, fragments and images resolve without horizontal overflow
     }
   }
   expect(visited.size).toBe(13);
+});
+
+test('title photos only change on request, in both directions', async ({ page }) => {
+  await page.clock.install();
+  await page.goto(route('/'));
+  const gallery = page.getByRole('region', { name: 'Titelbilder aus dem Garten' });
+  const active = gallery.getByRole('figure');
+  const count = await gallery.locator('figure').count();
+  expect(count).toBeGreaterThan(1);
+  const sources = new Set<string>();
+  for (let number = 1; number <= count; number++) {
+    await expect(active).toHaveCount(1);
+    await expect(active).toContainText(`Bild ${number} von ${count}`);
+    const image = active.getByRole('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img) => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
+    const source = await image.getAttribute('src');
+    if (!source) throw new Error(`Bild ${number} hat keine Quelle.`);
+    sources.add(source);
+    await page.clock.fastForward('05:00');
+    await expect(active.getByRole('img')).toHaveAttribute('src', source);
+    await active.getByRole('link', { name: 'Weiter zum nächsten Titelbild' }).click();
+  }
+  expect(sources.size).toBe(count);
+  await expect(active).toContainText(`Bild 1 von ${count}`);
+  const back = active.getByRole('link', { name: 'Zurück zum vorherigen Titelbild' });
+  await back.focus();
+  await page.keyboard.press('Enter');
+  await expect(active).toContainText(`Bild ${count} von ${count}`);
 });
 
 test('calendar links marked days to the matching agenda entries', async ({ page }) => {

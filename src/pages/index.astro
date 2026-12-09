@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import TopicGrid from '../components/TopicGrid.astro';
 import MemberUpdates from '../components/MemberUpdates.astro';
 import GardenIntro from '../components/GardenIntro.astro';
+import TitleGallery from '../components/TitleGallery.astro';
 import { homeContent, url } from '../lib/site';
 const content = await homeContent();
 ---
@@ -13,6 +14,7 @@ const content = await homeContent();
       <h1>{content.title}</h1>
       <p class="lead">{content.intro}</p>
       <a class="button" href={url('termine/')}>Neues & Termine <span aria-hidden="true">→</span></a>
+      <TitleGallery images={content.titleImages} sizes="(max-width: 840px) 100vw, 800px" />
     </section>
     <TopicGrid />
     <MemberUpdates />
