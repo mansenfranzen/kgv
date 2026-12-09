@@ -37,7 +37,7 @@ Erholung gehört dazu, ersetzt aber nicht die Pflege und Bewirtschaftung.
 Ein Kleingarten ist kein Ersatz für einen Sportplatz, ein Schwimmbad oder
 eine Partyfläche. Er ist ein Ort für Anbau, Natur und Rücksicht.
 
-[Kosten und Zahlungen kennenlernen](../mein-garten/kosten/)
+[Kosten und Zahlungen kennenlernen](../verein/kosten/)
 · [Gartenordnung verstehen](../mein-garten/gartenordnung/)
 
 ## So können Sie sich vorbereiten
@@ -59,4 +59,4 @@ Diese Vorschau nimmt keine Bewerbungen entgegen und speichert keine
 persönlichen Angaben. Nutzen Sie bis zur Ergänzung der Kontaktdaten die
 Ihnen bekannten Kontaktwege des Vereins.
 
-[Verein & Kontakt](../verein/)
+[Verein & Kontakt](../verein/) · [Mitgliedsantrag und Bewerbungsunterlagen](../verein/#formulare-und-unterlagen)

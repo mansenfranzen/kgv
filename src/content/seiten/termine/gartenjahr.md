@@ -14,7 +14,7 @@ In der Mitgliederversammlung besprechen die Mitglieder die Angelegenheiten
 des Vereins. Während der Vegetationszeit helfen saisonale Hinweise bei
 der Gartenpflege.
 
-[Mehr zur Gemeinschaftsarbeit](../../mein-garten/#gemeinschaftsarbeit)
+[Mehr zur Gemeinschaftsarbeit](../../mein-garten/#gut-miteinander-gärtnern)
 
 ## Wo finde ich die Termine?
 
