@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { url } from '../lib/site';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  parent: string;
+}
+const { parent } = Astro.props;
+const children = await getCollection('seiten', ({ data }) => data.parent === parent);
+const posts = children.flatMap(({ id, data: { post, title, description } }) =>
+  post ? [{ id, post, title, description }] : []
+).sort((a, b) => b.post.date.localeCompare(a.post.date) || a.title.localeCompare(b.title, 'de'));
+---
+<section class="news-feed" aria-labelledby="neues-aus-dem-verein">
+  <h2 id="neues-aus-dem-verein">Aktuelle Beiträge</h2>
+  {posts.map(({ id, post, title, description }) => (
+    <article>
+      <h3>{title}</h3>
+      <PostMeta post={post} />
+      <p>{description}</p>
+      <a class="text-link" href={url(`${id}/`)} aria-label={`Weiterlesen: ${title}`}>Weiterlesen <span aria-hidden="true">→</span></a>
+    </article>
+  ))}
+  {!posts.length && <p>Hier sind noch keine Beiträge veröffentlicht.</p>}
+</section>

@@ -3,6 +3,8 @@ import { getCollection, getEntry, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DemoCalendar from '../components/DemoCalendar.astro';
+import NewsFeed from '../components/NewsFeed.astro';
+import PostMeta from '../components/PostMeta.astro';
 import TeamProfiles from '../components/TeamProfiles.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import { url } from '../lib/site';
@@ -17,9 +19,12 @@ interface Props {
 }
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
-const { calendar, team, gallery } = page.data;
+const { calendar, team, gallery, post } = page.data;
 const sections = [
-  ...(calendar ? [{ slug: 'demokalender', text: calendar.title }] : []),
+  ...(calendar ? [
+    { slug: 'demokalender', text: calendar.title },
+    { slug: 'neues-aus-dem-verein', text: 'Aktuelle Beiträge' },
+  ] : []),
   ...(team ? [{ slug: 'vereinsteam', text: team.title }] : []),
   ...headings.filter((heading) => heading.depth === 2),
   ...(gallery ? [{ slug: 'bilder', text: gallery.title }] : []),
@@ -37,16 +42,21 @@ if (page.data.parent && !parent) throw new Error(`Übergeordnete Seite fehlt: ${
     <header class="article-header">
       <p class="eyebrow">{page.data.audience ?? 'Gut zu wissen'}</p>
       <h1>{page.data.title}</h1>
+      {post && <PostMeta post={post} />}
       <p class="lead">{page.data.description}</p>
+      {calendar && <a class="text-link news-shortcut" href="#neues-aus-dem-verein">Direkt zu den Beiträgen ↓</a>}
     </header>
-    <div class="article-grid">
-      <aside class="page-index" aria-label="Auf dieser Seite">
-        <p class="eyebrow">Auf dieser Seite</p>
-        <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
+    <div class:list={['article-grid', { 'news-grid': calendar }]}>
+      <aside aria-label={calendar ? 'Termine und Seitennavigation' : 'Auf dieser Seite'}>
+        {calendar && <DemoCalendar calendar={calendar} />}
+        <nav class="page-index" aria-label="Auf dieser Seite">
+          <p class="eyebrow">Auf dieser Seite</p>
+          <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
+        </nav>
       </aside>
       <div>
+        {calendar && <NewsFeed parent={page.id} />}
         <article>
-          {calendar && <DemoCalendar calendar={calendar} />}
           <div class="prose">
             {team && <TeamProfiles team={team} />}
             <Content />
