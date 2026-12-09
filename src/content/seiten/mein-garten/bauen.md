@@ -37,5 +37,5 @@ Name und Kontakt für Bau und Anlagenwesen müssen noch freigegeben werden.
 Auch das Original-Bauantragsformular und eine mögliche Skizzenvorlage
 liegen noch nicht vor.
 
-[Zum Stand der Unterlagen](../formulare/)
+[Zum Stand der Unterlagen](../../verein/#formulare-und-unterlagen)
 · [Verein & Kontakt](../../verein/)

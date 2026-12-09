@@ -105,6 +105,7 @@
   .breadcrumbs a { min-height: 30px; }
   .article-header { max-width: 900px; margin-bottom: 48px; }
   .article-header h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); margin-bottom: 24px; }
+  .article-cover { width: min(100%, 900px); height: clamp(200px, 30vw, 340px); object-fit: cover; margin-top: 24px; border-radius: var(--radius); }
   .article-grid { display: grid; grid-template-columns: 255px minmax(0, 760px); gap: 65px; }
   .news-shortcut { display: none; }
   .news-feed { margin-bottom: 44px; }

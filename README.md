@@ -169,18 +169,20 @@ offiziellen Start klären (siehe unten).
   Termine“ und Kalender nutzen dieselbe linke Spalte wie das Inhaltsverzeichnis
   der anderen Themenseiten. Auf Mobilgeräten stehen sie über den Beiträgen.
 - Bilder: [`src/assets/`](./src/assets/); lokal eingebunden, beim Build
-  als responsive WebP-Dateien optimiert.
+  als responsive WebP-Dateien optimiert. Das Startbild einer Themenseite
+  steht unter `headerImage` mit `src` und `alt`.
 - Fotogalerien: Frontmatter-Feld `gallery` einer Themenseite mit `title`
   und `images` (`src`, `alt`, `caption`). Die Galerie steht am Seitenende
   und erscheint im Inhaltsverzeichnis.
 - Reihenfolge und Kacheln: Frontmatter-Felder `order`, `navTitle`, `icon`
   und `audience` der fünf Hauptseiten.
-- Unterseiten: `parent: mein-garten`; maximal eine Ebene unter dem Thema.
+- Unterseiten: `parent` verweist auf das Hauptthema, z. B. `verein`
+  für die Kostenseite; maximal eine Ebene unter dem Thema.
 - Inhaltsverzeichnis: automatisch aus den `##`-Überschriften.
 
 Links im Markdown sind **relativ zur erzeugten Seiten-URL mit
-abschließendem Slash**. Beispiel: Auf `/mein-garten/` führt `./kosten/`
-zur Kostenseite, dort führt `../../verein/` zur Kontaktseite. Dadurch
+abschließendem Slash**. Beispiel: Auf `/verein/` führt `./kosten/`
+zur Kostenseite, dort führt `../#formulare-und-unterlagen` zur Dokumentenliste. Dadurch
 funktionieren auch GitHub-Pages-Unterpfade. Nach Link- oder
 Überschriftsänderungen die Tests ausführen.
 
@@ -195,9 +197,10 @@ Nur drei Bereiche enthalten ausdrücklich fiktive Beispiele:
   Treffpunkt. Ohne JavaScript sind die Termine als chronologische Liste
   zum Stand des Builds lesbar. Unter `calendar.events` Datum (`JJJJ-MM-TT`)
   und Uhrzeit (`HH:MM`) als Text eintragen.
-- Die [Dokumententabelle](./src/content/seiten/mein-garten/formulare.md)
-  verlinkt [lokale TXT-Muster](./public/muster/). Jede Datei ist auch nach
-  dem Herunterladen als ungültiges Beispiel erkennbar.
+- Die [Vereinsseite](./src/content/seiten/verein.md) bündelt unter „Formulare
+  und Unterlagen“ die Dokumente für alle Zielgruppen. Vorhandene
+  [TXT-Muster](./public/muster/) bleiben auch nach dem Herunterladen als
+  Beispiele erkennbar; fehlende Originale erhalten keinen Downloadlink.
 - Die [Vereinsseite](./src/content/seiten/verein.md) enthält unter
   `team.members` erfundene Rollenprofile mit Ich-Text und einem eigens
   [gezeichneten Porträt](./src/assets/muster/), keine echten Kontaktdaten.
@@ -242,9 +245,9 @@ ausdrücklicher Freigabe aufnehmen.
 | --- | --- | --- |
 | `garten-fruehling.jpg` | `IMG_20260513_133612.jpg` | Startseite |
 | `beete-mai.jpg` | `IMG_20260529_093431.jpg` | Termine |
-| `pergola.jpg` | `IMG_20260619_084708.jpg` | Mein Garten |
+| `pergola.jpg` | `IMG_20260619_084708.jpg` | Derzeit nicht eingebunden |
 | `kornblumen.jpg` | `IMG_20260627_092615.jpg` | Verein (Kind) |
-| `hochbeete-abend.jpg` | `IMG_20260707_202447.jpg` | Mein Garten |
+| `hochbeete-abend.jpg` | `IMG_20260707_202447.jpg` | Mein Garten (Startbild) |
 | `garten-sommer.jpg` | `IMG_20260721_202801.jpg` | Startseite |
 | `fruehstueck-im-garten.jpg` | `IMG_20260815_085142.jpg` | Verein (Kinder) |
 | `kartoffelernte.jpg` | `IMG_20260815_101126.jpg` | Termine |
@@ -252,7 +255,7 @@ ausdrücklicher Freigabe aufnehmen.
 | `kuerbisernte.jpg` | `IMG_20260906_141255.jpg` | Garten bekommen (Kind) |
 | `raupen-am-kohl.jpg` | `IMG_20260917_115722.jpg` | Termine |
 | `spaten-im-beet.jpg` | `IMG_20260919_180411.jpg` | Verein (Kind) |
-| `rankbogen-herbst.jpg` | `IMG_20261009_173900.jpg` | Mein Garten |
+| `rankbogen-herbst.jpg` | `IMG_20261009_173900.jpg` | Derzeit nicht eingebunden |
 | `garten-herbst.jpg` | `IMG_20261019_144500.jpg` | Startseite |
 
 Die ausgelieferten Bilder enthalten keine EXIF- oder Standortdaten.
